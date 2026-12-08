@@ -14,6 +14,12 @@ fail() {
 
 echo "===== RR AUTO DEVELOPER ====="
 
+# Do not accidentally commit unrelated working changes
+if [ "${RR_APPLY_MODE:-0}" != "1" ] && [ -n "$(git status --porcelain)" ]; then
+  fail "Working tree सफा छैन। पहिले परिवर्तन जाँच गर्नुहोस्।"
+fi
+
+
 # Branch check
 [ "$(git branch --show-current)" = "main" ] || fail "main branch चाहिन्छ।"
 

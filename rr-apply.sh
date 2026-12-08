@@ -16,6 +16,11 @@ fail() {
 [ -n "$PATCH_FILE" ] || fail "Patch file को path दिनुहोस्।"
 [ -f "$PATCH_FILE" ] || fail "Patch file भेटिएन।"
 
+PATCH_REAL="$(realpath "$PATCH_FILE")"
+case "$PATCH_REAL" in
+  "$PROJECT"/*) fail "Patch फाइल प्रोजेक्टबाहिर राख्नुहोस्।" ;;
+esac
+
 # Existing changes must be handled separately
 [ -z "$(git status --porcelain)" ] || fail "पहिले Git working tree सफा गर्नुहोस्।"
 
@@ -28,7 +33,7 @@ git apply "$PATCH_FILE" || fail "Patch apply असफल।"
 
 echo
 echo "===== RUNNING AUTO TESTS ====="
-if bash rr-auto.sh "$MESSAGE"; then
+if RR_APPLY_MODE=1 bash rr-auto.sh "$MESSAGE"; then
   rm -f -- "$PATCH_FILE"
   echo
   echo "✅ PATCH APPLIED, TESTED AND PUSHED"
