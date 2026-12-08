@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183B70">
+<title>सेवा आवेदन | RR COMMUNITY NEPAL</title>
+<link rel="stylesheet" href="public.css">
+<style>
+.apply-wrap{max-width:720px;margin:35px auto;padding:0 16px}
+.apply-card{background:#fff;border:1px solid #e3e8ef;border-radius:15px;padding:22px;box-shadow:0 5px 22px #183b7010}
+.apply-card h1{color:#183B70;font-size:23px;margin:10px 0}
+.apply-card>p{font-size:13px;color:#64748b;line-height:1.8;margin-bottom:20px}
+.field{margin:14px 0}
+.field label{display:block;color:#334155;font-size:12px;font-weight:bold;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #d7dfeb;border-radius:8px;font:14px Arial,sans-serif;background:#fff;color:#172238}
+.field textarea{min-height:105px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #183B7030;border-color:#183B70}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.submit{width:100%;padding:14px;background:#B82D3B;color:white;border:0;border-radius:9px;font-weight:bold;font-size:14px;margin-top:12px}
+.submit:disabled{opacity:.6}
+.message{display:none;padding:12px;border-radius:8px;font-size:12px;line-height:1.7;margin:15px 0}
+.message.show{display:block}
+.message.error{background:#fff0f0;color:#a3212c}
+.message.success{background:#eaf6ee;color:#176B48}
+.note{background:#f0f5fb;padding:12px;border-radius:8px;color:#52647c;font-size:11px;line-height:1.8;margin:15px 0}
+@media(max-width:520px){.two{grid-template-columns:1fr}.apply-card{padding:17px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <div class="header-inner">
+  <a class="brand" href="index.html">
+   <img src="logo.png" alt="RR COMMUNITY NEPAL">
+   <span><strong>RR COMMUNITY NEPAL</strong><small>एकता • सेवा • समाज</small></span>
+  </a>
+  <a href="services.html" style="font-size:12px;color:#183B70;font-weight:bold">← सेवाहरू</a>
+ </div>
+</header>
+
+<main class="apply-wrap">
+ <section class="apply-card">
+  <span class="section-tag">सहयोग तथा सहभागिता</span>
+  <h1>सामाजिक सेवा आवेदन</h1>
+  <p>आवश्यक सेवा छानेर आफ्नो विवरण पठाउनुहोस्। आवेदन संस्थाको समीक्षा प्रक्रियामा जानेछ। आवेदन पठाउँदैमा सहयोग स्वीकृत भएको मानिने छैन।</p>
+
+  <div id="loginMessage" class="note">Login अवस्था जाँच हुँदैछ...</div>
+  <div id="formMessage" class="message"></div>
+
+  <form id="serviceForm">
+   <div class="field">
+    <label for="serviceType">आवश्यक सेवा *</label>
+    <select id="serviceType" required>
+     <option value="">सेवा छान्नुहोस्</option>
+     <option>शिक्षा तथा विद्यार्थी सहयोग</option>
+     <option>स्वास्थ्य सेवा तथा जनचेतना</option>
+     <option>गरिब तथा विपन्न परिवार सहयोग</option>
+     <option>महिला सशक्तीकरण</option>
+     <option>बालबालिका संरक्षण तथा विकास</option>
+     <option>ज्येष्ठ नागरिक तथा अपाङ्गता सहयोग</option>
+     <option>रोजगार तथा सीप विकास</option>
+     <option>युवा तथा खेलकुद</option>
+     <option>वातावरण तथा सरसफाइ</option>
+     <option>विपद् तथा आपत्कालीन राहत</option>
+     <option>सामाजिक न्याय तथा जनचेतना</option>
+     <option>प्रवासी नेपाली सहयोग</option>
+     <option>कला, संस्कृति तथा परम्परा</option>
+     <option>समुदाय तथा पूर्वाधार विकास</option>
+     <option>स्वयंसेवक तथा मानवीय सेवा</option>
+     <option>सुशासन तथा संस्थागत विकास</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label for="fullName">पूरा नाम *</label>
+    <input id="fullName" maxlength="100" required>
+   </div>
+
+   <div class="two">
+    <div class="field">
+     <label for="phone">सम्पर्क फोन *</label>
+     <input id="phone" type="tel" maxlength="25" required>
+    </div>
+    <div class="field">
+     <label for="email">Login इमेल</label>
+     <input id="email" type="email" readonly>
+    </div>
+   </div>
+
+   <div class="two">
+    <div class="field">
+     <label for="district">जिल्ला / देश *</label>
+     <input id="district" maxlength="80" required>
+    </div>
+    <div class="field">
+     <label for="municipality">पालिका / शहर</label>
+     <input id="municipality" maxlength="100">
+    </div>
+   </div>
+
+   <div class="field">
+    <label for="address">ठेगाना वा सम्पर्क गर्न मिल्ने स्थान</label>
+    <input id="address" maxlength="180">
+   </div>
+
+   <div class="field">
+    <label for="urgency">आवश्यकताको प्राथमिकता *</label>
+    <select id="urgency" required>
+     <option value="normal">सामान्य</option>
+     <option value="urgent">तत्काल ध्यान दिनुपर्ने</option>
+     <option value="emergency">आपत्कालीन</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label for="description">आवश्यकता वा सहयोगको विवरण *</label>
+    <textarea id="description" maxlength="1500" required placeholder="तपाईंलाई कस्तो सहयोग आवश्यक छ? कृपया स्पष्ट लेख्नुहोस्।"></textarea>
+   </div>
+
+   <div class="note">
+    आफ्नो वा अरू कसैको नागरिकता नम्बर, पासपोर्ट नम्बर, बैंक पासवर्ड वा अन्य गोप्य विवरण यहाँ नलेख्नुहोस्। आपत्कालीन अवस्थामा स्थानीय आपत्कालीन सेवासँग पनि तुरुन्त सम्पर्क गर्नुहोस्।
+   </div>
+
+   <label style="display:flex;gap:9px;font-size:12px;line-height:1.7;color:#475569">
+    <input type="checkbox" id="consent" required style="margin-top:3px">
+    मैले दिएको विवरण आवेदन समीक्षा र आवश्यक सम्पर्कका लागि प्रयोग गर्न सहमति दिएको छु।
+   </label>
+
+   <button class="submit" id="submitBtn" type="submit">आवेदन पठाउनुहोस्</button>
+  </form>
+ </section>
+</main>
+
+<footer class="site-footer">
+ <strong>RR COMMUNITY NEPAL</strong>
+ <p>एकता • सेवा • समाज</p>
+</footer>
+
+<script type="module">
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { ref, push, update } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const form = document.getElementById("serviceForm");
+const loginMessage = document.getElementById("loginMessage");
+const message = document.getElementById("formMessage");
+const button = document.getElementById("submitBtn");
+let currentUser = null;
+let authReady = false;
+
+function showMessage(text, type) {
+ message.textContent = text;
+ message.className = "message show " + type;
+}
+
+onAuthStateChanged(auth, user => {
+ currentUser = user;
+ authReady = true;
+ if (user) {
+  loginMessage.textContent = "Login भएको छ: " + (user.email || "");
+  document.getElementById("email").value = user.email || "";
+  button.disabled = false;
+ } else {
+  loginMessage.innerHTML = 'आवेदन दिन पहिले <a href="login.html">Login गर्नुहोस्</a>।';
+  button.disabled = true;
+ }
+});
+
+form.addEventListener("submit", async event => {
+ event.preventDefault();
+ if (!form.reportValidity()) return;
+ if (!authReady || !currentUser) {
+  showMessage("आवेदन पठाउन पहिले Login गर्नुहोस्।", "error");
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = "आवेदन पठाउँदै...";
+
+ try {
+  const newRef = push(ref(db, "serviceApplications"));
+  const applicationNumber = "RRN-SRV-" + Date.now().toString(36).toUpperCase();
+
+  const data = {
+   applicationNumber,
+   applicantUid: currentUser.uid,
+   email: currentUser.email || "",
+   serviceType: document.getElementById("serviceType").value,
+   fullName: document.getElementById("fullName").value.trim(),
+   phone: document.getElementById("phone").value.trim(),
+   district: document.getElementById("district").value.trim(),
+   municipality: document.getElementById("municipality").value.trim(),
+   address: document.getElementById("address").value.trim(),
+   urgency: document.getElementById("urgency").value,
+   description: document.getElementById("description").value.trim(),
+   status: "received",
+   submittedAt: Date.now()
+  };
+
+  const updates = {};
+  updates["serviceApplications/" + newRef.key] = data;
+  updates["serviceApplicationIndex/" + currentUser.uid + "/" + newRef.key] = true;
+
+  await update(ref(db), updates);
+  showMessage("आवेदन सफलतापूर्वक पठाइयो। आवेदन नम्बर: " + applicationNumber, "success");
+  form.reset();
+  document.getElementById("email").value = currentUser.email || "";
+ } catch (error) {
+  console.error(error);
+  showMessage(
+   error.code === "PERMISSION_DENIED"
+    ? "Firebase सुरक्षा नियमले आवेदन लेख्न अनुमति दिएको छैन। Admin ले Rules जडान गरेपछि पुनः प्रयास गर्नुहोस्।"
+    : "आवेदन पठाउन सकिएन। इन्टरनेट र Firebase जडान जाँच गर्नुहोस्।",
+   "error"
+  );
+ } finally {
+  button.disabled = !currentUser;
+  button.textContent = "आवेदन पठाउनुहोस्";
+ }
+});
+</script>
+</body>
+</html>

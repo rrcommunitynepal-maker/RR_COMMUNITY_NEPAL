@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RR COMMUNITY NEPAL - Membership Identification Card</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e8edf4;font-family:Arial,Helvetica,sans-serif;color:#102b50;padding:22px 12px}
+.heading{text-align:center;margin-bottom:22px}
+.heading h1{margin:0;font-size:22px;letter-spacing:1.5px;color:#102b50}
+.heading p{margin:6px 0;color:#68758a;font-size:12px}
+.cards{display:flex;flex-direction:column;align-items:center;gap:24px}
+.card{width:680px;max-width:100%;aspect-ratio:1.72/1;border-radius:19px;overflow:hidden;position:relative;box-shadow:0 12px 28px #142b4930}
+.front{background:linear-gradient(115deg,#071d42,#0b3265 72%,#09234a);color:white;border:2px solid #d4b45e;padding:18px 21px}
+.front:before{content:"";position:absolute;right:-95px;top:-165px;width:350px;height:350px;border:17px solid #d8b451;border-radius:50%;opacity:.9}
+.front:after{content:"";position:absolute;right:-120px;top:-150px;width:330px;height:330px;border:13px solid #31629a;border-radius:50%;opacity:.7}
+.front-inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:15px;min-height:73px}
+.logo{width:82px;height:82px;border-radius:50%;object-fit:contain;background:#fff;border:4px solid #e3c36b;padding:3px;flex-shrink:0}
+.org{flex:1;text-align:center;padding-right:55px}
+.org h2{margin:0;font-size:clamp(19px,4vw,34px);font-weight:900;letter-spacing:1px;white-space:nowrap}
+.motto{margin-top:4px;font-size:clamp(12px,2.3vw,19px);font-weight:bold;color:#f2d991;text-align:center}
+.motto:before,.motto:after{content:"";display:inline-block;width:34px;height:1px;background:#e5c66e;vertical-align:middle;margin:0 9px}
+.banner{margin:10px 0 12px 95px;background:linear-gradient(90deg,#d8ad43,#ffe49a,#c99b34);color:#101d32;padding:8px 14px;text-align:center;font-size:clamp(12px,2.3vw,19px);font-weight:900;letter-spacing:.5px;clip-path:polygon(0 0,100% 0,96% 100%,0 100%)}
+.front-body{display:grid;grid-template-columns:135px 1fr 105px;gap:15px;align-items:center;flex:1;min-height:0}
+.photo{height:142px;border:4px solid #e1bd5d;border-radius:13px;background:linear-gradient(145deg,#8db9ef,#d9e9ff);display:flex;align-items:center;justify-content:center;text-align:center;color:#16345d;font-weight:bold;font-size:13px;padding:8px}
+.data{min-width:0;padding-bottom:3px}
+.field{display:grid;grid-template-columns:88px 9px minmax(0,1fr);gap:5px;align-items:start;margin:8px 0;font-size:clamp(11px,1.8vw,16px);font-weight:bold}
+.field .key{color:#f2d991}
+.field .value{overflow-wrap:anywhere}
+.field.id .value{color:#ffdf54;font-size:clamp(12px,2vw,17px)}
+.qr-side{display:flex;flex-direction:column;align-items:center;gap:5px}
+.qr-frame{width:99px;height:99px;background:#fff;border:4px solid #e4c36e;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:5px}
+.qr{width:82px;height:82px;display:flex;align-items:center;justify-content:center}
+.qr img,.qr canvas{max-width:82px;max-height:82px}
+.qr-label{font-size:10px;font-weight:bold;text-align:center;color:#fff}
+.mountains{position:absolute;right:0;bottom:32px;width:44%;height:65px;opacity:.7;z-index:1}
+.front-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #e2c36e;padding-top:8px;margin-top:4px;font-size:clamp(9px,1.5vw,12px);font-weight:bold;position:relative;z-index:3}
+.slogan{color:#f6d88b;font-style:italic;font-family:Georgia,serif;font-size:clamp(11px,2vw,17px)}
+.not-official{color:#fff;text-align:center}
+.test{background:#c9212c;border-radius:20px;padding:6px 12px;color:white;white-space:nowrap}
+.back{background:linear-gradient(120deg,#fffefa,#f3f0e8);border:2px solid #d4b45e;padding:17px 20px;color:#102b50}
+.back:before{content:"";position:absolute;right:-65px;top:-90px;width:190px;height:190px;border:12px solid #d8b451;border-radius:50%;opacity:.65}
+.back-inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column}
+.back-top{display:flex;align-items:center;gap:13px}
+.back-logo{width:68px;height:68px;object-fit:contain;border-radius:50%;background:white;border:3px solid #e2c36d;padding:3px}
+.back-brand{flex:1;text-align:center}
+.back-brand h2{font-size:clamp(18px,3.6vw,31px);margin:0;font-weight:900;letter-spacing:1px}
+.back-brand .motto{color:#102b50}
+.tagline{text-align:center;font-family:Georgia,serif;font-style:italic;font-size:clamp(10px,1.8vw,15px);margin-top:5px}
+.back-rule{height:3px;background:linear-gradient(90deg,#c69b3e,#f2dc9b,#c69b3e);margin:9px 0}
+.back-content{display:grid;grid-template-columns:120px 1fr 155px;gap:13px;align-items:stretch;flex:1;min-height:0}
+.back-qr{border-right:2px solid #17365d;display:flex;align-items:center;justify-content:center;padding-right:12px}
+.back-qr .qr-frame{width:108px;height:108px}
+.back-qr .qr{width:90px;height:90px}
+.back-qr .qr img,.back-qr .qr canvas{max-width:90px;max-height:90px}
+.app-details{min-width:0;border-right:2px solid #17365d;padding-right:12px}
+.section-title{background:#102e56;color:white;text-align:center;padding:6px;border-radius:8px;font-weight:bold;font-size:clamp(11px,1.8vw,16px);margin-bottom:8px}
+.back-field{display:grid;grid-template-columns:104px 8px 1fr;gap:4px;font-size:clamp(9px,1.4vw,12px);font-weight:bold;margin:7px 0}
+.back-field .val{overflow-wrap:anywhere}
+.red{color:#c4212b}
+.mission{text-align:center;display:flex;flex-direction:column}
+.mission p{font-family:Georgia,serif;font-style:italic;font-size:clamp(10px,1.5vw,13px);line-height:1.5;margin:8px 0}
+.mission strong{font-size:11px}
+.back-notice{font-size:9px;text-align:center;color:#9b2630;font-weight:bold;margin-top:5px}
+.back-footer{margin-top:8px;background:#102d53;color:white;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:clamp(8px,1.3vw,11px);font-weight:bold}
+.flag{width:29px;height:34px;flex-shrink:0}
+.bottom-motto{text-align:center;color:#a77b25;font-weight:bold;letter-spacing:2px;font-size:11px;margin-top:5px}
+#loading,#error{text-align:center;padding:25px;color:#52627a}
+#error{display:none;color:#b42318;font-weight:bold}
+.actions{text-align:center;margin:20px auto}
+button{background:#102e56;color:white;border:0;border-radius:8px;padding:13px 22px;margin:5px;font-weight:bold;font-size:14px}
+button.secondary{background:#66758a}
+.warning{text-align:center;margin:0 auto 15px;max-width:680px;background:#fff0d9;color:#8b4b0b;border-radius:8px;padding:10px;font-size:12px;font-weight:bold}
+@media(max-width:520px){
+ body{padding:12px 6px}
+ .card{width:100%;aspect-ratio:1.55/1;border-radius:12px}
+ .front{padding:9px}
+ .top{gap:7px;min-height:48px}
+ .logo{width:51px;height:51px;border-width:2px}
+ .org{padding-right:15px}
+ .org h2{font-size:clamp(13px,4vw,19px);white-space:normal}
+ .motto{font-size:10px}
+ .motto:before,.motto:after{width:13px;margin:0 3px}
+ .banner{margin:5px 0 6px 50px;padding:5px;font-size:10px}
+ .front-body{grid-template-columns:76px 1fr 63px;gap:6px}
+ .photo{height:94px;border-width:2px;font-size:9px}
+ .field{grid-template-columns:57px 5px minmax(0,1fr);gap:2px;margin:5px 0;font-size:9px}
+ .field.id .value{font-size:9px}
+ .qr-frame{width:62px;height:62px;padding:3px;border-width:2px}
+ .qr{width:52px;height:52px}
+ .qr img,.qr canvas{max-width:52px;max-height:52px}
+ .qr-label{font-size:7px}
+ .mountains{height:34px;bottom:28px}
+ .front-footer{padding-top:5px;font-size:7px}
+ .slogan{font-size:9px}
+ .test{padding:4px 6px}
+ .back{padding:9px}
+ .back-top{gap:6px}
+ .back-logo{width:44px;height:44px}
+ .back-brand h2{font-size:clamp(13px,3.6vw,19px)}
+ .tagline{font-size:9px}
+ .back-rule{margin:5px 0}
+ .back-content{grid-template-columns:67px 1fr 83px;gap:6px}
+ .back-qr{padding-right:5px}
+ .back-qr .qr-frame{width:62px;height:62px}
+ .back-qr .qr{width:52px;height:52px}
+ .back-qr .qr img,.back-qr .qr canvas{max-width:52px;max-height:52px}
+ .section-title{font-size:9px;padding:4px;margin-bottom:4px}
+ .back-field{grid-template-columns:62px 4px 1fr;gap:2px;font-size:7px;margin:5px 0}
+ .mission p{font-size:8px;line-height:1.3}
+ .mission strong{font-size:8px}
+ .back-footer{padding:5px;font-size:7px;margin-top:4px}
+ .flag{width:20px;height:25px}
+ .bottom-motto{font-size:8px;margin-top:3px}
+ .back-notice{font-size:7px}
+}
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ body{padding:0;background:white}
+ .heading,.actions{display:none!important}
+ .cards{gap:12mm}
+ .card{width:160mm;max-width:none;break-inside:avoid;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="heading">
+<h1>RR COMMUNITY NEPAL</h1>
+<p>Membership Identification Card Preview</p>
+</header>
+
+<div id="loading">Loading membership information...</div>
+<div id="error"></div>
+
+<main id="cardArea" style="display:none">
+<section class="card front">
+ <div class="front-inner">
+  <div class="top">
+   <img class="logo" src="logo.png" alt="RR Community Nepal Logo">
+   <div class="org">
+    <h2>RR COMMUNITY NEPAL</h2>
+    <div class="motto">एकता • सेवा • समाज</div>
+   </div>
+  </div>
+  <div class="banner">MEMBERSHIP IDENTIFICATION CARD</div>
+
+  <div class="front-body">
+   <div class="photo" id="photoBox">MEMBER<br>PHOTO</div>
+   <div class="data">
+    <div class="field"><span class="key">Full Name</span><span>:</span><span class="value" id="memberName">—</span></div>
+    <div class="field id"><span class="key">Member ID</span><span>:</span><span class="value" id="memberId">—</span></div>
+    <div class="field"><span class="key">Phone</span><span>:</span><span class="value" id="phone">—</span></div>
+    <div class="field"><span class="key">Country</span><span>:</span><span class="value">Nepal</span></div>
+    <div class="field"><span class="key">Status</span><span>:</span><span class="value" id="frontStatus">TEST APPLICATION</span></div>
+   </div>
+   <div class="qr-side">
+    <div class="qr-frame"><div class="qr" id="frontQR"></div></div>
+    <div class="qr-label">Application Reference</div>
+   </div>
+  </div>
+
+  <svg class="mountains" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+   <path d="M0 100 L75 30 L105 62 L160 5 L220 70 L260 32 L310 75 L350 20 L400 80 L400 100Z" fill="#a9c7e8" opacity=".8"/>
+   <path d="M75 30 L91 48 L105 62 L94 54 L84 57Z M160 5 L181 36 L169 28 L160 38 L150 27Z M350 20 L370 47 L356 40 L348 50 L340 39Z" fill="#fff"/>
+   <path d="M0 100 L120 68 L180 85 L260 55 L320 88 L400 60 L400 100Z" fill="#315f8c" opacity=".7"/>
+  </svg>
+
+  <div class="front-footer">
+   <span class="slogan">Together for a Better Society</span>
+   <span class="not-official" id="frontNotice">Not an Official Membership Card</span>
+   <span class="test" id="testLabel">TEST ONLY</span>
+  </div>
+ </div>
+</section>
+
+<section class="card back">
+ <div class="back-inner">
+  <div class="back-top">
+   <img class="back-logo" src="logo.png" alt="RR Community Nepal Logo">
+   <div class="back-brand">
+    <h2>RR COMMUNITY NEPAL</h2>
+    <div class="motto">एकता • सेवा • समाज</div>
+    <div class="tagline">Build a United, Peaceful and Prosperous Community</div>
+   </div>
+  </div>
+  <div class="back-rule"></div>
+
+  <div class="back-content">
+   <div class="back-qr">
+    <div class="qr-frame"><div class="qr" id="backQR"></div></div>
+   </div>
+
+   <div class="app-details">
+    <div class="section-title">Application Details</div>
+    <div class="back-field"><span>Application No.</span><span>:</span><span class="val" id="applicationNumber">—</span></div>
+    <div class="back-field"><span>Application Status</span><span>:</span><span class="val red" id="applicationStatus">TEST APPLICATION</span></div>
+    <div class="back-field"><span>Issue Date</span><span>:</span><span class="val" id="issueDate">—</span></div>
+    <div class="back-field"><span>Valid Till</span><span>:</span><span class="val" id="validTill">After Approval</span></div>
+    <div class="back-notice" id="backNotice">NOT VALID BEFORE APPROVAL</div>
+   </div>
+
+   <div class="mission">
+    <div class="section-title">Our Mission</div>
+    <p>Social Service,<br>Community Development<br>and a Better Future for All.</p>
+    <strong>एकता • सेवा • समाज</strong>
+   </div>
+  </div>
+
+  <div class="back-footer">
+   <span>RR COMMUNITY NEPAL</span>
+   <span>Membership & Community Service</span>
+   <svg class="flag" viewBox="0 0 60 80" aria-label="Nepal flag">
+    <path d="M5 5 L48 34 L25 34 L48 62 L5 62 Z" fill="#dc143c" stroke="#153c83" stroke-width="5" stroke-linejoin="miter"/>
+    <path d="M18 20 A8 8 0 1 0 31 27 A10 10 0 1 1 18 20" fill="white"/>
+    <path d="M17 43 L21 34 L25 43 L21 41Z" fill="white"/>
+   </svg>
+  </div>
+  <div class="bottom-motto">—— एकता • सेवा • समाज ——</div>
+ </div>
+</section>
+</main>
+
+<div class="actions" id="actions" style="display:none">
+ <button onclick="window.print()">Print / Save as PDF</button>
+ <button class="secondary" onclick="location.href='profile.html'">Back to Profile</button>
+</div>
+
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {ref,get} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const appNo=new URLSearchParams(location.search).get("app");
+const loading=document.getElementById("loading");
+const errorBox=document.getElementById("error");
+
+function fail(message){
+ loading.style.display="none";
+ errorBox.style.display="block";
+ errorBox.textContent=message;
+}
+function put(id,value){
+ document.getElementById(id).textContent =
+ value===undefined||value===null||value==="" ? "—" : String(value);
+}
+function createQR(id){
+ const el=document.getElementById(id);
+ el.innerHTML="";
+ if(typeof QRCode==="undefined"){
+  el.textContent="QR unavailable";
+  return;
+ }
+ new QRCode(el,{
+  text:appNo,
+  width:90,
+  height:90,
+  colorDark:"#102b50",
+  colorLight:"#ffffff",
+  correctLevel:QRCode.CorrectLevel.M
+ });
+}
+function formatDate(value){
+ if(!value)return "—";
+ const date=new Date(value);
+ if(Number.isNaN(date.getTime()))return "—";
+ return date.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+}
+
+if(!appNo){
+ fail("Application number is missing. Open this card from your profile.");
+}else{
+ onAuthStateChanged(auth,async user=>{
+  if(!user){
+   fail("Please log in first, then open your membership card.");
+   return;
+  }
+  try{
+   const snap=await get(ref(db,"membershipApplications/"+appNo));
+   if(!snap.exists()){
+    fail("Application record was not found.");
+    return;
+   }
+   const data=snap.val();
+   if(data.applicantUid!==user.uid){
+    fail("Access denied. This application does not belong to your account.");
+    return;
+   }
+
+   const approved=String(data.status||"").toLowerCase()==="approved" && !!data.memberId;
+   put("memberName",data.fullName);
+   put("memberId",approved?data.memberId:"NOT APPROVED");
+   put("phone",data.phone);
+   put("applicationNumber",appNo);
+   put("applicationStatus",approved?"APPROVED":"TEST APPLICATION");
+   put("frontStatus",approved?"APPROVED MEMBER":"TEST APPLICATION");
+   put("issueDate",formatDate(data.approvedAt||data.submittedAt));
+   put("validTill",approved?(data.validTill||"As recorded by organization"):"After Approval");
+
+   if(approved){
+    put("testLabel","APPROVED");
+    put("frontNotice","RR COMMUNITY NEPAL");
+    put("backNotice","MEMBERSHIP APPROVED");
+    document.getElementById("testLabel").style.background="#247447";
+    document.getElementById("applicationStatus").classList.remove("red");
+   }else{
+    put("testLabel","TEST ONLY");
+    put("frontNotice","Not an Official Membership Card");
+    put("backNotice","NOT VALID BEFORE APPROVAL");
+   }
+
+   createQR("frontQR");
+   createQR("backQR");
+
+   loading.style.display="none";
+   document.getElementById("cardArea").style.display="flex";
+   document.getElementById("actions").style.display="block";
+  }catch(err){
+   console.error(err);
+   fail("Could not load application details. Check internet connection and Firebase access.");
+  }
+ });
+}
+</script>
+</body>
+</html>

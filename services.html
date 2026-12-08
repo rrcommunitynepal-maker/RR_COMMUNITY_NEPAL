@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RR COMMUNITY NEPAL का सामाजिक सेवा तथा कार्यक्रमहरू">
+<title>हाम्रा सेवाहरू | RR COMMUNITY NEPAL</title>
+<link rel="stylesheet" href="public.css">
+<style>
+.services-hero{
+  background:linear-gradient(115deg,#142f59,#183B70,#28558d);
+  color:white;padding:55px 20px;text-align:center
+}
+.services-hero h1{font-size:clamp(25px,5vw,38px);margin:12px 0}
+.services-hero p{max-width:700px;margin:auto;color:#e5edf8;font-size:13px;line-height:1.9}
+.service-page{max-width:1180px;margin:auto;padding:45px 18px}
+.service-intro{text-align:center;margin-bottom:30px}
+.service-intro h2{color:#183B70;font-size:25px;margin:10px}
+.service-intro p{color:#64748b;font-size:13px}
+.all-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.service-item{
+ background:white;border:1px solid #e3e8ef;border-radius:13px;
+ padding:18px;box-shadow:0 5px 18px #183b700a
+}
+.service-item .emoji{font-size:30px}
+.service-item h3{font-size:15px;color:#183B70;margin:9px 0}
+.service-item p{font-size:12px;color:#64748b;line-height:1.8}
+.service-item details{margin-top:12px;border-top:1px solid #edf0f5;padding-top:10px}
+.service-item summary{cursor:pointer;color:#176B48;font-size:12px;font-weight:bold}
+.service-item details p{margin-top:9px}
+.service-status{
+ display:inline-block;background:#edf2fa;color:#183B70;
+ border-radius:20px;padding:4px 9px;font-size:10px;margin-top:10px
+}
+.service-notice{
+ margin:30px 0;padding:18px;border-left:4px solid #176B48;
+ background:#f0f7f2;border-radius:8px;color:#40516b;
+ font-size:12px;line-height:1.9
+}
+.page-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+.page-actions a{padding:11px 17px;border-radius:8px;font-size:12px;font-weight:bold}
+.home-link{background:#edf2fa;color:#183B70}
+.member-link{background:#B82D3B;color:white}
+@media(max-width:800px){.all-services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){
+ .all-services{grid-template-columns:1fr}
+ .service-page{padding:32px 14px}
+ .services-hero{padding:42px 17px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+ <div class="header-inner">
+  <a class="brand" href="index.html">
+   <img src="logo.png" alt="RR COMMUNITY NEPAL">
+   <span><strong>RR COMMUNITY NEPAL</strong><small>एकता • सेवा • समाज</small></span>
+  </a>
+  <a class="home-link" href="index.html">← गृहपृष्ठ</a>
+ </div>
+</header>
+
+<section class="services-hero">
+ <span class="eyebrow">एकता • सेवा • समाज</span>
+ <h1>हाम्रा सामाजिक सेवाहरू</h1>
+ <p>समुदायको आवश्यकता, मानवता, समान अवसर र सामाजिक विकासका लागि RR COMMUNITY NEPAL का सेवा क्षेत्रहरू।</p>
+</section>
+
+<main class="service-page">
+ <div class="service-intro">
+  <span class="section-tag">हाम्रो कार्यक्षेत्र</span>
+  <h2>१६ प्रमुख सेवा विभाग</h2>
+  <p>कुनै सेवाको विवरण खोल्न त्यसको “विवरण हेर्नुहोस्” थिच्नुहोस्।</p>
+ </div>
+
+ <div class="all-services" id="serviceList"></div>
+
+ <div class="service-notice">
+  <strong>महत्त्वपूर्ण जानकारी:</strong>
+  यी संस्थाका सेवा तथा कार्यक्रमका कार्यक्षेत्र हुन्। कुनै कार्यक्रम सञ्चालनमा आएको, सहयोग स्वीकृत भएको वा रकम उपलब्ध भएको दाबी यस पेजले गर्दैन। कार्यक्रमहरू स्रोत, संस्थागत निर्णय र आवश्यक स्वीकृतिअनुसार सञ्चालन हुनेछन्।
+ </div>
+
+ <div class="page-actions">
+  <a class="home-link" href="index.html">गृहपृष्ठमा फर्कनुहोस्</a>
+  <a class="member-link" href="membership.html">सदस्यता लिनुहोस्</a>
+ </div>
+</main>
+
+<footer class="site-footer">
+ <div class="footer-brand">
+  <img src="logo.png" alt="Logo">
+  <div><strong>RR COMMUNITY NEPAL</strong><p>एकता • सेवा • समाज</p></div>
+ </div>
+ <p>समुदायको एकता र सामाजिक सेवाका लागि साझा प्रयास।</p>
+ <div class="footer-bottom">© RR COMMUNITY NEPAL</div>
+</footer>
+
+<script>
+const services = [
+ ["🎓","शिक्षा तथा विद्यार्थी सहयोग","छात्रवृत्ति, शैक्षिक सामग्री, विद्यालय सहयोग र विद्यार्थीको शैक्षिक अवसर विस्तार।","आवश्यकतामा रहेका विद्यार्थीको पहिचान, सहयोगका मापदण्ड र छात्रवृत्ति कार्यक्रम व्यवस्थित गर्ने।"],
+ ["🏥","स्वास्थ्य सेवा तथा जनचेतना","स्वास्थ्य शिविर, स्वास्थ्य शिक्षा, रक्तदान समन्वय र जनचेतनामूलक कार्यक्रम।","स्वास्थ्य संस्थासँग सहकार्य गरी स्वास्थ्य परीक्षण तथा सचेतना अभियान सञ्चालन गर्ने।"],
+ ["🤝","गरिब तथा विपन्न परिवार सहयोग","खाद्यान्न, लत्ताकपडा, आधारभूत आवश्यकता र विपन्न परिवारलाई सहयोग।","आवश्यकता पहिचान र पारदर्शी सहयोग प्रक्रियामार्फत परिवारलाई सहायता पुर्‍याउने।"],
+ ["👩","महिला सशक्तीकरण","महिला नेतृत्व, सीप विकास, आर्थिक आत्मनिर्भरता र अधिकारसम्बन्धी चेतना।","महिलाको सहभागिता र क्षमता विकासका लागि तालिम तथा सामुदायिक कार्यक्रम गर्ने।"],
+ ["🧒","बालबालिका संरक्षण तथा विकास","बालअधिकार, शिक्षा, सुरक्षा र बालमैत्री वातावरण प्रवर्द्धन।","बालबालिकाको गोपनीयता र सुरक्षालाई प्राथमिकता दिँदै सम्बन्धित निकायसँग समन्वय गर्ने।"],
+ ["🧓","ज्येष्ठ नागरिक तथा अपाङ्गता सहयोग","ज्येष्ठ नागरिकको सम्मान, पहुँचयोग्यता र अपाङ्गता भएका व्यक्तिलाई सहयोग।","आवश्यकताअनुसार सहयोग, पहुँचमैत्री सेवा र समुदायको साथ विस्तार गर्ने।"],
+ ["🛠️","रोजगार तथा सीप विकास","व्यावसायिक तालिम, सीप आदानप्रदान, रोजगार सूचना र स्वरोजगार।","सीप पहिचान, तालिम र रोजगारदातासँग सम्पर्कका अवसर सिर्जना गर्ने।"],
+ ["⚽","युवा तथा खेलकुद","युवा नेतृत्व, खेलकुद, प्रतिभा विकास र सकारात्मक युवा सहभागिता।","खेलकुद तथा सिर्जनात्मक गतिविधिमार्फत युवालाई सामाजिक काममा जोड्ने।"],
+ ["🌳","वातावरण तथा सरसफाइ","वृक्षरोपण, फोहोर व्यवस्थापन, सरसफाइ र वातावरण संरक्षण।","स्थानीय समुदायसँग मिलेर सरसफाइ तथा वातावरणमैत्री अभियान सञ्चालन गर्ने।"],
+ ["🚨","विपद् तथा आपत्कालीन राहत","प्राकृतिक विपद्, दुर्घटना वा आपत्कालीन अवस्थामा राहत समन्वय।","सम्बन्धित निकायसँग समन्वय गरी आवश्यक राहत तथा स्वयंसेवक परिचालन गर्ने।"],
+ ["⚖️","सामाजिक न्याय तथा जनचेतना","समानता, सामाजिक सद्भाव, अधिकार र जिम्मेवारीबारे जनचेतना।","भेदभावरहित समाज र जिम्मेवार नागरिक सहभागिताका कार्यक्रम गर्ने।"],
+ ["🌏","प्रवासी नेपाली सहयोग","विदेशमा रहेका नेपालीबीच सम्पर्क, सूचना, सीप र सामुदायिक सहकार्य।","देश तथा समुदायअनुसार वैधानिक र सुरक्षित सहयोग सञ्जाल विकास गर्ने।"],
+ ["🎭","कला, संस्कृति तथा परम्परा","भाषा, कला, संस्कृति, चाडपर्व र मौलिक परम्पराको संरक्षण।","स्थानीय संस्कृति र विविधताको सम्मान गर्दै सांस्कृतिक कार्यक्रम गर्ने।"],
+ ["🏘️","समुदाय तथा पूर्वाधार विकास","सामुदायिक स्थान, सार्वजनिक सुविधा र स्थानीय विकासमा सहकार्य।","समुदायको प्राथमिकता पहिचान गरी सम्बन्धित निकायसँग विकासकार्यमा सहकार्य गर्ने।"],
+ ["🫶","स्वयंसेवक तथा मानवीय सेवा","स्वयंसेवक परिचालन, सेवा अभियान र मानवीय सहयोग।","स्वयंसेवक दर्ता, जिम्मेवारी, सुरक्षा र कार्यसम्पादनको व्यवस्थित प्रणाली बनाउने।"],
+ ["🏛️","सुशासन तथा संस्थागत विकास","नियमावली, पारदर्शिता, जवाफदेहिता, बैठक र संस्थागत क्षमता विकास।","निर्णय अभिलेख, आर्थिक पारदर्शिता, नियमावली र जिम्मेवारी प्रणाली सुदृढ गर्ने।"]
+];
+
+document.getElementById("serviceList").innerHTML = services.map((s,i) => `
+ <article class="service-item">
+  <div class="emoji">${s[0]}</div>
+  <h3>${String(i+1).padStart(2,"0")}. ${s[1]}</h3>
+  <p>${s[2]}</p>
+  <span class="service-status">सेवा क्षेत्र</span>
+  <details>
+   <summary>विवरण हेर्नुहोस् ＋</summary>
+   <p>${s[3]}</p>
+  </details>
+ </article>
+`).join("");
+</script>
+</body>
+</html>

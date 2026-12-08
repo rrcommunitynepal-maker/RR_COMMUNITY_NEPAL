@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183B70">
+<title>सूचना केन्द्र - RR COMMUNITY NEPAL</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--blue:#183B70;
+--red:#B82D3B;
+--green:#176B48;
+--bg:#F4F6FA;
+--border:#E3E8EF;
+--muted:#64748B;
+}
+body{
+font-family:Arial,"Noto Sans Devanagari",sans-serif;
+background:var(--bg);
+color:#172238;
+padding-bottom:80px;
+}
+header{
+background:white;
+padding:12px 15px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--border);
+position:sticky;
+top:0;
+z-index:10;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+width:45px;height:45px;border-radius:50%;
+border:2px solid #E5B52B;overflow:hidden;
+}
+.logo img{width:100%;height:100%;object-fit:contain}
+.brand h2{font-size:15px;color:var(--blue)}
+.brand p{font-size:11px;color:var(--green);margin-top:4px}
+.back{
+background:#EDF2FA;color:var(--blue);
+border:0;padding:10px 12px;border-radius:9px;
+font-weight:bold;
+}
+.container{max-width:650px;margin:auto;padding:15px}
+.hero{
+background:linear-gradient(135deg,#183B70,#2C568B);
+color:white;padding:22px 18px;border-radius:17px;
+margin:8px 0 18px;
+}
+.hero .icon{font-size:30px}
+.hero h1{font-size:23px;margin:12px 0 8px}
+.hero p{font-size:13px;line-height:1.7;opacity:.9}
+.stats{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:9px;margin-bottom:20px;
+}
+.stat{
+background:white;border:1px solid var(--border);
+border-radius:12px;padding:13px 5px;text-align:center;
+}
+.stat h2{font-size:22px;color:var(--blue)}
+.stat p{font-size:11px;color:var(--muted);margin-top:5px}
+.search{
+width:100%;padding:13px;border:1px solid var(--border);
+border-radius:10px;background:white;font-size:14px;
+outline:none;margin-bottom:13px;
+}
+.filters{
+display:flex;gap:8px;overflow-x:auto;
+padding-bottom:8px;margin-bottom:15px;
+}
+.filter{
+white-space:nowrap;border:1px solid var(--border);
+background:white;color:#475569;padding:9px 14px;
+border-radius:22px;font-size:12px;
+}
+.filter.active{background:var(--blue);color:white;border-color:var(--blue)}
+.heading{
+display:flex;justify-content:space-between;
+align-items:center;margin:15px 0 12px;
+}
+.heading h2{font-size:17px;color:var(--blue)}
+.heading span{font-size:11px;color:var(--muted)}
+.notice-card{
+background:white;border:1px solid var(--border);
+border-radius:14px;padding:15px;margin-bottom:12px;
+cursor:pointer;box-shadow:0 3px 10px rgba(20,40,70,.03);
+}
+.notice-top{
+display:flex;justify-content:space-between;
+align-items:center;margin-bottom:10px;
+gap:8px;
+}
+.category{
+font-size:10px;padding:5px 9px;border-radius:20px;
+background:#EAF1FC;color:var(--blue);font-weight:bold;
+}
+.category.urgent{background:#FDEBEC;color:var(--red)}
+.category.event{background:#E8F5ED;color:var(--green)}
+.new{font-size:10px;color:var(--red);font-weight:bold}
+.notice-card h3{font-size:15px;color:var(--blue);line-height:1.5;margin-bottom:7px}
+.notice-card p{
+font-size:12px;color:#64748B;line-height:1.7;
+display:-webkit-box;-webkit-line-clamp:2;
+-webkit-box-orient:vertical;overflow:hidden;
+}
+.meta{
+display:flex;justify-content:space-between;
+align-items:center;margin-top:12px;
+padding-top:10px;border-top:1px solid #F0F2F6;
+font-size:10px;color:var(--muted);
+}
+.empty{
+display:none;text-align:center;padding:35px 15px;
+color:var(--muted);background:white;border-radius:13px;
+}
+.empty div{font-size:35px;margin-bottom:10px}
+.detail{
+display:none;background:white;border-radius:15px;
+padding:18px;border:1px solid var(--border);
+margin-top:10px;
+}
+.detail h2{font-size:20px;color:var(--blue);margin:13px 0}
+.detail p{font-size:14px;line-height:1.9;color:#475569;white-space:pre-wrap}
+.detail .date{font-size:11px;color:var(--muted)}
+.detail button{
+margin-top:18px;background:var(--blue);color:white;
+border:0;padding:11px 18px;border-radius:9px;
+}
+.info{
+background:#F0F8F3;border:1px solid #D5EBDD;
+border-radius:12px;padding:14px;margin-top:20px;
+font-size:12px;line-height:1.7;color:#315B43;
+}
+.admin-link{
+display:block;text-align:center;margin-top:17px;
+background:var(--blue);color:white;text-decoration:none;
+padding:13px;border-radius:10px;font-size:13px;font-weight:bold;
+}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:11px;line-height:1.8}
+nav{
+position:fixed;bottom:0;left:0;width:100%;
+background:white;border-top:1px solid var(--border);
+display:flex;justify-content:space-around;
+padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+z-index:20;
+}
+nav a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:10px}
+nav span{display:block;font-size:20px;margin-bottom:4px}
+nav a.active{color:var(--blue);font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">
+<div class="logo"><img src="./logo.png" alt="Logo"></div>
+<div>
+<h2>RR COMMUNITY</h2>
+<p>एकता • सेवा • समाज</p>
+</div>
+</div>
+<button class="back" onclick="location.href='index.html'">← गृहपृष्ठ</button>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<div class="icon">📢</div>
+<h1>आधिकारिक सूचना केन्द्र</h1>
+<p>RR COMMUNITY NEPAL का सूचना, घोषणा, कार्यक्रम तथा महत्त्वपूर्ण जानकारी यहाँ प्राप्त गर्नुहोस्।</p>
+</section>
+
+<section class="stats">
+<div class="stat"><h2 id="total">०</h2><p>कुल सूचना</p></div>
+<div class="stat"><h2 id="unread">०</h2><p>नपढिएको</p></div>
+<div class="stat"><h2 id="important">०</h2><p>महत्त्वपूर्ण</p></div>
+</section>
+
+<input id="search" class="search" placeholder="🔍 सूचना खोज्नुहोस्..." oninput="renderNotices()">
+
+<div class="filters">
+<button class="filter active" onclick="setFilter('all',this)">सबै सूचना</button>
+<button class="filter" onclick="setFilter('urgent',this)">जरुरी</button>
+<button class="filter" onclick="setFilter('general',this)">सामान्य</button>
+<button class="filter" onclick="setFilter('event',this)">कार्यक्रम</button>
+<button class="filter" onclick="setFilter('unread',this)">नपढिएको</button>
+</div>
+
+<div id="listView">
+<div class="heading">
+<h2>नयाँ घोषणाहरू</h2>
+<span id="count">० सूचना</span>
+</div>
+<div id="noticeList"></div>
+<div class="empty" id="empty">
+<div>📭</div>
+<strong>कुनै सूचना भेटिएन</strong>
+<p style="margin-top:7px;font-size:12px">नयाँ सूचना प्रकाशित भएपछि यहाँ देखिनेछ।</p>
+</div>
+</div>
+
+<div class="detail" id="detailView">
+<button onclick="closeDetail()">← सबै सूचना</button>
+<div id="detailContent"></div>
+</div>
+
+<div class="info">
+<strong>🔔 सूचना सम्बन्धी जानकारी</strong><br>
+आधिकारिक सूचना संस्थाका अधिकृत व्यक्तिहरूबाट प्रकाशित गरिनेछ। नयाँ सूचना प्राप्त गर्न मोबाइलमा Notification अनुमति आवश्यक पर्न सक्छ।
+</div>
+
+<a href="login.html" class="admin-link">प्रशासनिक लगइन →</a>
+
+</main>
+
+<footer>
+<strong>RR COMMUNITY NEPAL</strong>
+<p>एकता • सेवा • समाज</p>
+<p>© RR COMMUNITY NEPAL</p>
+</footer>
+
+<nav>
+<a href="index.html"><span>🏠</span>गृहपृष्ठ</a>
+<a href="membership.html"><span>👥</span>सदस्यता</a>
+<a href="dashboard.html"><span>▦</span>सेवाहरू</a>
+<a href="announcements.html" class="active"><span>🔔</span>सूचना</a>
+<a href="login.html"><span>♙</span>प्रोफाइल</a>
+</nav>
+
+<script>
+// सूचना सूची
+// अहिले देखाइएका सामग्री उदाहरणका लागि स्थानीय रूपमा छन्।
+const notices = [
+{
+id:1,
+title:"RR COMMUNITY NEPAL मा हार्दिक स्वागत",
+category:"general",
+label:"सामान्य सूचना",
+date:"प्रारम्भिक घोषणा",
+body:"RR COMMUNITY NEPAL को आधिकारिक डिजिटल प्लेटफर्ममा यहाँहरूलाई हार्दिक स्वागत छ।\n\nएकता, सेवा र समाजको हितका लागि हामी सबै मिलेर अगाडि बढौँ।\n\nसंस्थासम्बन्धी आधिकारिक सूचना र गतिविधिहरू यस सूचना केन्द्रमार्फत प्रकाशित गरिनेछन्।",
+isNew:true
+},
+{
+id:2,
+title:"आधिकारिक सूचना तथा घोषणा प्रणाली",
+category:"event",
+label:"कार्यक्रम",
+date:"प्रणाली जानकारी",
+body:"यस सूचना केन्द्रबाट संस्थाका आधिकारिक घोषणा, कार्यक्रम, बैठक, सदस्यता र अन्य महत्त्वपूर्ण जानकारी प्रकाशित गरिनेछ।\n\nनयाँ सुविधा सञ्चालनमा आएपछि सदस्यहरूले मोबाइल Notification पनि प्राप्त गर्न सक्नेछन्।",
+isNew:true
+}
+];
+
+let currentFilter="all";
+let readIds=JSON.parse(localStorage.getItem("rr_notice_reads")||"[]");
+
+function nepaliNumber(n){
+return String(n).replace(/[0-9]/g,d=>"०१२३४५६७८९"[d]);
+}
+
+function setFilter(filter,button){
+currentFilter=filter;
+document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+renderNotices();
+}
+
+function renderNotices(){
+const search=document.getElementById("search").value.toLowerCase();
+let filtered=notices.filter(n=>{
+const matchText=(n.title+" "+n.body+" "+n.label).toLowerCase().includes(search);
+const matchCategory=
+currentFilter==="all"||
+(currentFilter==="unread"&&!readIds.includes(n.id))||
+n.category===currentFilter;
+return matchText&&matchCategory;
+});
+
+document.getElementById("noticeList").innerHTML=filtered.map(n=>`
+<div class="notice-card" onclick="openNotice(${n.id})">
+<div class="notice-top">
+<span class="category ${n.category}">${n.label}</span>
+${!readIds.includes(n.id)?'<span class="new">● नयाँ</span>':'<span style="font-size:10px;color:#64748B">पढिएको</span>'}
+</div>
+<h3>${n.title}</h3>
+<p>${n.body}</p>
+<div class="meta">
+<span>📅 ${n.date}</span>
+<span>पूरा पढ्नुहोस् →</span>
+</div>
+</div>
+`).join("");
+
+document.getElementById("empty").style.display=filtered.length?"none":"block";
+document.getElementById("count").textContent=nepaliNumber(filtered.length)+" सूचना";
+document.getElementById("total").textContent=nepaliNumber(notices.length);
+document.getElementById("unread").textContent=nepaliNumber(notices.filter(n=>!readIds.includes(n.id)).length);
+document.getElementById("important").textContent=nepaliNumber(notices.filter(n=>n.category==="urgent").length);
+}
+
+function openNotice(id){
+const n=notices.find(x=>x.id===id);
+if(!n)return;
+
+if(!readIds.includes(id)){
+readIds.push(id);
+localStorage.setItem("rr_notice_reads",JSON.stringify(readIds));
+}
+
+document.getElementById("listView").style.display="none";
+document.getElementById("detailView").style.display="block";
+
+document.getElementById("detailContent").innerHTML=`
+<span class="category ${n.category}">${n.label}</span>
+<h2>${n.title}</h2>
+<div class="date">📅 ${n.date}</div>
+<p style="margin-top:18px">${n.body}</p>
+`;
+
+window.scrollTo({top:0,behavior:"smooth"});
+renderNotices();
+}
+
+function closeDetail(){
+document.getElementById("detailView").style.display="none";
+document.getElementById("listView").style.display="block";
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+renderNotices();
+</script>
+
+</body>
+</html>

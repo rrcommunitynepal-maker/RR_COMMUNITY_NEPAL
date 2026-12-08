@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183B70">
+<title>Admin Dashboard | RR COMMUNITY NEPAL</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#F4F7FB;color:#172238}
+header{background:#183B70;color:white;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h2{font-size:17px}
+header p{font-size:11px;margin-top:5px;opacity:.85}
+.logout{background:#B82D3B;color:white;border:0;border-radius:8px;padding:10px 13px;font-weight:bold}
+.container{max-width:850px;margin:auto;padding:16px}
+.welcome{background:white;border:1px solid #E1E7F0;border-radius:15px;padding:20px;margin-bottom:18px}
+.admin-label{display:inline-block;background:#E7F5EC;color:#176B48;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:bold;margin-bottom:12px}
+.welcome h1{color:#183B70;font-size:23px;margin-bottom:8px}
+.welcome p{color:#64748B;font-size:13px;line-height:1.7}
+.section-title{color:#183B70;font-size:17px;margin:24px 0 12px}
+.section-note{font-size:12px;color:#64748B;margin:-5px 0 12px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:white;border:1px solid #E1E7F0;border-radius:13px;padding:15px 12px;min-height:125px;text-decoration:none;color:inherit;display:block;text-align:left;width:100%;font:inherit}
+.card:active{transform:scale(.98)}
+.card .icon{font-size:26px;display:block;margin-bottom:9px}
+.card h3{color:#183B70;font-size:14px;margin-bottom:6px}
+.card p{color:#64748B;font-size:11px;line-height:1.5}
+.card .status{display:inline-block;margin-top:9px;padding:4px 7px;border-radius:6px;background:#FFF3D9;color:#8B641A;font-size:10px;font-weight:bold}
+.card.ready .status{background:#E7F5EC;color:#176B48}
+.overview{background:white;border:1px solid #E1E7F0;border-radius:13px;padding:16px}
+.overview p{font-size:12px;color:#64748B;line-height:1.7}
+.info{background:#FFF8E8;border:1px solid #F0DFB6;border-radius:12px;padding:15px;margin-top:22px}
+.info h3{color:#8B641A;font-size:14px;margin-bottom:7px}
+.info p{color:#66552F;font-size:12px;line-height:1.7}
+footer{text-align:center;color:#64748B;font-size:11px;padding:25px 10px}
+#loading,#denied{position:fixed;inset:0;background:#F4F7FB;z-index:100;display:flex;justify-content:center;align-items:center;padding:25px;text-align:center}
+#denied{display:none}
+.status-box{max-width:380px;background:white;border-radius:15px;padding:25px;border:1px solid #E1E7F0}
+.status-box h2{color:#183B70;margin-bottom:12px}
+.status-box p{color:#64748B;font-size:13px;line-height:1.7}
+.status-box button{margin-top:18px;background:#183B70;color:white;border:0;border-radius:9px;padding:12px 20px;font-weight:bold}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+  <div>
+    <h2 style="color:#183B70">RR COMMUNITY NEPAL</h2>
+    <p style="margin-top:12px;color:#64748B">Admin अधिकार जाँच हुँदैछ...</p>
+  </div>
+</div>
+
+<div id="denied">
+  <div class="status-box">
+    <h2>पहुँच अनुमति छैन</h2>
+    <p id="deniedMessage">यो पृष्ठ खोल्न Admin अनुमति आवश्यक छ।</p>
+    <button id="backButton">लगइन पृष्ठमा जानुहोस्</button>
+  </div>
+</div>
+
+<div id="dashboard" style="display:none">
+
+<header>
+  <div>
+    <h2>RR COMMUNITY NEPAL</h2>
+    <p>ADMIN CONTROL PANEL</p>
+  </div>
+  <button class="logout" id="logoutBtn">Logout</button>
+</header>
+
+<main class="container">
+
+<section class="welcome">
+  <span class="admin-label">✓ अधिकृत Admin</span>
+  <h1>Admin Dashboard</h1>
+  <p>संस्थाको डिजिटल प्रणालीमा स्वागत छ। यहाँबाट उपलब्ध प्रशासनिक विभागहरू हेर्न र व्यवस्थापन गर्न सक्नुहुन्छ।</p>
+  <p id="adminEmail" style="margin-top:10px"></p>
+</section>
+
+<h2 class="section-title">मुख्य अवलोकन</h2>
+<section class="overview">
+  <p><strong>प्रणालीको अवस्था</strong></p>
+  <p>विभिन्न व्यवस्थापन विभागहरू क्रमशः निर्माण र जडान हुँदैछन्। वास्तविक सदस्य संख्या, आर्थिक विवरण तथा अन्य आँकडा Firebase जडान भएपछि मात्र देखाइनेछन्।</p>
+</section>
+
+<h2 class="section-title">१. मुख्य व्यवस्थापन</h2>
+<section class="grid">
+  <a class="card ready" href="dashboard.html">
+    <span class="icon">📊</span><h3>मुख्य प्रणाली</h3>
+    <p>संस्थाका उपलब्ध सेवाहरू हेर्नुहोस्</p>
+    <span class="status">पृष्ठ उपलब्ध</span>
+  </a>
+  <a class="card ready" href="member-admin.html">
+    <span class="icon">👥</span><h3>सदस्यता व्यवस्थापन</h3>
+    <p>सदस्यता आवेदन तथा जानकारी</p>
+    <span class="status">प्रारम्भिक पृष्ठ उपलब्ध</span>
+  </a>
+  <a class="card ready" href="announcements.html">
+    <span class="icon">📢</span><h3>सूचना एवं घोषणा</h3>
+    <p>संस्थाका सूचना हेर्नुहोस्</p>
+    <span class="status">प्रारम्भिक पृष्ठ उपलब्ध</span>
+  </a>
+  <button class="card" onclick="comingSoon('आर्थिक व्यवस्थापन')">
+    <span class="icon">💰</span><h3>आर्थिक व्यवस्थापन</h3>
+    <p>आम्दानी, खर्च, रसिद तथा आर्थिक रिपोर्ट</p>
+    <span class="status">तयारी हुँदैछ</span>
+  </button>
+  <a class="card ready" href="election-admin.html">
+    <span class="icon">🗳️</span><h3>निर्वाचन व्यवस्थापन</h3>
+    <p>चुनाव, उम्मेदवारी तथा मतदान</p>
+    <span class="status">प्रारम्भिक पृष्ठ उपलब्ध</span>
+  </a>
+</section>
+
+<h2 class="section-title">२. संगठन व्यवस्थापन</h2>
+<section class="grid">
+  <button class="card" onclick="comingSoon('स्वयंसेवक व्यवस्थापन')">
+    <span class="icon">🤝</span><h3>स्वयंसेवक व्यवस्थापन</h3>
+    <p>स्वयंसेवक आवेदन, टोली तथा जिम्मेवारी</p>
+    <span class="status">तयारी हुँदैछ</span>
+  </button>
+  <button class="card" onclick="comingSoon('टीम व्यवस्थापन')">
+    <span class="icon">🧑‍🤝‍🧑</span><h3>टीम व्यवस्थापन</h3>
+    <p>प्रारम्भिक टोली, भूमिका तथा सदस्य जिम्मेवारी</p>
+    <span class="status">तयारी हुँदैछ</span>
+  </button>
+  <button class="card" onclick="comingSoon('कार्य एवं परियोजना व्यवस्थापन')">
+    <span class="icon">📋</span><h3>कार्य एवं परियोजना</h3>
+    <p>काम बाँडफाँट, समयसीमा तथा प्रगति</p>
+    <span class="status">तयारी हुँदैछ</span>
+  </button>
+  <button class="card" onclick="comingSoon('बैठक एवं निर्णय व्यवस्थापन')">
+    <span class="icon">📝</span><h3>बैठक एवं निर्णय</h3>
+    <p>बैठक, छलफल तथा निर्णय अभिलेख</p>
+    <span class="status">तयारी हुँदैछ</span>
+  </button>
+</section>
+
+<h2 class="section-title">३. सामाजिक सेवा एवं सदस्य सहभागिता</h2>
+<section class="grid">
+  <a class="card" href="service-admin.html">
+    <span class="icon">❤️</span><h3>सामाजिक सेवा</h3>
+    <p>सामाजिक सेवा आवेदन हेर्नुहोस् र व्यवस्थापन गर्नुहोस्</p>
+    <span class="status">व्यवस्थापन खोल्नुहोस्</span>
+  </a>
+  <button class="card" onclick="comingSoon('सुझाव एवं गुनासो')">
+    <span class="icon">💬</span><h3>सुझाव एवं गुनासो</h3>
+    <p>सदस्यका सुझाव तथा गुनासो समीक्षा</p>
+    <span class="status">तयारी हुँदैछ</span>
+  </button>
+  <button class="card" onclick="comingSoon('सदस्य प्रोफाइल व्यवस्थापन')">
+    <span class="icon">🪪</span><h3>सदस्य प्रोफाइल</h3>
+    <p>सदस्य परिचय तथा सार्वजनिक विवरण</p>
+    <span class="status">तयारी हुँदैछ</span>
+  </button>
+  <button class="card" onclick="comingSoon('Notification व्यवस्थापन')">
+    <span class="icon">🔔</span><h3>Notification व्यवस्थापन</h3>
+    <p>सबै सदस्य वा समूहमा सूचना पठाउने</p>
+    <span class="status">तयारी हुँदैछ</span>
+  </button>
+</section>
+
+<h2 class="section-title">४. नियम, सुरक्षा एवं प्रतिवेदन</h2>
+<section class="grid">
+  <button class="card" onclick="comingSoon('Digital Rulebook')">
+    <span class="icon">📖</span><h3>Digital Rulebook</h3>
+    <p>संस्थाका नियम, नीति तथा कार्यविधि</p>
+    <span class="status">तयारी हुँदैछ</span>
+  </button>
+  <button class="card" onclick="comingSoon('Security एवं Admin Control')">
+    <span class="icon">🔐</span><h3>Security एवं Admin Control</h3>
+    <p>Admin भूमिका, अनुमति तथा सुरक्षा</p>
+    <span class="status">प्रारम्भिक सुरक्षा सक्रिय</span>
+  </button>
+  <button class="card" onclick="comingSoon('Reports एवं Audit')">
+    <span class="icon">📑</span><h3>Reports एवं Audit</h3>
+    <p>गतिविधि, निर्णय तथा लेखापरीक्षण अभिलेख</p>
+    <span class="status">तयारी हुँदैछ</span>
+  </button>
+</section>
+
+<section class="info">
+  <h3>🔐 सुरक्षा जानकारी</h3>
+  <p>यो Dashboard Firebase Login र Admin अनुमति जाँच गरेर मात्र खुल्छ। अधूरा व्यवस्थापन विभागहरू अहिले सूचना मात्र देखाउँछन्। तिनीहरूलाई वास्तविक कामका लागि अलग्गै सुरक्षित Backend र अनुमति प्रणाली जडान गर्नुपर्नेछ।</p>
+</section>
+
+</main>
+
+<footer>
+  RR COMMUNITY NEPAL<br>
+  एकता • सेवा • समाज
+</footer>
+
+</div>
+
+<script type="module">
+import { auth, db } from "./firebase.js";
+
+import {
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  ref,
+  get
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const loading = document.getElementById("loading");
+const denied = document.getElementById("denied");
+const dashboard = document.getElementById("dashboard");
+const deniedMessage = document.getElementById("deniedMessage");
+
+let checked = false;
+
+function showDenied(message) {
+  loading.style.display = "none";
+  dashboard.style.display = "none";
+  denied.style.display = "flex";
+  deniedMessage.textContent = message;
+}
+
+document.getElementById("backButton").addEventListener("click", () => {
+  window.location.href = "admin-login.html";
+});
+
+onAuthStateChanged(auth, async (user) => {
+  if (checked) return;
+  checked = true;
+
+  if (!user) {
+    showDenied("पहिले आफ्नो Admin खाताबाट Login गर्नुहोस्।");
+    return;
+  }
+
+  try {
+    const snapshot = await get(ref(db, "admins/" + user.uid));
+    const admin = snapshot.val();
+
+    if (!admin || admin.role !== "admin" || admin.active !== true) {
+      await signOut(auth);
+      showDenied("तपाईंको खातामा Admin अनुमति छैन।");
+      return;
+    }
+
+    document.getElementById("adminEmail").textContent =
+      "लगइन इमेल: " + (user.email || "Email उपलब्ध छैन");
+
+    loading.style.display = "none";
+    denied.style.display = "none";
+    dashboard.style.display = "block";
+
+  } catch (error) {
+    console.error(error);
+    showDenied("Admin अधिकार जाँच हुन सकेन। Firebase Database Rules र इन्टरनेट जाँच गर्नुहोस्।");
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    window.location.href = "admin-login.html";
+  } catch (error) {
+    alert("Logout हुन सकेन। फेरि प्रयास गर्नुहोस्।");
+  }
+});
+
+window.comingSoon = function(name) {
+  alert(name + " प्रणाली अझै निर्माण हुँदैछ। तयार भएपछि मात्र सञ्चालन गरिनेछ।");
+};
+</script>
+
+</body>
+</html>

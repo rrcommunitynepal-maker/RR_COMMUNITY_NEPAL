@@ -1,0 +1,29 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*service-account*.json
+*private-key*
+
+# Backups
+*.backup
+*.bak
+*.before-*
+*_backup_*
+*.tar.gz
+
+# Local/system files
+.DS_Store
+Thumbs.db
+node_modules/
+.cache/
+
+# Additional private/local files
+.clasp.json
+*.before*
+*.backup*
+.trashed-*
+.check_scripts/
+*_before_*

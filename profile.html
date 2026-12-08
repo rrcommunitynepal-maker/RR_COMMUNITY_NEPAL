@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183B70">
+<title>मेरो प्रोफाइल | RR COMMUNITY NEPAL</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f9;color:#172238;font-family:Arial,sans-serif}
+header{background:#183B70;color:white;padding:22px 15px;text-align:center}
+header h2{margin:0}
+header p{margin:7px 0 0}
+.container{max-width:650px;margin:18px auto;padding:12px}
+.card{background:white;border-radius:14px;padding:18px;margin-bottom:15px;box-shadow:0 3px 15px #0000000c}
+.avatar{width:75px;height:75px;border-radius:50%;background:#e5edf9;color:#183B70;display:grid;place-items:center;font-size:34px;margin:auto}
+h3{text-align:center;color:#183B70;margin:12px 0}
+.info{padding:11px 0;border-bottom:1px solid #edf0f5;overflow-wrap:anywhere;line-height:1.5}
+.info b{color:#40516a}
+.status{padding:12px;border-radius:9px;background:#edf3ff;color:#183B70;margin:12px 0;font-weight:bold}
+input{width:100%;padding:13px;border:1px solid #ccd4e0;border-radius:9px;font-size:16px}
+button{width:100%;padding:13px;border:0;border-radius:9px;background:#183B70;color:white;font-size:16px;font-weight:bold;margin-top:12px}
+button:disabled{opacity:.6}
+.logout{background:#b82d3b}
+.message{padding:12px;margin-top:12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.success{background:#e7f7ec;color:#176b35}
+.error{background:#fff0f0;color:#a32121}
+.muted{color:#68758a;font-size:14px;line-height:1.6}
+.application{border:1px solid #e1e7f0;border-radius:10px;padding:14px;margin-top:12px}
+.application h4{margin:0 0 8px;color:#183B70}
+.back{display:block;text-align:center;margin:20px;color:#183B70;text-decoration:none}
+footer{text-align:center;color:#777;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>RR COMMUNITY NEPAL</h2>
+<p>एकता • सेवा • समाज</p>
+</header>
+
+<main class="container">
+
+<div class="card">
+<div class="avatar">♙</div>
+<h3>मेरो प्रोफाइल</h3>
+<div class="info"><b>इमेल:</b> <span id="email">जाँच हुँदैछ...</span></div>
+<div class="info"><b>खाता अवस्था:</b> <span id="accountStatus">जाँच हुँदैछ...</span></div>
+<button class="logout" id="logoutBtn">Logout गर्नुहोस्</button>
+<div id="authMessage"></div>
+</div>
+
+<div class="card">
+<h3>मेरो व्यक्तिगत विवरण</h3>
+<p class="muted">तपाईंले सदस्यता आवेदनमा पेश गर्नुभएको विवरण यहाँ देखिनेछ।</p>
+<div id="profileDetails">
+<p class="muted">तपाईंको विवरण खोजिँदैछ...</p>
+</div>
+</div>
+
+<div class="card">
+<h3>मेरो सदस्यता आवेदन</h3>
+<div id="applications">
+<p class="muted">आवेदन खोजिँदैछ...</p>
+</div>
+</div>
+
+<div class="card">
+<h3>पुरानो आवेदन खोज्नुहोस्</h3>
+<p class="muted">पहिले पेश गरिएको आवेदनको Index नभएमा आवेदन नम्बर राखेर खोज्नुहोस्।</p>
+<input id="applicationNumber" placeholder="RRN-XXXX-XXXX">
+<button id="checkBtn">आवेदन खोज्नुहोस्</button>
+<div id="manualResult"></div>
+</div>
+
+<a class="back" href="index.html">← मुख्य पृष्ठमा फर्कनुहोस्</a>
+<footer>© RR COMMUNITY NEPAL</footer>
+</main>
+
+<script type="module">
+import {auth,db} from "./firebase.js";
+
+import {
+ onAuthStateChanged,
+ signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+ ref,get
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const emailBox=document.getElementById("email");
+const accountStatus=document.getElementById("accountStatus");
+const profileDetails=document.getElementById("profileDetails");
+const applicationsBox=document.getElementById("applications");
+const manualResult=document.getElementById("manualResult");
+const checkBtn=document.getElementById("checkBtn");
+const logoutBtn=document.getElementById("logoutBtn");
+
+let currentUser=null;
+let authReady=false;
+
+function element(tag,text){
+ const el=document.createElement(tag);
+ el.textContent=text ?? "";
+ return el;
+}
+
+function info(label,value){
+ const row=document.createElement("div");
+ row.className="info";
+ const bold=element("b",label+": ");
+ const span=element("span",value || "उपलब्ध छैन");
+ row.append(bold,span);
+ return row;
+}
+
+function statusText(status){
+ const names={
+  received:"आवेदन प्राप्त भयो",
+  pending:"आवेदन प्राप्त भयो",
+  under_review:"जाँच हुँदैछ",
+  approved:"आवेदन स्वीकृत भयो",
+  rejected:"आवेदन अस्वीकृत भयो"
+ };
+ return names[status] || "स्थिति अद्यावधिक हुन बाँकी";
+}
+
+function showMessage(box,message,type){
+ box.replaceChildren();
+ const div=element("div",message);
+ div.className="message "+type;
+ box.appendChild(div);
+}
+
+function renderApplication(number,data){
+ const card=document.createElement("div");
+ card.className="application";
+
+ card.append(
+  element("h4","आवेदन नम्बर: "+number),
+  element("div","अवस्था: "+statusText(data.status))
+ );
+
+ if(data.memberId){
+  card.appendChild(element("div","स्थायी Member ID: "+data.memberId));
+ }
+
+ if(data.status==="rejected" && data.rejectionReason){
+  card.appendChild(element("div","अस्वीकृत कारण: "+data.rejectionReason));
+ }
+
+ card.append(
+  info("नाम",data.fullName),
+  info("फोन",data.phone),
+  info("इमेल",data.email),
+  info("प्रदेश",data.province),
+  info("जिल्ला",data.district),
+  info("पालिका",data.municipality),
+  info("वडा",data.ward),
+  info("ठेगाना",data.address),
+  info("आवेदनको कारण",data.reason)
+ );
+
+ return card;
+}
+
+async function loadMyApplications(){
+ applicationsBox.replaceChildren();
+ profileDetails.replaceChildren();
+
+ const indexSnap=await get(
+  ref(db,"memberApplicationIndex/"+currentUser.uid)
+ );
+
+ if(!indexSnap.exists()){
+  applicationsBox.appendChild(
+   element("p","स्वतः खोज्दा आवेदन भेटिएन। पुरानो आवेदन भए तल आवेदन नम्बर राखेर खोज्नुहोस्।")
+  );
+  profileDetails.appendChild(
+   element("p","आवेदनबाट व्यक्तिगत विवरण उपलब्ध हुन सकेन।")
+  );
+  return;
+ }
+
+ const index=indexSnap.val();
+ const numbers=Object.keys(index || {});
+
+ const results=await Promise.all(
+  numbers.map(async number=>{
+   try{
+    const snap=await get(
+     ref(db,"membershipApplications/"+number)
+    );
+    if(!snap.exists()) return null;
+
+    const data=snap.val();
+    if(data.applicantUid!==currentUser.uid) return null;
+
+    return {number,data};
+   }catch(error){
+    console.error("Application read:",error);
+    return null;
+   }
+  })
+ );
+
+ const valid=results.filter(Boolean);
+ valid.sort((a,b)=>
+  Number(b.data.submittedAt || 0)-Number(a.data.submittedAt || 0)
+ );
+
+ if(!valid.length){
+  applicationsBox.appendChild(
+   element("p","आवेदन विवरण भेटिएन। आवेदन नम्बर प्रयोग गरेर खोज्नुहोस्।")
+  );
+  profileDetails.appendChild(
+   element("p","व्यक्तिगत विवरण उपलब्ध छैन।")
+  );
+  return;
+ }
+
+ const latest=valid[0].data;
+
+ profileDetails.append(
+  info("पूरा नाम",latest.fullName),
+  info("फोन नम्बर",latest.phone),
+  info("इमेल",latest.email),
+  info("प्रदेश",latest.province),
+  info("जिल्ला",latest.district),
+  info("पालिका",latest.municipality),
+  info("वडा",latest.ward),
+  info("ठेगाना",latest.address)
+ );
+
+ if(latest.status==="approved" && latest.memberId){
+  const memberBox=element("div","स्थायी सदस्य नम्बर: "+latest.memberId);
+  memberBox.className="status";
+  profileDetails.appendChild(memberBox);
+ }
+
+ valid.forEach(item=>{
+  applicationsBox.appendChild(
+   renderApplication(item.number,item.data)
+  );
+ });
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  window.location.replace("login.html");
+  return;
+ }
+
+ currentUser=user;
+ authReady=true;
+ emailBox.textContent=user.email || "इमेल उपलब्ध छैन";
+ accountStatus.textContent="सक्रिय Login";
+
+ try{
+  await loadMyApplications();
+ }catch(error){
+  console.error(error);
+  applicationsBox.textContent="आवेदन लोड हुन सकेन। Database Rules जाँच गर्नुहोस्।";
+  profileDetails.textContent="व्यक्तिगत विवरण लोड हुन सकेन।";
+ }
+});
+
+logoutBtn.addEventListener("click",async()=>{
+ logoutBtn.disabled=true;
+ try{
+  await signOut(auth);
+  window.location.replace("login.html");
+ }catch(error){
+  showMessage(
+   document.getElementById("authMessage"),
+   "Logout हुन सकेन। फेरि प्रयास गर्नुहोस्।",
+   "error"
+  );
+  logoutBtn.disabled=false;
+ }
+});
+
+checkBtn.addEventListener("click",async()=>{
+ if(!authReady || !currentUser){
+  showMessage(manualResult,"Login जाँच हुँदैछ।","error");
+  return;
+ }
+
+ const number=document.getElementById("applicationNumber").value.trim();
+
+ if(!number){
+  showMessage(manualResult,"आवेदन नम्बर लेख्नुहोस्।","error");
+  return;
+ }
+
+ checkBtn.disabled=true;
+ checkBtn.textContent="खोजिँदैछ...";
+
+ try{
+  const snap=await get(
+   ref(db,"membershipApplications/"+number)
+  );
+
+  if(!snap.exists()){
+   showMessage(manualResult,"आवेदन भेटिएन।","error");
+   return;
+  }
+
+  const data=snap.val();
+
+  if(data.applicantUid!==currentUser.uid){
+   showMessage(manualResult,"यो आवेदन तपाईंको खातासँग सम्बन्धित छैन।","error");
+   return;
+  }
+
+  manualResult.replaceChildren(
+   renderApplication(number,data)
+  );
+  const success=element("div","तपाईंको आवेदन विवरण प्राप्त भयो।");
+  success.className="message success";
+  manualResult.prepend(success);
+
+ }catch(error){
+  console.error(error);
+  showMessage(
+   manualResult,
+   "आवेदन खोज्न सकिएन। Database Rules जाँच गर्नुहोस्।",
+   "error"
+  );
+ }finally{
+  checkBtn.disabled=false;
+  checkBtn.textContent="आवेदन खोज्नुहोस्";
+ }
+});
+</script>
+</body>
+</html>

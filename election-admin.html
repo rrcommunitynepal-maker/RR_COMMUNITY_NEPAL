@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183B70">
+<title>निर्वाचन व्यवस्थापन | RR COMMUNITY NEPAL</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#F4F7FB;color:#172238}
+header{background:#183B70;color:white;padding:17px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h2{font-size:17px}
+header p{font-size:11px;margin-top:5px;opacity:.85}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px 14px;font-weight:bold}
+.logout{background:#B82D3B;color:white}
+.container{max-width:850px;margin:auto;padding:16px}
+.welcome,.panel,.election{background:white;border:1px solid #E1E7F0;border-radius:14px;padding:17px;margin-bottom:15px}
+.welcome h1{font-size:22px;color:#183B70;margin-bottom:8px}
+.welcome p,.muted{font-size:13px;color:#64748B;line-height:1.7}
+.section-title{font-size:17px;color:#183B70;margin:23px 0 12px}
+label{display:block;font-size:13px;font-weight:bold;color:#334155;margin:13px 0 6px}
+input,textarea{width:100%;padding:12px;border:1px solid #CBD5E1;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:75px;resize:vertical}
+.primary{background:#183B70;color:white}
+.green{background:#176B48;color:white}
+.red{background:#B82D3B;color:white}
+.gray{background:#E8EDF5;color:#334155}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#FFF3D9;color:#8B641A;font-size:11px;font-weight:bold}
+.status.ready{background:#E7F5EC;color:#176B48}
+.test-banner{background:#FFF3D9;color:#8B641A;padding:10px 13px;border-radius:9px;font-size:12px;font-weight:bold;margin-top:12px}
+
+.delete-btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ float:right;
+ width:26px!important;
+ height:24px;
+ min-height:0;
+ margin:0 0 5px 8px;
+ padding:2px;
+ font-size:12px;
+ line-height:1;
+ border-radius:5px;
+}
+\n.position{background:#F4F7FB;border:1px solid #E1E7F0;border-radius:10px;padding:12px;margin-top:12px}
+.candidate{background:white;border:1px solid #E1E7F0;border-radius:8px;padding:10px;margin-top:8px;font-size:13px}
+.notice{background:#FFF8E8;border:1px solid #F0DFB6;border-radius:10px;padding:13px;margin-top:15px;color:#66552F;font-size:12px;line-height:1.7}
+#loading,#denied{position:fixed;inset:0;background:#F4F7FB;z-index:10;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+#denied{display:none}
+#app{display:none}
+@media(max-width:480px){.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="loading">
+ <div><h2 style="color:#183B70">RR COMMUNITY NEPAL</h2>
+ <p class="muted">Admin अधिकार जाँच हुँदैछ...</p></div>
+</div>
+
+<div id="denied">
+ <div class="panel">
+  <h2 style="color:#183B70">पहुँच अनुमति छैन</h2>
+  <p id="deniedMessage" class="muted" style="margin-top:10px"></p>
+  <button class="primary" onclick="location.href='login.html'">Login पृष्ठमा जानुहोस्</button>
+ </div>
+</div>
+
+<div id="app">
+<header>
+ <div><h2>RR COMMUNITY NEPAL</h2><p>ELECTION ADMINISTRATION</p></div>
+ <button class="logout" id="logoutBtn">Logout</button>
+</header>
+
+<main class="container">
+ <section class="welcome">
+  <h1>🗳️ निर्वाचन व्यवस्थापन</h1>
+  <div class="test-banner">🧪 TEST MODE — अहिले परीक्षण डाटा मात्र प्रयोग भइरहेको छ।</div>
+  <p>निर्वाचन सिर्जना, पद व्यवस्थापन र उम्मेदवारहरूको विवरण व्यवस्थापन गर्ने प्रशासनिक पृष्ठ।</p>
+  <p id="adminEmail" style="margin-top:8px"></p>
+ </section>
+
+ <h2 class="section-title">नयाँ निर्वाचन सिर्जना गर्नुहोस्</h2>
+ <section class="panel">
+  <form id="electionForm">
+   <label>निर्वाचनको नाम *</label>
+   <input id="title" required maxlength="100" placeholder="जस्तै: RR COMMUNITY NEPAL केन्द्रीय निर्वाचन">
+
+   <label>निर्वाचनको विवरण</label>
+   <textarea id="description" maxlength="1000" placeholder="निर्वाचनको उद्देश्य र जानकारी"></textarea>
+
+   <div class="form-grid">
+    <div><label>नामांकन सुरु मिति</label><input id="nominationStart" type="datetime-local"></div>
+    <div><label>नामांकन अन्तिम मिति</label><input id="nominationEnd" type="datetime-local"></div>
+   </div>
+
+   <button class="primary" type="submit" style="margin-top:16px;width:100%">＋ निर्वाचन सिर्जना गर्नुहोस्</button>
+  </form>
+  <p id="formMessage" class="muted" style="margin-top:10px"></p>
+ </section>
+
+ <h2 class="section-title">निर्वाचन सूची</h2>
+ <div id="electionList"><p class="muted">निर्वाचन विवरण लोड हुँदैछ...</p></div>
+
+ <div class="notice">
+  <strong>मतदान गोपनीयता:</strong> कसले कसलाई मत दिएको हो भन्ने जानकारी Admin ले समेत हेर्न नसक्ने व्यवस्था गरिनेछ। अहिलेको पृष्ठ निर्वाचन तयारी र उम्मेदवार व्यवस्थापनका लागि मात्र हो। सुरक्षित मतदान Server-side प्रणाली जडान र परीक्षण भएपछि मात्र सुरु हुनेछ।
+ </div>
+</main>
+</div>
+
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {ref,get,push,set,update,remove} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const loading=document.getElementById("loading");
+const denied=document.getElementById("denied");
+const app=document.getElementById("app");
+const list=document.getElementById("electionList");
+let currentUser=null;
+let adminReady=false;
+
+function message(text){
+ document.getElementById("formMessage").textContent=text;
+}
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function statusText(status){
+ return ({
+ draft:"मस्यौदा",
+ nominations_open:"नामांकन खुला",
+ nominations_closed:"नामांकन बन्द",
+ ready:"तयार"
+ })[status]||status||"अज्ञात";
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  loading.style.display="none";
+  denied.style.display="flex";
+  document.getElementById("deniedMessage").textContent="पहिले Admin खाताबाट Login गर्नुहोस्।";
+  return;
+ }
+ try{
+  await user.reload();
+  currentUser=auth.currentUser;
+  if(!currentUser.emailVerified){
+   throw new Error("Admin खाताको Email Verification आवश्यक छ।");
+  }
+  const snap=await get(ref(db,"admins/"+currentUser.uid));
+  const admin=snap.val();
+  if(!admin||admin.role!=="admin"||admin.active!==true){
+   await signOut(auth);
+   throw new Error("तपाईंको खातामा सक्रिय Admin अनुमति छैन।");
+  }
+  adminReady=true;
+  document.getElementById("adminEmail").textContent="लगइन: "+(currentUser.email||"");
+  loading.style.display="none";
+  app.style.display="block";
+  await loadElections();
+ }catch(error){
+  console.error(error);
+  loading.style.display="none";
+  denied.style.display="flex";
+  document.getElementById("deniedMessage").textContent=error.message||"Admin अधिकार जाँच हुन सकेन।";
+ }
+});
+
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+ await signOut(auth);
+ location.href="login.html";
+});
+
+document.getElementById("electionForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!adminReady)return;
+ const title=document.getElementById("title").value.trim();
+ const description=document.getElementById("description").value.trim();
+ const ns=document.getElementById("nominationStart").value;
+ const ne=document.getElementById("nominationEnd").value;
+
+ if(!title){message("निर्वाचनको नाम लेख्नुहोस्।");return;}
+ if(ns&&ne&&new Date(ne)<=new Date(ns)){
+  message("नामांकन अन्तिम मिति सुरु मितिभन्दा पछि हुनुपर्छ।");return;
+ }
+
+ try{
+  const newRef=push(ref(db,"elections"));
+  await set(newRef,{
+   title,
+   description,
+   nominationStartAt:ns?new Date(ns).getTime():null,
+   nominationEndAt:ne?new Date(ne).getTime():null,
+   status:"draft",
+   mode:"TEST",
+   testData:true,
+   createdAt:Date.now(),
+   createdBy:currentUser.uid,
+   createdByEmail:currentUser.email||""
+  });
+  event.target.reset();
+  message("निर्वाचन सफलतापूर्वक सिर्जना भयो।");
+  await loadElections();
+ }catch(error){
+  console.error(error);
+  message("सेभ हुन सकेन। Firebase Database Rules जाँच गर्नुहोस्: "+error.message);
+ }
+});
+
+async function loadElections(){
+ if(!adminReady)return;
+ try{
+  const snap=await get(ref(db,"elections"));
+  if(!snap.exists()){
+   list.innerHTML='<section class="panel"><p class="muted">अहिलेसम्म कुनै निर्वाचन सिर्जना गरिएको छैन।</p></section>';
+   return;
+  }
+  const data=snap.val();
+  list.innerHTML=Object.entries(data).map(([id,e])=>{
+   const positions=e.positions||{};
+   const positionHtml=Object.entries(positions).map(([pid,p])=>{
+    const candidates=p.candidates||{};
+    const candidateHtml=Object.entries(candidates).map(([cid,c])=>`
+     <div class="candidate">
+      <strong>${safe(c.name)}</strong>
+      <button class="red delete-btn" onclick="deleteCandidate('${id}','${pid}','${cid}')">🗑️</button>
+      <span class="status ${c.approved?"ready":""}">${c.approved?"स्वीकृत":"परीक्षण बाँकी"}</span>
+      <p class="muted">${safe(c.bio||"विवरण छैन")}</p>
+      ${!c.approved?`<button class="green" onclick="approveCandidate('${id}','${pid}','${cid}')">स्वीकृत गर्नुहोस्</button>`:""}
+     </div>`).join("");
+    return `<div class="position">
+     <strong>${safe(p.title)}</strong>
+     <button class="red delete-btn" onclick="deletePosition('${id}','${pid}')">🗑️</button>
+     ${candidateHtml||'<p class="muted">उम्मेदवार थपिएको छैन।</p>'}
+     <button class="gray" onclick="addCandidate('${id}','${pid}')">＋ उम्मेदवार थप्नुहोस्</button>
+    </div>`;
+   }).join("");
+
+   return `<section class="election">
+    <h3 style="color:#183B70">${safe(e.title)}</h3>
+    <p class="muted" style="margin:7px 0">${safe(e.description||"विवरण उपलब्ध छैन")}</p>
+    <span class="status ${e.status==="ready"?"ready":""}">${safe(statusText(e.status))}</span>
+    <span class="status">🧪 ${e.mode==="OFFICIAL"?"OFFICIAL":"TEST"}</span>
+    <p class="muted" style="margin-top:8px">निर्माण: ${e.createdAt?new Date(e.createdAt).toLocaleString():"-"}</p>
+    <div class="actions">
+     <button class="gray" onclick="addPosition('${id}')">＋ पद थप्नुहोस्</button>
+     ${e.status==="draft"?`<button class="green" onclick="changeStatus('${id}','nominations_open')">नामांकन खोल्नुहोस्</button>`:""}
+     ${e.status==="nominations_open"?`<button class="gray" onclick="changeStatus('${id}','nominations_closed')">नामांकन बन्द गर्नुहोस्</button>`:""}
+     ${e.status==="nominations_closed"?`<button class="green" onclick="prepareElection('${id}')">तयारी पूरा गर्नुहोस्</button>`:""}
+    </div>
+    ${positionHtml}
+   </section>`;
+  }).join("");
+ }catch(error){
+  console.error(error);
+  list.innerHTML='<section class="panel"><p class="muted">निर्वाचन विवरण पढ्न सकिएन। Firebase Rules जाँच गर्नुहोस्।</p></section>';
+ }
+}
+
+window.addPosition=async id=>{
+ const title=prompt("निर्वाचन पदको नाम लेख्नुहोस्:");
+ if(!title||!title.trim())return;
+ try{
+  const positionRef=push(ref(db,`elections/${id}/positions`));
+  await set(positionRef,{title:title.trim(),createdAt:Date.now()});
+  await loadElections();
+ }catch(error){alert("पद थप्न सकिएन: "+error.message);}
+};
+
+
+window.deletePosition=async(id,pid)=>{
+ if(!confirm("यो पद र यसका सबै उम्मेदवार हटाउने? यो कार्य फिर्ता गर्न सकिँदैन।"))return;
+ try{
+  await remove(ref(db,`elections/${id}/positions/${pid}`));
+  alert("पद हटाइयो।");
+  await loadElections();
+ }catch(error){alert("पद हटाउन सकिएन: "+error.message);}
+};
+
+window.addCandidate=async(id,pid)=>{
+ const name=prompt("उम्मेदवारको पूरा नाम लेख्नुहोस्:");
+ if(!name||!name.trim())return;
+ const bio=prompt("उम्मेदवारको छोटो परिचय (वैकल्पिक):")||"";
+ try{
+  const candidateRef=push(ref(db,`elections/${id}/positions/${pid}/candidates`));
+  await set(candidateRef,{
+   name:name.trim(),bio:bio.trim(),approved:false,createdAt:Date.now()
+  });
+  await loadElections();
+ }catch(error){alert("उम्मेदवार थप्न सकिएन: "+error.message);}
+};
+
+
+window.deleteCandidate=async(id,pid,cid)=>{
+ if(!confirm("यो उम्मेदवारको विवरण हटाउने? यो कार्य फिर्ता गर्न सकिँदैन।"))return;
+ try{
+  await remove(ref(db,`elections/${id}/positions/${pid}/candidates/${cid}`));
+  alert("उम्मेदवार हटाइयो।");
+  await loadElections();
+ }catch(error){alert("उम्मेदवार हटाउन सकिएन: "+error.message);}
+};
+
+window.approveCandidate=async(id,pid,cid)=>{
+ if(!confirm("यो उम्मेदवारलाई स्वीकृत गर्ने?"))return;
+ try{
+  await update(ref(db,`elections/${id}/positions/${pid}/candidates/${cid}`),{
+   approved:true,approvedAt:Date.now(),approvedBy:currentUser.uid
+  });
+  await loadElections();
+ }catch(error){alert("स्वीकृत गर्न सकिएन: "+error.message);}
+};
+
+window.changeStatus=async(id,status)=>{
+ if(!confirm("निर्वाचनको अवस्था परिवर्तन गर्ने?"))return;
+ try{
+  await update(ref(db,"elections/"+id),{
+   status,updatedAt:Date.now(),updatedBy:currentUser.uid
+  });
+  await loadElections();
+ }catch(error){alert("अवस्था परिवर्तन हुन सकेन: "+error.message);}
+};
+
+window.prepareElection=async id=>{
+ const snap=await get(ref(db,"elections/"+id+"/positions"));
+ if(!snap.exists()){alert("पहिले कम्तीमा एउटा पद थप्नुहोस्।");return;}
+ let approved=0;
+ Object.values(snap.val()).forEach(p=>{
+  Object.values(p.candidates||{}).forEach(c=>{if(c.approved)approved++;});
+ });
+ if(!approved){alert("कम्तीमा एउटा उम्मेदवार स्वीकृत हुनुपर्छ।");return;}
+ if(!confirm("निर्वाचन तयारी पूरा भएको घोषणा गर्ने?"))return;
+ await changeStatus(id,"ready");
+};
+</script>
+</body>
+</html>

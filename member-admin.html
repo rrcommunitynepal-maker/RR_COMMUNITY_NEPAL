@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>सदस्यता व्यवस्थापन | RR COMMUNITY NEPAL</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5fa;color:#1d2939;font-family:Arial,sans-serif}
+header{background:#183B70;color:white;padding:18px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h2{margin:0;font-size:18px}
+header p{margin:5px 0 0;font-size:12px}
+button,select,textarea,input{font:inherit}
+button{border:0;border-radius:8px;padding:11px 14px;cursor:pointer}
+.logout{background:#fff;color:#183B70}
+main{max-width:950px;margin:auto;padding:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+.stat,.panel{background:white;border-radius:12px;padding:15px;box-shadow:0 2px 9px #15294b12}
+.stat strong{display:block;font-size:25px;color:#183B70}
+.stat span{font-size:12px;color:#667085}
+.toolbar{display:flex;gap:9px;margin:15px 0;flex-wrap:wrap}
+input,select,textarea{border:1px solid #d0d5dd;border-radius:8px;padding:11px;background:white;min-width:0}
+#searchInput{flex:1;min-width:180px}
+#statusFilter{min-width:140px}
+.application{margin:12px 0}
+.application h3{margin:0 0 9px;color:#183B70}
+.meta{font-size:13px;line-height:1.9;color:#475467;overflow-wrap:anywhere}
+.status{display:inline-block;padding:6px 10px;border-radius:20px;background:#eef2f7;font-size:12px;margin:10px 0}
+.description{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
+.review{border-top:1px solid #eaecf0;margin-top:12px;padding-top:12px}
+.review label{display:block;font-size:13px;font-weight:bold;margin:9px 0 5px}
+.review select,.review textarea{width:100%}
+.review textarea{min-height:65px;resize:vertical}
+.save{background:#183B70;color:white;margin-top:10px;width:100%}
+.history{margin-top:12px;border-top:1px solid #eaecf0;padding-top:10px}
+.history-item{background:#f7f8fa;padding:10px;border-radius:8px;margin:8px 0;font-size:12px;line-height:1.7}
+.empty{text-align:center;padding:30px;color:#667085;background:white;border-radius:10px}
+.message{display:none;padding:12px;border-radius:8px;margin:12px 0;font-size:13px}
+.message.show{display:block}
+.success{background:#e8f7ee;color:#176b48}
+.error{background:#fdecec;color:#a32626}
+#loading,#denied{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}
+#denied{display:none}
+#denied a{color:#183B70}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}header h2{font-size:15px}}
+</style>
+</head>
+<body>
+
+<div id="loading">Admin अधिकार जाँच हुँदैछ...</div>
+
+<div id="denied">
+ <div>
+  <h2>Admin अनुमति आवश्यक छ</h2>
+  <p id="deniedText"></p>
+  <a href="admin.html">Admin Dashboard मा फर्कनुहोस्</a>
+ </div>
+</div>
+
+<div id="app" style="display:none">
+<header>
+ <div>
+  <h2>RR COMMUNITY NEPAL</h2>
+  <p>सदस्यता व्यवस्थापन | ADMIN</p>
+ </div>
+ <button class="logout" id="logoutBtn">Logout</button>
+</header>
+
+<main>
+ <h2>सदस्य आवेदन तथा सदस्य सूची</h2>
+ <p style="font-size:13px;color:#667085">सबै आवेदनको विवरण, स्थिति र समीक्षा इतिहास यहाँ हेर्न सकिन्छ।</p>
+
+ <div class="stats">
+  <div class="stat"><strong id="totalCount">0</strong><span>कुल आवेदन</span></div>
+  <div class="stat"><strong id="pendingCount">0</strong><span>बाँकी / समीक्षामा</span></div>
+  <div class="stat"><strong id="approvedCount">0</strong><span>स्वीकृत सदस्य</span></div>
+  <div class="stat"><strong id="rejectedCount">0</strong><span>अस्वीकृत आवेदन</span></div>
+ </div>
+
+ <div id="message" class="message"></div>
+
+ <div class="toolbar">
+  <input id="searchInput" placeholder="नाम, आवेदन नम्बर, फोन वा इमेल खोज्नुहोस्">
+  <select id="statusFilter">
+   <option value="all">सबै आवेदन</option>
+   <option value="received">प्राप्त</option>
+   <option value="pending">बाँकी</option>
+   <option value="under_review">समीक्षामा</option>
+   <option value="approved">स्वीकृत</option>
+   <option value="rejected">अस्वीकृत</option>
+  </select>
+ </div>
+
+ <div id="applicationList">
+  <div class="empty">आवेदन लोड हुँदैछ...</div>
+ </div>
+</main>
+</div>
+
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {ref,get,update} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const loading=document.getElementById("loading");
+const denied=document.getElementById("denied");
+const deniedText=document.getElementById("deniedText");
+const app=document.getElementById("app");
+const list=document.getElementById("applicationList");
+const message=document.getElementById("message");
+
+let applications={};
+let currentUser=null;
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[c]);
+}
+
+function statusName(status){
+ return ({
+  received:"प्राप्त",
+  pending:"बाँकी",
+  under_review:"समीक्षामा",
+  approved:"स्वीकृत",
+  rejected:"अस्वीकृत"
+ })[status]||status||"अज्ञात";
+}
+
+function dateText(value){
+ if(!value)return "उपलब्ध छैन";
+ const d=new Date(value);
+ return Number.isNaN(d.getTime())?"उपलब्ध छैन":d.toLocaleString("ne-NP");
+}
+
+function showMessage(text,type){
+ message.textContent=text;
+ message.className="message show "+type;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function makeMemberId(){
+ const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+ const usedIds=new Set(
+  Object.values(applications).map(a=>
+   String(a.memberId||"").toUpperCase()
+  ).filter(Boolean)
+ );
+
+ for(let attempt=0;attempt<1000;attempt++){
+  let id="RRN-";
+  for(let i=0;i<4;i++){
+   id+=chars[Math.floor(Math.random()*chars.length)];
+  }
+  id+="-";
+  for(let i=0;i<4;i++){
+   id+=chars[Math.floor(Math.random()*chars.length)];
+  }
+  if(!usedIds.has(id))return id;
+ }
+ throw new Error("Unique Member ID बनाउन सकिएन।");
+}
+
+function render(){
+ const values=Object.entries(applications||{});
+ document.getElementById("totalCount").textContent=values.length;
+ document.getElementById("pendingCount").textContent=
+  values.filter(([,a])=>["received","pending","under_review"].includes(a.status)).length;
+ document.getElementById("approvedCount").textContent=
+  values.filter(([,a])=>a.status==="approved").length;
+ document.getElementById("rejectedCount").textContent=
+  values.filter(([,a])=>a.status==="rejected").length;
+
+ const query=document.getElementById("searchInput").value.trim().toLowerCase();
+ const filter=document.getElementById("statusFilter").value;
+
+ const filtered=values.filter(([id,a])=>{
+  const searchable=[id,a.applicationNumber,a.fullName,a.phone,a.email].join(" ").toLowerCase();
+  return (!query||searchable.includes(query))&&
+   (filter==="all"||a.status===filter);
+ }).sort((a,b)=>(b[1].submittedAt||0)-(a[1].submittedAt||0));
+
+ if(!filtered.length){
+  list.innerHTML='<div class="empty">यस खोज वा छनोटमा कुनै आवेदन भेटिएन।</div>';
+  return;
+ }
+
+ list.innerHTML=filtered.map(([id,a])=>{
+  const history=Object.entries(a.reviewHistory||{})
+   .sort((x,y)=>(y[1].changedAt||0)-(x[1].changedAt||0))
+   .map(([key,h])=>`
+    <div class="history-item">
+     <strong>${escapeHTML(statusName(h.previousStatus))} → ${escapeHTML(statusName(h.newStatus))}</strong>
+     <div>मिति: ${escapeHTML(dateText(h.changedAt))}</div>
+     <div>Admin: ${escapeHTML(h.reviewedByEmail||h.reviewedBy||"उपलब्ध छैन")}</div>
+     <div>कारण / टिप्पणी: ${escapeHTML(h.adminNote||"छैन")}</div>
+    </div>
+   `).join("")||"<p>समीक्षा इतिहास छैन।</p>";
+
+  return `
+  <article class="panel application">
+   <h3>${escapeHTML(a.fullName||"नाम उपलब्ध छैन")}</h3>
+   <div class="meta">
+    आवेदन नम्बर: ${escapeHTML(a.applicationNumber||id)}<br>
+    जन्म मिति: ${escapeHTML(a.dob)}<br>
+    फोन: ${escapeHTML(a.phone)}<br>
+    इमेल: ${escapeHTML(a.email)}<br>
+    प्रदेश: ${escapeHTML(a.province)}<br>
+    जिल्ला: ${escapeHTML(a.district)}<br>
+    नगरपालिका: ${escapeHTML(a.municipality)}<br>
+    वडा: ${escapeHTML(a.ward)}<br>
+    ठेगाना: ${escapeHTML(a.address)}<br>
+    कागजात प्रकार: ${escapeHTML(a.documentType)}<br>
+    कागजात नम्बर: ${escapeHTML(a.documentNumber)}<br>
+    पेश गरिएको मिति: ${escapeHTML(dateText(a.submittedAt))}
+   </div>
+
+   <div class="description"><strong>सदस्य बन्नुको कारण:</strong><br>${escapeHTML(a.reason||"विवरण छैन")}</div>
+
+   <span class="status">हालको अवस्था: ${escapeHTML(statusName(a.status))}</span>
+   ${a.memberId?`<p><strong>स्थायी सदस्य नम्बर: ${escapeHTML(a.memberId)}</strong></p>`:""}
+   ${a.rejectionReason?`<p style="color:#a32626">अस्वीकृतिको कारण: ${escapeHTML(a.rejectionReason)}</p>`:""}
+
+   <div class="review">
+    <label>नयाँ अवस्था</label>
+    <select id="status-${escapeHTML(id)}">
+     <option value="received" ${a.status==="received"?"selected":""}>आवेदन प्राप्त</option>
+     <option value="under_review" ${a.status==="under_review"?"selected":""}>समीक्षामा</option>
+     <option value="approved" ${a.status==="approved"?"selected":""}>स्वीकृत</option>
+     <option value="rejected" ${a.status==="rejected"?"selected":""}>अस्वीकृत</option>
+    </select>
+
+    <label>टिप्पणी / अस्वीकृतिको कारण</label>
+    <textarea id="note-${escapeHTML(id)}" placeholder="निर्णयको कारण वा Admin टिप्पणी">${escapeHTML(a.adminNote||a.rejectionReason||"")}</textarea>
+
+    <button class="save" data-save="${escapeHTML(id)}">अवस्था सुरक्षित गर्नुहोस्</button>
+   </div>
+
+   <details class="history">
+    <summary>समीक्षा इतिहास (${Object.keys(a.reviewHistory||{}).length})</summary>
+    ${history}
+   </details>
+  </article>`;
+ }).join("");
+}
+
+async function loadApplications(){
+ try{
+  const snapshot=await get(ref(db,"membershipApplications"));
+  applications=snapshot.exists()?snapshot.val():{};
+  render();
+ }catch(error){
+  console.error(error);
+  list.innerHTML='<div class="empty">आवेदन लोड गर्न अनुमति भएन। Firebase Rules र Admin अधिकार जाँच गर्नुहोस्।</div>';
+ }
+}
+
+async function saveStatus(id,button){
+ const application=applications[id];
+ if(!application)return;
+
+ const status=document.getElementById("status-"+id).value;
+ const note=document.getElementById("note-"+id).value.trim();
+
+ if(status==="rejected"&&!note){
+  showMessage("अस्वीकृत गर्दा कारण लेख्नु अनिवार्य छ।","error");
+  return;
+ }
+
+ if(status==="approved"&&!application.memberId){
+  // नयाँ Member ID स्वीकृत गर्दा मात्र बनाइन्छ।
+ }
+
+ button.disabled=true;
+ button.textContent="सुरक्षित हुँदैछ...";
+
+ try{
+  const previousStatus=application.status||"received";
+  const changedAt=Date.now();
+  const historyId="H"+changedAt.toString(36).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();
+
+  const changes={
+   status,
+   adminNote:note,
+   reviewedBy:currentUser.uid,
+   reviewedByEmail:currentUser.email||"",
+   updatedAt:changedAt,
+   ["reviewHistory/"+historyId]:{
+    previousStatus,
+    newStatus:status,
+    adminNote:note,
+    reviewedBy:currentUser.uid,
+    reviewedByEmail:currentUser.email||"",
+    changedAt
+   }
+  };
+
+  if(status==="approved"){
+   changes.memberId=application.memberId||makeMemberId();
+   changes.approvedAt=application.approvedAt||changedAt;
+   changes.rejectionReason=null;
+  }else if(status==="rejected"){
+   changes.rejectionReason=note;
+  }else{
+   changes.rejectionReason=null;
+  }
+
+  await update(ref(db,"membershipApplications/"+id),changes);
+  await loadApplications();
+  showMessage("आवेदनको अवस्था र समीक्षा इतिहास सुरक्षित भयो।","success");
+
+ }catch(error){
+  console.error(error);
+  showMessage(
+   error.code==="PERMISSION_DENIED"
+    ?"Firebase Rules ले अनुमति दिएन। Admin Verified Email र Rules जाँच गर्नुहोस्।"
+    :"आवेदन अपडेट हुन सकेन। इन्टरनेट जडान जाँच गर्नुहोस्।",
+   "error"
+  );
+  button.disabled=false;
+  button.textContent="अवस्था सुरक्षित गर्नुहोस्";
+ }
+}
+
+list.addEventListener("click",event=>{
+ const button=event.target.closest("[data-save]");
+ if(button)saveStatus(button.dataset.save,button);
+});
+
+document.getElementById("searchInput").addEventListener("input",render);
+document.getElementById("statusFilter").addEventListener("change",render);
+
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+ await signOut(auth);
+ location.href="login.html";
+});
+
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+
+ if(!user){
+  loading.style.display="none";
+  denied.style.display="flex";
+  deniedText.textContent="पहिले Admin खाताबाट Login गर्नुहोस्।";
+  return;
+ }
+
+ try{
+  await user.reload();
+  currentUser=auth.currentUser;
+  const adminSnap=await get(ref(db,"admins/"+currentUser.uid));
+  const admin=adminSnap.val();
+
+  if(!currentUser.emailVerified||!admin||admin.role!=="admin"||admin.active!==true){
+   loading.style.display="none";
+   denied.style.display="flex";
+   deniedText.textContent="यो पृष्ठका लागि सक्रिय Admin र Verified Email आवश्यक छ।";
+   return;
+  }
+
+  await loadApplications();
+  loading.style.display="none";
+  app.style.display="block";
+
+ }catch(error){
+  console.error(error);
+  loading.style.display="none";
+  denied.style.display="flex";
+  deniedText.textContent="Admin अधिकार जाँच गर्न सकिएन। इन्टरनेट र Firebase जडान जाँच गर्नुहोस्।";
+ }
+});
+</script>
+</body>
+</html>

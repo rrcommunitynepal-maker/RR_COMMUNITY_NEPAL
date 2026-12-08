@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183B70">
+<title>सामाजिक सेवा व्यवस्थापन | RR COMMUNITY NEPAL</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172238}
+header{background:#183B70;color:white;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h2{font-size:17px}
+header p{font-size:11px;margin-top:5px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.logout{background:#B82D3B;color:white;border:0;padding:10px 13px;border-radius:8px}
+.container{max-width:950px;margin:auto;padding:16px}
+.panel{background:white;border:1px solid #e1e7f0;border-radius:13px;padding:17px;margin-bottom:14px}
+h1{font-size:22px;color:#183B70;margin-bottom:8px}
+.sub{font-size:12px;color:#64748b;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#f1f5fa;border-radius:9px;padding:13px}
+.stat strong{display:block;color:#183B70;font-size:23px}
+.stat span{font-size:11px;color:#64748b}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.filters input,.filters select,.controls select,.note{width:100%;padding:11px;border:1px solid #d5deea;border-radius:8px;background:white}
+.application h3{color:#183B70;font-size:16px;margin-bottom:8px}
+.meta{font-size:12px;color:#64748b;line-height:1.9;overflow-wrap:anywhere}
+.review-history{margin:14px 0;padding:12px;background:#f1f6fc;border:1px solid #dce7f5;border-radius:9px}
+.review-history summary{cursor:pointer;color:#183B70;font-size:13px;font-weight:bold;padding:3px}
+.history-item{background:white;border-left:3px solid #183B70;padding:11px;margin-top:10px;border-radius:6px;font-size:12px;line-height:1.9;color:#475569;overflow-wrap:anywhere}
+.history-item strong{color:#183B70;font-size:13px}
+.description{background:#f5f7fa;padding:12px;border-radius:8px;margin:12px 0;font-size:13px;line-height:1.8;white-space:pre-wrap}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;background:#fff2d9;color:#8b641a;font-weight:bold}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.controls button{grid-column:1/-1;padding:12px;background:#183B70;color:white;border:0;border-radius:8px;font-weight:bold}
+.note{margin-top:10px;min-height:65px;resize:vertical}
+.empty,.message{background:white;padding:18px;border-radius:10px;text-align:center;font-size:13px;color:#64748b;line-height:1.8}
+.message{display:none;margin-bottom:12px}
+.message.show{display:block}
+.message.error{background:#fff0f0;color:#a3212c}
+.message.success{background:#eaf6ee;color:#176B48}
+#loading,#denied{position:fixed;inset:0;background:#f4f7fb;z-index:10;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}
+#denied{display:none}
+@media(max-width:520px){
+ .filters,.controls{grid-template-columns:1fr}
+ .stats{gap:6px}
+ .stat{padding:10px 6px}
+ .stat strong{font-size:19px}
+ .controls button{grid-column:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="loading">
+ <div>
+  <h2 style="color:#183B70">RR COMMUNITY NEPAL</h2>
+  <p style="margin-top:10px;color:#64748b">Admin अधिकार जाँच हुँदैछ...</p>
+ </div>
+</div>
+
+<div id="denied">
+ <div>
+  <h2 style="color:#183B70">पहुँच अनुमति छैन</h2>
+  <p id="deniedText" style="margin-top:10px;color:#64748b"></p>
+  <a href="admin.html" style="display:inline-block;margin-top:18px;color:#183B70">Admin Dashboard मा फर्कनुहोस्</a>
+ </div>
+</div>
+
+<header>
+ <div>
+  <h2>RR COMMUNITY NEPAL</h2>
+  <p>सामाजिक सेवा आवेदन व्यवस्थापन</p>
+ </div>
+ <button class="logout" id="logoutBtn">Logout</button>
+</header>
+
+<main class="container">
+ <section class="panel">
+  <h1>सामाजिक सेवा आवेदन</h1>
+  <p class="sub">प्राप्त आवेदन हेर्नुहोस्, समीक्षा गर्नुहोस् र आवेदनको अवस्था परिवर्तन गर्नुहोस्। आवेदकको विवरण गोप्य राख्नुहोस्।</p>
+ </section>
+
+ <div id="message" class="message"></div>
+
+ <section class="panel stats">
+  <div class="stat"><strong id="totalCount">0</strong><span>कुल आवेदन</span></div>
+  <div class="stat"><strong id="pendingCount">0</strong><span>समीक्षा बाँकी</span></div>
+  <div class="stat"><strong id="approvedCount">0</strong><span>स्वीकृत</span></div>
+ </section>
+
+ <section class="panel filters">
+  <input id="searchInput" type="search" placeholder="नाम, आवेदन नम्बर वा फोन खोज्नुहोस्">
+  <select id="statusFilter">
+   <option value="all">सबै अवस्था</option>
+   <option value="received">प्राप्त</option>
+   <option value="under_review">समीक्षामा</option>
+   <option value="approved">स्वीकृत</option>
+   <option value="rejected">अस्वीकृत</option>
+   <option value="completed">सम्पन्न</option>
+  </select>
+ </section>
+
+ <div id="applicationList">
+  <div class="empty">आवेदन लोड हुँदैछ...</div>
+ </div>
+</main>
+
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {ref,get,update} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const loading=document.getElementById("loading");
+const denied=document.getElementById("denied");
+const deniedText=document.getElementById("deniedText");
+const list=document.getElementById("applicationList");
+const message=document.getElementById("message");
+
+let applications={};
+let currentUser=null;
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[char]);
+}
+
+function statusName(status){
+ return ({
+  received:"प्राप्त",
+  under_review:"समीक्षामा",
+  approved:"स्वीकृत",
+  rejected:"अस्वीकृत",
+  completed:"सम्पन्न"
+ })[status]||status||"अज्ञात";
+}
+
+function showMessage(text,type){
+ message.textContent=text;
+ message.className="message show "+type;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function dateText(value){
+ if(!value)return "उपलब्ध छैन";
+ const date=new Date(value);
+ return Number.isNaN(date.getTime())?"उपलब्ध छैन":date.toLocaleString("ne-NP");
+}
+
+function render(){
+ const values=Object.entries(applications);
+ const total=values.length;
+ const pending=values.filter(([,a])=>["received","under_review"].includes(a.status)).length;
+ const approved=values.filter(([,a])=>a.status==="approved").length;
+
+ document.getElementById("totalCount").textContent=total;
+ document.getElementById("pendingCount").textContent=pending;
+ document.getElementById("approvedCount").textContent=approved;
+
+ const query=document.getElementById("searchInput").value.trim().toLowerCase();
+ const filter=document.getElementById("statusFilter").value;
+
+ const filtered=values.filter(([id,a])=>{
+  const searchable=[
+   id,a.applicationNumber,a.fullName,a.phone,a.email,a.serviceType
+  ].join(" ").toLowerCase();
+
+  return (!query||searchable.includes(query))&&
+   (filter==="all"||a.status===filter);
+ }).sort((a,b)=>(b[1].submittedAt||0)-(a[1].submittedAt||0));
+
+ if(!filtered.length){
+  list.innerHTML='<div class="empty">यस खोज वा छनोटमा कुनै आवेदन भेटिएन।</div>';
+  return;
+ }
+
+ list.innerHTML=filtered.map(([id,a])=>`
+  <article class="panel application">
+   <h3>${escapeHTML(a.fullName||"नाम उपलब्ध छैन")}</h3>
+   <div class="meta">
+    आवेदन नम्बर: ${escapeHTML(a.applicationNumber||id)}<br>
+    सेवा: ${escapeHTML(a.serviceType)}<br>
+    फोन: ${escapeHTML(a.phone)}<br>
+    इमेल: ${escapeHTML(a.email)}<br>
+    स्थान: ${escapeHTML([a.district,a.municipality,a.address].filter(Boolean).join(", "))}<br>
+    प्राथमिकता: ${escapeHTML(a.urgency||"सामान्य")}<br>
+    पेश गरिएको: ${escapeHTML(dateText(a.submittedAt))}
+   </div>
+   <div class="description">${escapeHTML(a.description||"विवरण छैन")}</div>
+
+   <details class="review-history">
+    <summary>समीक्षा इतिहास (${Object.keys(a.reviewHistory||{}).length})</summary>
+    ${
+     Object.entries(a.reviewHistory||{})
+      .sort((x,y)=>(y[1].changedAt||0)-(x[1].changedAt||0))
+      .map(([key,h])=>`
+       <div class="history-item">
+        <strong>${escapeHTML(statusName(h.previousStatus))} → ${escapeHTML(statusName(h.newStatus))}</strong>
+        <div>मिति: ${escapeHTML(dateText(h.changedAt))}</div>
+        <div>Admin: ${escapeHTML(h.reviewedByEmail||h.reviewedBy||"उपलब्ध छैन")}</div>
+        <div>टिप्पणी / कारण: ${escapeHTML(h.adminNote||"टिप्पणी छैन")}</div>
+       </div>
+      `).join("")
+      || '<p>अहिलेसम्म समीक्षा इतिहास छैन।</p>'
+    }
+   </details>
+
+   <span class="status">हालको अवस्था: ${escapeHTML(statusName(a.status))}</span>
+   <div class="controls">
+    <select id="status-${escapeHTML(id)}">
+     <option value="received" ${a.status==="received"?"selected":""}>प्राप्त</option>
+     <option value="under_review" ${a.status==="under_review"?"selected":""}>समीक्षामा</option>
+     <option value="approved" ${a.status==="approved"?"selected":""}>स्वीकृत</option>
+     <option value="rejected" ${a.status==="rejected"?"selected":""}>अस्वीकृत</option>
+     <option value="completed" ${a.status==="completed"?"selected":""}>सम्पन्न</option>
+    </select>
+    <span style="font-size:11px;color:#64748b;align-self:center">आवेदनको अवस्था छान्नुहोस्</span>
+    <textarea class="note" id="note-${escapeHTML(id)}" maxlength="1000" placeholder="Admin टिप्पणी / निर्णयको कारण">${escapeHTML(a.adminNote||"")}</textarea>
+    <button type="button" data-id="${escapeHTML(id)}">अवस्था सुरक्षित गर्नुहोस्</button>
+   </div>
+  </article>
+ `).join("");
+
+ list.querySelectorAll("button[data-id]").forEach(button=>{
+  button.addEventListener("click",()=>saveStatus(button.dataset.id,button));
+ });
+}
+
+async function saveStatus(id,button){
+ const status=document.getElementById("status-"+id).value;
+ const note=document.getElementById("note-"+id).value.trim();
+
+ const application=applications[id];
+ if(!application)return;
+
+ if(status==="rejected"&&!note){
+  showMessage("अस्वीकृत गर्दा कारण लेख्न अनिवार्य छ।","error");
+  return;
+ }
+
+ const previousStatus=application.status||"received";
+ const changedAt=Date.now();
+ const historyId=String(changedAt);
+
+ button.disabled=true;
+ button.textContent="सुरक्षित हुँदैछ...";
+
+ try{
+  const changes={
+   status,
+   adminNote:note,
+   reviewedBy:currentUser.uid,
+   reviewedByEmail:currentUser.email||"",
+   updatedAt:changedAt
+  };
+
+  changes["reviewHistory/"+historyId]={
+   previousStatus,
+   newStatus:status,
+   adminNote:note,
+   reviewedBy:currentUser.uid,
+   reviewedByEmail:currentUser.email||"",
+   changedAt
+  };
+
+  await update(ref(db,"serviceApplications/"+id),changes);
+
+  applications[id].status=status;
+  applications[id].adminNote=note;
+  applications[id].reviewedBy=currentUser.uid;
+  applications[id].reviewedByEmail=currentUser.email||"";
+  applications[id].updatedAt=changedAt;
+
+  if(!applications[id].reviewHistory){
+   applications[id].reviewHistory={};
+  }
+
+  applications[id].reviewHistory[historyId]={
+   previousStatus,
+   newStatus:status,
+   adminNote:note,
+   reviewedBy:currentUser.uid,
+   reviewedByEmail:currentUser.email||"",
+   changedAt
+  };
+
+  render();
+  showMessage("आवेदनको अवस्था र समीक्षा इतिहास सुरक्षित भयो।","success");
+
+ }catch(error){
+  console.error(error);
+  showMessage(
+   error.code==="PERMISSION_DENIED"
+    ?"Firebase Rules ले परिवर्तन अनुमति दिएन। Admin अधिकार जाँच गर्नुहोस्।"
+    :"आवेदन अपडेट गर्न सकिएन। इन्टरनेट जाँच गर्नुहोस्।",
+   "error"
+  );
+  button.disabled=false;
+  button.textContent="अवस्था सुरक्षित गर्नुहोस्";
+ }
+}
+
+
+async function loadApplications(){
+ try{
+  const snapshot=await get(ref(db,"serviceApplications"));
+  applications=snapshot.exists()?snapshot.val():{};
+  render();
+ }catch(error){
+  console.error(error);
+  list.innerHTML='<div class="empty">आवेदन लोड गर्न अनुमति भएन। Firebase Rules जाँच गर्नुहोस्।</div>';
+ }
+}
+
+document.getElementById("searchInput").addEventListener("input",render);
+document.getElementById("statusFilter").addEventListener("change",render);
+
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+ await signOut(auth);
+ location.href="login.html";
+});
+
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+
+ if(!user){
+  loading.style.display="none";
+  denied.style.display="flex";
+  deniedText.textContent="पहिले Admin खाताबाट Login गर्नुहोस्।";
+  return;
+ }
+
+ try{
+  await user.reload();
+  currentUser=auth.currentUser;
+  const token=await currentUser.getIdTokenResult(true);
+  const adminSnap=await get(ref(db,"admins/"+currentUser.uid));
+  const admin=adminSnap.val();
+
+  if(!currentUser.emailVerified||!admin||admin.role!=="admin"||admin.active!==true){
+   loading.style.display="none";
+   denied.style.display="flex";
+   deniedText.textContent="यो पृष्ठका लागि सक्रिय Admin र Verified Email आवश्यक छ।";
+   return;
+  }
+
+  await loadApplications();
+  loading.style.display="none";
+ }catch(error){
+  console.error(error);
+  loading.style.display="none";
+  denied.style.display="flex";
+  deniedText.textContent="Admin अधिकार जाँच गर्न सकिएन। इन्टरनेट र Firebase जडान जाँच गर्नुहोस्।";
+ }
+});
+</script>
+</body>
+</html>

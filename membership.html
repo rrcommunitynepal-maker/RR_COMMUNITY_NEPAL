@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183B70">
+<title>सदस्यता आवेदन | RR COMMUNITY NEPAL</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;padding:15px;
+  background:#f3f5f9;color:#172033;
+  font-family:Arial,sans-serif;
+}
+.container{max-width:550px;margin:auto}
+.header{
+  background:#183B70;color:white;
+  padding:22px;border-radius:16px;
+  text-align:center;margin-bottom:18px;
+}
+.logo{
+  width:85px;height:85px;
+  object-fit:contain;border-radius:50%;
+  background:white;padding:5px;
+}
+.header h2{margin:10px 0 6px}
+.header p{margin:5px;font-size:14px}
+.form-card{
+  background:white;padding:20px;
+  border-radius:16px;
+  box-shadow:0 4px 18px #0000000d;
+  margin-bottom:18px;
+}
+h3{color:#183B70;margin-top:0}
+label{
+  display:block;margin:15px 0 7px;
+  font-weight:bold;font-size:14px;
+}
+input,select,textarea{
+  width:100%;padding:13px;
+  border:1px solid #d7dce5;
+  border-radius:9px;font-size:15px;
+  background:white;
+}
+textarea{min-height:85px;resize:vertical}
+input[type=checkbox]{width:auto}
+.note{
+  background:#eef4ff;color:#183B70;
+  padding:13px;border-radius:9px;
+  font-size:13px;line-height:1.7;
+  margin:16px 0;
+}
+.warning{
+  background:#fff7e8;color:#805000;
+  padding:13px;border-radius:9px;
+  font-size:13px;line-height:1.7;
+  margin:15px 0;
+}
+button{
+  width:100%;padding:15px;
+  border:0;border-radius:10px;
+  background:#183B70;color:white;
+  font-size:16px;font-weight:bold;
+  margin-top:18px;
+}
+button:disabled{opacity:.6}
+.message{
+  display:none;padding:13px;
+  border-radius:9px;margin-top:15px;
+  line-height:1.7;font-size:14px;
+  overflow-wrap:anywhere;
+}
+.success{display:block;background:#e8f7ed;color:#176B48}
+.error{display:block;background:#fff0f0;color:#a12626}
+.pending{display:block;background:#fff7e8;color:#805000}
+
+.status-result{
+  display:none;
+  margin-top:15px;
+  padding:15px;
+  border-radius:10px;
+  background:#eef4ff;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+.back{
+  display:block;text-align:center;
+  color:#183B70;margin:20px;
+  text-decoration:none;font-weight:bold;
+}
+footer{text-align:center;color:#777;font-size:12px;padding:15px}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="header">
+  <img class="logo" src="logo.png" alt="RR COMMUNITY Logo">
+  <h2>RR COMMUNITY NEPAL</h2>
+  <p>एकता • सेवा • समाज</p>
+  <p>सदस्यता आवेदन फारम</p>
+</div>
+
+<!-- सदस्यता आवेदन -->
+<div class="form-card">
+<h3>व्यक्तिगत विवरण</h3>
+
+<form id="memberForm">
+
+<label>पूरा नाम *</label>
+<input type="text" name="fullName" required maxlength="100"
+placeholder="आफ्नो पूरा नाम लेख्नुहोस्">
+
+<label>जन्म मिति *</label>
+<input type="date" name="dob" required>
+
+<label>मोबाइल नम्बर *</label>
+<input type="tel" name="phone" required
+pattern="[0-9+\-\s]{7,15}"
+placeholder="मोबाइल नम्बर">
+
+<label>इमेल ठेगाना</label>
+<input type="email" name="email" placeholder="इमेल">
+
+</div>
+
+<label>प्रदेश *</label>
+<select name="province" required>
+<option value="">प्रदेश छान्नुहोस्</option>
+<option>कोशी प्रदेश</option>
+<option>मधेश प्रदेश</option>
+<option>बागमती प्रदेश</option>
+<option>गण्डकी प्रदेश</option>
+<option>लुम्बिनी प्रदेश</option>
+<option>कर्णाली प्रदेश</option>
+<option>सुदूरपश्चिम प्रदेश</option>
+</select>
+
+<label>जिल्ला *</label>
+<input type="text" name="district" required>
+
+<label>पालिका *</label>
+<input type="text" name="municipality" required>
+
+<label>वडा नम्बर</label>
+<input type="number" name="ward" min="1" max="99">
+
+<label>पूरा ठेगाना *</label>
+<textarea name="address" required></textarea>
+
+<hr style="border:0;border-top:1px solid #eee;margin:22px 0">
+
+<h3>पहिचान कागजात</h3>
+
+<label>कागजातको प्रकार छान्नुहोस् *</label>
+<select name="documentType" id="documentType" required>
+  <option value="">कागजात छान्नुहोस्</option>
+  <option value="citizenship">नेपाली नागरिकता</option>
+  <option value="passport">पासपोर्ट</option>
+</select>
+
+<label>नागरिकता वा पासपोर्ट नम्बर *</label>
+<input type="text" name="documentNumber"
+id="documentNumber" required maxlength="50"
+placeholder="कागजात नम्बर लेख्नुहोस्"
+autocomplete="off">
+
+<div class="note">
+नागरिकता वा पासपोर्टमध्ये कुनै एउटा कागजात पर्याप्त हुनेछ।
+दुवै कागजात दिन आवश्यक छैन। कागजातको विवरण गोप्य राखिनेछ।
+</div>
+
+<hr style="border:0;border-top:1px solid #eee;margin:22px 0">
+
+<h3>फोटो तथा कागजात</h3>
+
+<label>आफ्नो फोटो</label>
+<input type="file" id="photo" accept="image/*">
+
+<label>छानिएको कागजातको फोटो वा PDF</label>
+<input type="file" id="documents"
+accept="image/*,.pdf">
+
+<label>सदस्य बन्न चाहनुको कारण</label>
+<textarea name="reason" maxlength="1000"
+placeholder="आफ्नो विचार लेख्नुहोस्"></textarea>
+
+<div class="warning">
+सुरक्षित कागजात भण्डारण र आवेदन प्रणालीको जडान अझै तयार हुँदैछ।
+त्यसैले अहिले यो फारमबाट वास्तविक आवेदन पेश हुँदैन।
+तपाईंका निजी कागजात वा नम्बर असुरक्षित रूपमा पठाइने छैनन्।
+</div>
+
+<label>
+<input type="checkbox" required>
+मैले दिएको विवरण सही रहेको पुष्टि गर्दछु।
+</label>
+
+<button type="submit" id="submitBtn">
+आवेदन पेश गर्नुहोस्
+</button>
+
+<div class="message" id="message"></div>
+
+</form>
+</div>
+
+<!-- आवेदन स्थिति जाँच -->
+<div class="form-card">
+<h3>आवेदनको अवस्था जाँच गर्नुहोस्</h3>
+
+<label>आवेदन नम्बर *</label>
+<input type="text" id="checkApplicationNumber"
+placeholder="आफ्नो आवेदन नम्बर लेख्नुहोस्">
+
+<button type="button" id="checkBtn">
+आवेदन स्थिति हेर्नुहोस्
+</button>
+
+<div class="message" id="checkMessage"></div>
+<div class="status-result" id="statusResult"></div>
+
+<div class="note">
+आवेदन नम्बर आवेदन प्राप्त भएपछि दिइन्छ।
+आवेदनको विवरण हेर्न सुरक्षित लगइन र पहुँच अनुमति आवश्यक हुन्छ।
+</div>
+</div>
+
+<a class="back" href="index.html">← मुख्य पृष्ठमा फर्कनुहोस्</a>
+<footer>© RR COMMUNITY NEPAL</footer>
+</div>
+
+</iframe>
+
+<script type="module">
+import { auth, db } from "./firebase.js";
+
+import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  ref,
+  get,
+  update
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const form = document.getElementById("memberForm");
+const button = document.getElementById("submitBtn");
+const message = document.getElementById("message");
+
+const checkBtn = document.getElementById("checkBtn");
+const checkMessage = document.getElementById("checkMessage");
+const statusResult = document.getElementById("statusResult");
+
+const photoInput = document.getElementById("photo");
+const documentInput = document.getElementById("documents");
+
+let currentUser = null;
+let authReady = false;
+function showMessage(element, text, type) {
+  element.className = "message " + type;
+  element.textContent = text;
+}
+
+function getStatusText(status) {
+  const statuses = {
+    received: "आवेदन प्राप्त भयो",
+    pending: "आवेदन प्राप्त भयो",
+    under_review: "जाँच हुँदैछ",
+    approved: "आवेदन स्वीकृत भयो",
+    rejected: "आवेदन अस्वीकृत भयो"
+  };
+
+  return statuses[status] || "स्थिति अद्यावधिक भएको छैन";
+}
+
+// अहिले Storage उपलब्ध नभएकाले फाइल अपलोड बन्द
+photoInput.disabled = true;
+documentInput.disabled = true;
+
+const uploadWarning = document.querySelector(".warning");
+if (uploadWarning) {
+  uploadWarning.textContent =
+    "फोटो तथा कागजात अपलोड सुविधा सुरक्षित निजी Storage तयार भएपछि उपलब्ध हुनेछ। अहिले कुनै फाइल पठाइँदैन।";
+}
+
+// कागजात प्रकारअनुसार placeholder
+document.getElementById("documentType")
+.addEventListener("change", function () {
+  const number = document.getElementById("documentNumber");
+
+  number.placeholder =
+    this.value === "citizenship"
+      ? "नागरिकता नम्बर लेख्नुहोस्"
+      : this.value === "passport"
+      ? "पासपोर्ट नम्बर लेख्नुहोस्"
+      : "कागजात नम्बर लेख्नुहोस्";
+});
+
+// Login अवस्था जाँच
+onAuthStateChanged(auth, async (user) => {
+  currentUser = user;
+  authReady = false;
+
+
+
+  if (user && user.email) {
+    try {
+      await user.reload();
+      currentUser = auth.currentUser;
+    } catch (error) {
+      console.error("Login refresh error:", error);
+    }
+
+    form.elements.email.value = currentUser.email;
+    form.elements.email.readOnly = true;
+
+    showMessage(
+      message,
+      "Login सफल भयो। अब सदस्यता आवेदन भर्न सक्नुहुन्छ।",
+      "pending"
+    );
+  } else {
+    form.elements.email.value = "";
+    form.elements.email.readOnly = true;
+
+    showMessage(
+      message,
+      "सदस्यता आवेदनका लागि पहिले Firebase Login गर्नुहोस्। Login पेज: login.html",
+      "error"
+    );
+  }
+
+  authReady = true;
+});
+
+// आवेदन पेश
+form.addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  if (!form.reportValidity()) return;
+
+  if (!authReady) {
+    showMessage(message, "Login जाँच हुँदैछ। केही समय पर्खनुहोस्।", "pending");
+    return;
+  }
+
+  if (!currentUser || !currentUser.email) {
+    showMessage(
+      message,
+      "पहिले आफ्नो Email र Password बाट Login गर्नुहोस्।",
+      "error"
+    );
+    return;
+  }
+
+  if (photoInput.files.length || documentInput.files.length) {
+    showMessage(
+      message,
+      "अहिले फोटो/PDF अपलोड उपलब्ध छैन। कृपया छानिएका फाइल हटाउनुहोस्।",
+      "error"
+    );
+    return;
+  }
+
+  const documentType = form.elements.documentType.value;
+  const documentNumber = form.elements.documentNumber.value.trim();
+
+  if (!["citizenship", "passport"].includes(documentType)) {
+    showMessage(message, "नागरिकता वा पासपोर्ट छान्नुहोस्।", "error");
+    return;
+  }
+
+  if (!documentNumber) {
+    showMessage(message, "कागजात नम्बर लेख्नुहोस्।", "error");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "आवेदन पठाउँदै...";
+
+  try {
+    const applicationNumber =
+      "RRN-" +
+      Date.now().toString(36).toUpperCase() +
+      "-" +
+      Math.random().toString(36).slice(2, 8).toUpperCase();
+
+    const applicationData = {
+      applicationNumber,
+      applicantUid: currentUser.uid,
+      email: currentUser.email,
+
+      fullName: form.elements.fullName.value.trim(),
+      dob: form.elements.dob.value,
+      phone: form.elements.phone.value.trim(),
+
+      province: form.elements.province.value,
+      district: form.elements.district.value.trim(),
+      municipality: form.elements.municipality.value.trim(),
+      ward: form.elements.ward.value,
+      address: form.elements.address.value.trim(),
+
+      documentType,
+      documentNumber,
+
+      reason: form.elements.reason.value.trim(),
+
+      status: "received",
+      submittedAt: Date.now()
+    };
+
+    await update(ref(db), {
+      ["membershipApplications/" + applicationNumber]: applicationData,
+      ["memberApplicationIndex/" + currentUser.uid + "/" + applicationNumber]: true
+    });
+
+    document.getElementById("checkApplicationNumber").value =
+      applicationNumber;
+
+    showMessage(
+      message,
+      "आवेदन सफलतापूर्वक पेश भयो। तपाईंको आवेदन नम्बर: " +
+        applicationNumber +
+        " । यो नम्बर सुरक्षित राख्नुहोस्।",
+      "success"
+    );
+
+    form.reset();
+    form.elements.email.value = currentUser.email;
+
+  } catch (error) {
+    console.error(error);
+
+    showMessage(
+      message,
+      error.code === "PERMISSION_DENIED"
+        ? "Firebase Database अनुमति तयार छैन। Admin सँग Rules जाँच गराउनुहोस्।"
+        : "आवेदन पठाउन सकिएन। इन्टरनेट र Firebase जडान जाँच गर्नुहोस्।",
+      "error"
+    );
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "आवेदन पेश गर्नुहोस्";
+  }
+});
+
+// आवेदन स्थिति जाँच
+checkBtn.addEventListener("click", async function () {
+  const applicationNumber =
+    document.getElementById("checkApplicationNumber").value.trim();
+
+  statusResult.style.display = "none";
+
+  if (!currentUser) {
+    showMessage(
+      checkMessage,
+      "आफ्नो आवेदन हेर्न पहिले Login गर्नुहोस्।",
+      "error"
+    );
+    return;
+  }
+
+  if (!applicationNumber) {
+    showMessage(checkMessage, "कृपया आवेदन नम्बर लेख्नुहोस्।", "error");
+    return;
+  }
+
+  checkBtn.disabled = true;
+  checkBtn.textContent = "जाँच हुँदैछ...";
+
+  try {
+    const snapshot = await get(
+      ref(db, "membershipApplications/" + applicationNumber)
+    );
+
+    if (!snapshot.exists()) {
+      showMessage(
+        checkMessage,
+        "आवेदन भेटिएन। आवेदन नम्बर जाँच गर्नुहोस्।",
+        "error"
+      );
+      return;
+    }
+
+    const data = snapshot.val();
+
+    if (data.applicantUid !== currentUser.uid) {
+      showMessage(
+        checkMessage,
+        "यो आवेदन हेर्ने अनुमति छैन। आफ्नो आवेदन नम्बर र Login खाता जाँच गर्नुहोस्।",
+        "error"
+      );
+      return;
+    }
+
+    statusResult.replaceChildren();
+
+    const heading = document.createElement("strong");
+    heading.textContent = "आवेदनको अवस्था: " + getStatusText(data.status);
+
+    const number = document.createElement("p");
+    number.textContent = "आवेदन नम्बर: " + applicationNumber;
+
+    statusResult.append(heading, number);
+
+    if (data.status === "approved" && data.memberId) {
+      const member = document.createElement("p");
+      member.textContent = "स्थायी सदस्य नम्बर: " + data.memberId;
+      statusResult.appendChild(member);
+    }
+
+    if (data.status === "rejected" && data.rejectionReason) {
+      const reason = document.createElement("p");
+      reason.textContent = "अस्वीकृत हुनुको कारण: " + data.rejectionReason;
+      statusResult.appendChild(reason);
+    }
+
+    statusResult.style.display = "block";
+
+    showMessage(
+      checkMessage,
+      "आवेदनको विवरण प्राप्त भयो।",
+      "success"
+    );
+
+  } catch (error) {
+    console.error(error);
+
+    showMessage(
+      checkMessage,
+      "स्थिति जाँच हुन सकेन। Firebase Database Rules जाँच गर्नुपर्छ।",
+      "error"
+    );
+
+  } finally {
+    checkBtn.disabled = false;
+    checkBtn.textContent = "आवेदन स्थिति हेर्नुहोस्";
+  }
+});
+</script>
+
+</body>
+</html>

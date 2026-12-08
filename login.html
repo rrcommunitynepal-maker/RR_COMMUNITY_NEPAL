@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>लगइन तथा दर्ता | RR COMMUNITY</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #101827;
+      color: #17233b;
+      font-family: Arial, sans-serif;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 15px 45px #0005;
+    }
+    .brand { text-align: center; margin-bottom: 24px; }
+    .brand img {
+      width: 105px;
+      height: 105px;
+      object-fit: contain;
+    }
+    .brand h1 {
+      margin: 10px 0 5px;
+      color: #10264a;
+      font-size: 25px;
+    }
+    .brand p { margin: 0; color: #b18422; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 22px; }
+    .tabs button {
+      flex: 1;
+      padding: 12px;
+      border: 0;
+      border-radius: 10px;
+      background: #edf1f7;
+      color: #25344e;
+      font-size: 15px;
+      font-weight: bold;
+    }
+    .tabs button.active { background: #10264a; color: white; }
+    h2 { font-size: 21px; margin: 0 0 18px; }
+    label { display: block; margin: 14px 0 7px; font-weight: bold; }
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ccd4e0;
+      border-radius: 10px;
+      font-size: 16px;
+      outline-color: #c49a35;
+    }
+    .submit {
+      width: 100%;
+      padding: 15px;
+      margin-top: 22px;
+      border: 0;
+      border-radius: 10px;
+      background: #c49a35;
+      color: #101827;
+      font-size: 17px;
+      font-weight: bold;
+    }
+    button:disabled { opacity: .6; }
+    .message {
+      display: none;
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 9px;
+      background: #edf1f7;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #10264a;
+      text-decoration: none;
+    }
+    .forgot {
+      display: block;
+      margin-top: 12px;
+      text-align: right;
+      color: #234f91;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    #otpPanel {
+      display: none;
+      margin-top: 20px;
+      padding: 16px;
+      border: 1px solid #d9e1ec;
+      border-radius: 12px;
+      background: #f7f9fc;
+    }
+    #otpPanel h3 {
+      margin: 0 0 8px;
+      color: #183B70;
+      font-size: 17px;
+    }
+    #otpPanel p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #536078;
+    }
+    .otp-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .otp-visual {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      height: 48px;
+    }
+    .otp-digits {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 9px;
+      width: 100%;
+      height: 100%;
+    }
+    .otp-digit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      border: 0;
+      border-bottom: 2px solid #111827;
+      width: 75%;
+      box-sizing: border-box;
+      border-radius: 0;
+      background: transparent;
+      color: #111827;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .otp-visual.otp-valid .otp-digit {
+      color: #16a34a;
+      border-bottom-color: #16a34a;
+    }
+    .otp-visual.otp-invalid .otp-digit {
+      color: #dc2626;
+      border-bottom-color: #dc2626;
+    }
+    .otp-hidden {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: text;
+      z-index: 2;
+      padding: 0;
+      margin: 0;
+      border: 0;
+    }
+    .resend {
+      width: auto;
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 12px 10px;
+      margin-top: 0;
+      border: 0;
+      border-radius: 9px;
+      background: #183B70;
+      color: white;
+      font-weight: bold;
+    }
+    #otpStatus {
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <main class="login-card">
+    <div class="brand">
+      <img src="logo.png" alt="RR COMMUNITY NEPAL Logo">
+      <h1>RR COMMUNITY NEPAL</h1>
+      <p>एकता • सेवा • समाज</p>
+    </div>
+
+    <div class="tabs">
+      <button id="loginTab" class="active" type="button">लगइन</button>
+      <button id="registerTab" type="button">नयाँ दर्ता</button>
+    </div>
+
+    <h2 id="formTitle">आफ्नो खातामा लगइन गर्नुहोस्</h2>
+
+    <form id="authForm">
+      <label for="email">इमेल ठेगाना</label>
+      <input id="email" type="email"
+        placeholder="आफ्नो इमेल लेख्नुहोस्"
+        autocomplete="email" required>
+
+      <label for="password">पासवर्ड</label>
+      <input id="password" type="password"
+        placeholder="पासवर्ड लेख्नुहोस्"
+        autocomplete="current-password"
+        minlength="6" required>
+
+      <a href="#" id="forgotLink" class="forgot">
+        पासवर्ड बिर्सनुभयो?
+      </a>
+
+      <section id="otpPanel">
+        <h3 id="otpTitle">नयाँ खाता दर्ता - Email OTP</h3>
+        <p id="otpDescription">खाता बनाउनुअघि तपाईंको इमेल प्रमाणित गर्नुपर्छ।</p>
+  <label for="otpCode">६ अङ्कको OTP</label>
+  <div class="otp-row">
+    <div class="otp-visual">
+      <div class="otp-digits" aria-hidden="true">
+        <span class="otp-digit"></span>
+        <span class="otp-digit"></span>
+        <span class="otp-digit"></span>
+        <span class="otp-digit"></span>
+        <span class="otp-digit"></span>
+        <span class="otp-digit"></span>
+      </div>
+      <input id="otpCode" class="otp-hidden" type="text"
+        inputmode="numeric" autocomplete="one-time-code"
+        maxlength="6" aria-label="६ अङ्कको OTP">
+    </div>
+    <button id="resendOtpBtn" class="resend" type="button">Send OTP</button>
+  </div>
+  <p id="otpStatus" aria-live="polite"></p>
+</section>
+
+<button id="submitBtn" class="submit" type="submit">
+        लगइन गर्नुहोस्
+      </button>
+    </form>
+
+
+
+    <div id="message" class="message" role="status"></div>
+
+    <a class="back" href="index.html">
+      ← मुख्य पृष्ठमा फर्कनुहोस्
+    </a>
+  </main>
+
+  <iframe id="rrnOtpFrame" name="rrnOtpFrame"
+    title="RRN OTP Service"
+    style="display:none;width:0;height:0;border:0">
+  </iframe>
+
+  <script type="module" src="login.js"></script>
+</body>
+</html>

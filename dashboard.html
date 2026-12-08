@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183B70">
+<title>RR COMMUNITY NEPAL</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--blue:#183B70;
+--red:#B82D3B;
+--green:#176B48;
+--bg:#F5F7FB;
+--border:#E3E8EF;
+--muted:#64748B;
+}
+body{
+font-family:Arial,"Noto Sans Devanagari",sans-serif;
+background:var(--bg);
+color:#172238;
+padding-bottom:80px;
+}
+header{
+background:white;
+padding:12px 15px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--border);
+position:sticky;
+top:0;
+z-index:10;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+width:48px;height:48px;border-radius:50%;
+border:2px solid #E5B52B;overflow:hidden;
+}
+.logo img{width:100%;height:100%;object-fit:contain}
+.brand h2{font-size:16px;color:var(--blue)}
+.brand p{font-size:11px;color:var(--green);margin-top:4px}
+.back{
+border:0;background:#EDF2FA;color:var(--blue);
+padding:10px 13px;border-radius:9px;font-weight:bold;
+}
+.container{max-width:650px;margin:auto;padding:16px}
+.hero{
+background:linear-gradient(135deg,#183B70,#28548D);
+color:white;padding:22px;border-radius:17px;
+margin:8px 0 20px;
+}
+.hero small{opacity:.85}
+.hero h1{font-size:23px;margin:12px 0}
+.hero p{font-size:13px;line-height:1.7;opacity:.9}
+.title{font-size:18px;color:var(--blue);margin:22px 0 13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.card{
+background:white;border:1px solid var(--border);
+border-radius:14px;padding:16px 13px;
+text-decoration:none;color:inherit;
+min-height:112px;display:block;
+box-shadow:0 3px 12px rgba(20,40,70,.04);
+}
+.card .ico{font-size:26px;display:block;margin-bottom:9px}
+.card h3{font-size:14px;color:var(--blue);margin-bottom:6px}
+.card p{font-size:11px;color:var(--muted);line-height:1.5}
+.panel{
+background:white;border:1px solid var(--border);
+border-radius:15px;padding:18px;margin-top:15px;
+}
+.panel h2{color:var(--blue);font-size:19px;margin-bottom:10px}
+.panel p{font-size:13px;line-height:1.8;color:#475569}
+.status{
+display:inline-block;background:#FFF4DF;color:#946200;
+padding:6px 10px;border-radius:20px;font-size:11px;
+font-weight:bold;margin:8px 0 12px;
+}
+.action{
+display:block;text-align:center;text-decoration:none;
+background:var(--blue);color:white;padding:13px;
+border-radius:9px;margin-top:14px;font-size:13px;
+font-weight:bold;
+}
+.action.red{background:var(--red)}
+.action.green{background:var(--green)}
+.info{
+background:#F0F8F3;border:1px solid #D5EBDD;
+padding:14px;border-radius:12px;margin-top:15px;
+font-size:12px;line-height:1.7;color:#315B43;
+}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:11px;line-height:1.8}
+nav{
+position:fixed;bottom:0;left:0;width:100%;
+background:white;border-top:1px solid var(--border);
+display:flex;justify-content:space-around;
+padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+z-index:20;
+}
+nav a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:10px}
+nav span{display:block;font-size:20px;margin-bottom:4px}
+nav a.active{color:var(--blue);font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">
+<div class="logo"><img src="./logo.png" alt="RR Logo"></div>
+<div>
+<h2>RR COMMUNITY</h2>
+<p>एकता • सेवा • समाज</p>
+</div>
+</div>
+<button class="back" onclick="goBack()">← पछाडि</button>
+</header>
+
+<main class="container" id="app"></main>
+
+<footer>
+<strong>RR COMMUNITY NEPAL</strong>
+<p>एकता • सेवा • समाज</p>
+<p>© RR COMMUNITY NEPAL</p>
+</footer>
+
+<nav>
+<a href="index.html"><span>🏠</span>गृहपृष्ठ</a>
+<a href="membership.html"><span>👥</span>सदस्यता</a>
+<a href="dashboard.html?section=election"><span>🗳️</span>निर्वाचन</a>
+<a href="dashboard.html?section=notice"><span>📢</span>सूचना</a>
+<a href="dashboard.html?section=profile"><span>♙</span>प्रोफाइल</a>
+</nav>
+
+<script>
+const sections = {
+election:{
+icon:"🗳️",
+title:"निर्वाचन प्रणाली",
+desc:"संस्थाको निर्वाचन, उम्मेदवारी, मतदान, मतगणना र निर्वाचन परिणामसम्बन्धी व्यवस्था।",
+items:["उम्मेदवारी आवेदन","उम्मेदवार विवरण","मतदान प्रक्रिया","निर्वाचन परिणाम"]
+},
+finance:{
+icon:"💰",
+title:"आर्थिक विवरण",
+desc:"संस्थाको आम्दानी, खर्च, सहयोग रकम, रसिद र आर्थिक प्रतिवेदनको विवरण।",
+items:["आम्दानी विवरण","खर्च विवरण","सहयोग तथा योगदान","रसिद तथा बिल","आर्थिक प्रतिवेदन"]
+},
+social:{
+icon:"🤝",
+title:"सामाजिक कार्य",
+desc:"संस्थाले सञ्चालन गरेका सामाजिक सेवा, कार्यक्रम र सहयोग गतिविधिहरूको विवरण।",
+items:["कार्यक्रम सूची","सामाजिक सेवा रेकर्ड","स्वयंसेवक विवरण","कार्यक्रम प्रतिवेदन"]
+},
+notice:{
+icon:"📢",
+title:"सूचना तथा समाचार",
+desc:"संस्थाका आधिकारिक सूचना, घोषणा, कार्यक्रम र महत्त्वपूर्ण समाचारहरू।",
+items:["नयाँ सूचना","कार्यक्रम घोषणा","महत्त्वपूर्ण समाचार","पुराना सूचनाहरू"]
+},
+feedback:{
+icon:"💬",
+title:"सुझाव तथा प्रतिक्रिया",
+desc:"संस्थाको सुधार, नयाँ योजना र एपका सुविधाबारे आफ्नो सुझाव पठाउने व्यवस्था।",
+items:["नयाँ सुझाव पठाउनुहोस्","सुझावको अवस्था","प्रतिक्रिया तथा जवाफ"]
+},
+profile:{
+icon:"♙",
+title:"सदस्य प्रोफाइल",
+desc:"आफ्नो सदस्य विवरण, सदस्यता अवस्था र संस्थासँग सम्बन्धित जानकारी हेर्नुहोस्।",
+items:["व्यक्तिगत विवरण","सदस्यता विवरण","सामाजिक कार्य इतिहास","तालिम इतिहास"]
+},
+volunteer:{
+icon:"🙋",
+title:"स्वयंसेवक व्यवस्थापन",
+desc:"स्वयंसेवकका लागि आवेदन, जिम्मेवारी, टोली र कार्यसम्पन्न विवरण।",
+items:["स्वयंसेवक आवेदन","गतिविधि छनोट","जिम्मेवारी विवरण","स्वयंसेवक इतिहास"]
+},
+help:{
+icon:"❤️",
+title:"मानवीय सहयोग",
+desc:"आवश्यकतामा परेका व्यक्ति तथा परिवारका लागि सहयोग आवेदन र स्वीकृत अभियान।",
+items:["सहयोग आवेदन","सहयोग अभियान","प्राप्त सहयोग","सहयोग प्रतिवेदन"]
+},
+education:{
+icon:"🎓",
+title:"शिक्षा तथा विद्यार्थी सहयोग",
+desc:"आर्थिक रूपमा कमजोर तथा आवश्यकतामा रहेका विद्यार्थीका लागि शैक्षिक सहयोग।",
+items:["विद्यार्थी आवेदन","छात्रवृत्ति","पुस्तक तथा सामग्री सहयोग","शैक्षिक कार्यक्रम"]
+},
+training:{
+icon:"📚",
+title:"तालिम तथा सीप विकास",
+desc:"सदस्यहरूको क्षमता विकास, तालिम, सीप र रोजगारी अवसरसम्बन्धी व्यवस्था।",
+items:["तालिम सूची","तालिम आवेदन","सीप विवरण","प्रमाणपत्र इतिहास"]
+},
+team:{
+icon:"👨‍👩‍👧‍👦",
+title:"टिम व्यवस्थापन",
+desc:"संस्थाको प्रारम्भिक टिम, जिम्मेवारी, बैठक र कार्य प्रगतिको विवरण।",
+items:["टिम सदस्य","टिममा आवेदन","जिम्मेवारी विवरण","बैठक तथा निर्णय","कार्य इतिहास"]
+},
+tasks:{
+icon:"📋",
+title:"कार्य तथा परियोजना व्यवस्थापन",
+desc:"टिम तथा सदस्यहरूलाई कार्य दिने, जिम्मेवारी तोक्ने र प्रगति हेर्ने व्यवस्था।",
+items:["मेरो कार्य","नयाँ कार्य","कार्य प्रगति","सम्पन्न कार्य"]
+},
+meetings:{
+icon:"🎥",
+title:"बैठक तथा छलफल",
+desc:"अनलाइन तथा प्रत्यक्ष बैठकको सूचना, सहभागी विवरण र निर्णय अभिलेख।",
+items:["आगामी बैठक","बैठक सूचना","उपस्थिति","बैठक निर्णय"]
+},
+complaints:{
+icon:"🛡️",
+title:"गुनासो तथा उजुरी",
+desc:"सदस्यहरूले गोप्य रूपमा गुनासो वा उजुरी पठाउन र अवस्थाबारे जानकारी लिन सक्ने व्यवस्था।",
+items:["नयाँ गुनासो","मेरो उजुरी","उजुरीको अवस्था"]
+},
+emergency:{
+icon:"🚨",
+title:"आपतकालीन सहायता",
+desc:"आपतकालीन अवस्थामा सहायता अनुरोध र अधिकृत टोलीसँग सम्पर्क गर्ने व्यवस्था।",
+items:["सहायता अनुरोध","आपतकालीन सूचना","सहयोग टोली"]
+},
+regional:{
+icon:"🌍",
+title:"क्षेत्रीय समूह",
+desc:"देश, प्रदेश, जिल्ला तथा क्षेत्रअनुसार सदस्यहरूबीच समन्वय गर्ने व्यवस्था।",
+items:["देश तथा क्षेत्र समूह","प्रदेश समूह","जिल्ला समूह"]
+},
+rulebook:{
+icon:"📖",
+title:"डिजिटल नियमावली",
+desc:"संस्थाका स्वीकृत नियम, प्रक्रिया, जिम्मेवारी र नीतिहरूको डिजिटल अभिलेख।",
+items:["संस्थाको परिचय","नियम तथा नीति","सदस्यता नियम","प्रशासनिक प्रक्रिया"]
+},
+notifications:{
+icon:"🔔",
+title:"सूचना केन्द्र",
+desc:"संस्थाबाट प्राप्त सूचना, घोषणा र आफ्नो सूचना इतिहास हेर्नुहोस्।",
+items:["सबै सूचना","नपढिएका सूचना","पुराना सूचना"]
+}
+};
+
+function goBack(){
+if(document.referrer && document.referrer !== location.href){
+history.back();
+}else{
+location.href="index.html";
+}
+}
+
+function homePage(){
+return `
+<section class="hero">
+<small>RR COMMUNITY NEPAL</small>
+<h1>डिजिटल सेवा केन्द्र</h1>
+<p>एकता, सेवा र समाजको हितका लागि हाम्रो संस्थाका डिजिटल सेवा तथा प्रणालीहरू एउटै स्थानमा।</p>
+</section>
+
+<h2 class="title">मुख्य प्रणालीहरू</h2>
+<div class="grid">
+<a class="card" href="membership.html"><span class="ico">👥</span><h3>सदस्यता</h3><p>सदस्यता आवेदन तथा विवरण</p></a>
+<a class="card" href="?section=election"><span class="ico">🗳️</span><h3>निर्वाचन</h3><p>चुनाव तथा मतदान प्रणाली</p></a>
+<a class="card" href="?section=finance"><span class="ico">💰</span><h3>आर्थिक विवरण</h3><p>आम्दानी तथा खर्च</p></a>
+<a class="card" href="?section=social"><span class="ico">🤝</span><h3>सामाजिक कार्य</h3><p>सेवा तथा कार्यक्रमहरू</p></a>
+<a class="card" href="?section=notice"><span class="ico">📢</span><h3>सूचना</h3><p>संस्थाका नयाँ सूचनाहरू</p></a>
+<a class="card" href="?section=feedback"><span class="ico">💬</span><h3>सुझाव</h3><p>सुझाव तथा प्रतिक्रिया</p></a>
+</div>
+
+<h2 class="title">अन्य सेवा तथा प्रणालीहरू</h2>
+<div class="grid">
+<a class="card" href="?section=volunteer"><span class="ico">🙋</span><h3>स्वयंसेवक</h3><p>स्वयंसेवक व्यवस्थापन</p></a>
+<a class="card" href="?section=help"><span class="ico">❤️</span><h3>मानवीय सहयोग</h3><p>सहयोग तथा अभियान</p></a>
+<a class="card" href="?section=education"><span class="ico">🎓</span><h3>शिक्षा सहयोग</h3><p>विद्यार्थी सहायता</p></a>
+<a class="card" href="?section=training"><span class="ico">📚</span><h3>तालिम</h3><p>सीप तथा क्षमता विकास</p></a>
+<a class="card" href="?section=team"><span class="ico">👨‍👩‍👧‍👦</span><h3>टिम व्यवस्थापन</h3><p>टिम तथा जिम्मेवारी</p></a>
+<a class="card" href="?section=tasks"><span class="ico">📋</span><h3>कार्य व्यवस्थापन</h3><p>कार्य तथा परियोजना</p></a>
+<a class="card" href="?section=meetings"><span class="ico">🎥</span><h3>बैठक</h3><p>बैठक तथा छलफल</p></a>
+<a class="card" href="?section=complaints"><span class="ico">🛡️</span><h3>गुनासो</h3><p>गोप्य उजुरी प्रणाली</p></a>
+<a class="card" href="?section=emergency"><span class="ico">🚨</span><h3>आपतकालीन सहायता</h3><p>आपतकालीन सहयोग</p></a>
+<a class="card" href="?section=regional"><span class="ico">🌍</span><h3>क्षेत्रीय समूह</h3><p>क्षेत्रअनुसार समन्वय</p></a>
+<a class="card" href="?section=rulebook"><span class="ico">📖</span><h3>डिजिटल नियमावली</h3><p>संस्थाका नियम तथा प्रक्रिया</p></a>
+<a class="card" href="?section=notifications"><span class="ico">🔔</span><h3>सूचना केन्द्र</h3><p>तपाईंका सूचनाहरू</p></a>
+</div>
+
+<div class="info">
+<strong>महत्त्वपूर्ण जानकारी</strong><br>
+यी प्रणालीहरूको पृष्ठ र संरचना तयार हुँदैछ। सम्बन्धित सुविधा सञ्चालनमा आएपछि आधिकारिक विवरण यहाँ उपलब्ध हुनेछ।
+</div>
+<a class="action" href="login.html">प्रशासनिक लगइन →</a>
+`;
+}
+
+function sectionPage(key){
+const s=sections[key];
+if(!s)return homePage();
+
+let items=s.items.map(item=>`
+<div class="card">
+<span class="ico">${s.icon}</span>
+<h3>${item}</h3>
+<p>यस सुविधाको सञ्चालन प्रक्रिया तयार हुँदैछ।</p>
+</div>`).join("");
+
+return `
+<section class="hero">
+<small>RR COMMUNITY NEPAL / DIGITAL SERVICES</small>
+<h1>${s.icon} ${s.title}</h1>
+<p>${s.desc}</p>
+</section>
+<div class="panel">
+<h2>${s.title}</h2>
+<span class="status">प्रणाली निर्माणको चरणमा</span>
+<p>${s.desc}</p>
+<div class="info">
+यो पृष्ठ सम्बन्धित प्रणालीको लागि तयार गरिएको हो। वास्तविक आवेदन, डाटा र प्रशासनिक कार्य सञ्चालन गर्न आवश्यक सुरक्षित ब्याकएन्ड तथा अनुमति प्रणाली जोड्न बाँकी छ।
+</div>
+</div>
+<h2 class="title">यस प्रणालीका सुविधाहरू</h2>
+<div class="grid">${items}</div>
+<a class="action" href="login.html">लगइन गर्नुहोस् →</a>
+<a class="action red" href="index.html">गृहपृष्ठमा फर्कनुहोस्</a>
+`;
+}
+
+const key=new URLSearchParams(location.search).get("section");
+document.getElementById("app").innerHTML =
+key ? sectionPage(key) : homePage();
+
+</script>
+</body>
+</html>

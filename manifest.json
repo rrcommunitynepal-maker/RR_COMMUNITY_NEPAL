@@ -1,0 +1,18 @@
+
+{
+  "id": "/",
+  "name": "RR COMMUNITY NEPAL",
+  "short_name": "RR COMMUNITY",
+  "description": "एकता, सेवा र विकासका लागि RR COMMUNITY को आधिकारिक डिजिटल प्लेटफर्म।",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f5f9",
+  "theme_color": "#101827",
+  "lang": "ne",
+  "categories": [
+    "social",
+    "education"
+  ]
+}
