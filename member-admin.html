@@ -100,7 +100,7 @@ input,select,textarea{border:1px solid #d0d5dd;border-radius:8px;padding:11px;ba
 <script type="module">
 import {auth,db} from "./firebase.js";
 import {onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {ref,get,update} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+import {ref,get,update,remove} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
 const loading=document.getElementById("loading");
 const denied=document.getElementById("denied");
@@ -224,7 +224,7 @@ function render(){
 
    <div class="review">
     <label>नयाँ अवस्था</label>
-    <select id="status-${escapeHTML(id)}">
+    <select id="status-${escapeHTML(id)}" ${a.status==="approved"?"disabled":""}>
      <option value="received" ${a.status==="received"?"selected":""}>आवेदन प्राप्त</option>
      <option value="under_review" ${a.status==="under_review"?"selected":""}>समीक्षामा</option>
      <option value="approved" ${a.status==="approved"?"selected":""}>स्वीकृत</option>
@@ -234,7 +234,11 @@ function render(){
     <label>टिप्पणी / अस्वीकृतिको कारण</label>
     <textarea id="note-${escapeHTML(id)}" placeholder="निर्णयको कारण वा Admin टिप्पणी">${escapeHTML(a.adminNote||a.rejectionReason||"")}</textarea>
 
-    <button class="save" data-save="${escapeHTML(id)}">अवस्था सुरक्षित गर्नुहोस्</button>
+    ${a.status==="approved"
+      ? '<p style="color:#176b48;font-size:13px">स्वीकृत सदस्यको स्थायी रेकर्ड सुरक्षित छ। अवस्था परिवर्तन गर्न मिल्दैन।</p>'
+      : `<button class="save" data-save="${escapeHTML(id)}">अवस्था सुरक्षित गर्नुहोस्</button>
+         <button class="delete" data-delete="${escapeHTML(id)}" style="background:#b42318;color:white;margin-top:10px;width:100%">आवेदन Delete गर्नुहोस्</button>`
+    }
    </div>
 
    <details class="history">
@@ -259,6 +263,10 @@ async function loadApplications(){
 async function saveStatus(id,button){
  const application=applications[id];
  if(!application)return;
+ if(application.status==="approved"){
+  showMessage("स्वीकृत सदस्यको अवस्था परिवर्तन गर्न मिल्दैन।","error");
+  return;
+ }
 
  const status=document.getElementById("status-"+id).value;
  const note=document.getElementById("note-"+id).value.trim();
@@ -323,9 +331,38 @@ async function saveStatus(id,button){
  }
 }
 
+async function deleteApplication(id,button){
+ const application=applications[id];
+ if(!application)return;
+
+ if(application.status==="approved"){
+  showMessage("स्वीकृत सदस्यको रेकर्ड Delete गर्न मिल्दैन।","error");
+  return;
+ }
+
+ if(!confirm((application.fullName||"यो आवेदन")+" को आवेदन स्थायी रूपमा Delete गर्ने हो?"))return;
+
+ button.disabled=true;
+ button.textContent="Delete हुँदैछ...";
+
+ try{
+  await remove(ref(db,"membershipApplications/"+id));
+  await loadApplications();
+  showMessage("आवेदन Delete भयो।","success");
+ }catch(error){
+  console.error(error);
+  button.disabled=false;
+  button.textContent="आवेदन Delete गर्नुहोस्";
+  showMessage("Firebase Rules ले Delete अनुमति दिएन।","error");
+ }
+}
+
 list.addEventListener("click",event=>{
  const button=event.target.closest("[data-save]");
  if(button)saveStatus(button.dataset.save,button);
+
+ const deleteButton=event.target.closest("[data-delete]");
+ if(deleteButton)deleteApplication(deleteButton.dataset.delete,deleteButton);
 });
 
 document.getElementById("searchInput").addEventListener("input",render);
