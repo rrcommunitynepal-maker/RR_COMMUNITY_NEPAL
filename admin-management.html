@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183B70">
+<title>Admin & पदाधिकारी व्यवस्थापन | RR COMMUNITY NEPAL</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F4F7FB;color:#172238;font-family:Arial,sans-serif}
+header{background:#183B70;color:white;padding:17px}
+header h2{font-size:18px;margin:0}
+header p{font-size:12px;margin:6px 0 0}
+main{max-width:850px;margin:auto;padding:16px}
+.panel{background:white;border:1px solid #E1E7F0;border-radius:13px;padding:16px;margin:14px 0}
+h3{color:#183B70;margin:0 0 13px;font-size:16px}
+p{line-height:1.6}
+small,.muted{color:#64748B}
+input,select{width:100%;padding:12px;border:1px solid #CBD5E1;border-radius:8px;font-size:14px;background:white;margin:6px 0 12px}
+button{border:0;border-radius:8px;padding:12px 15px;background:#183B70;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.secondary{background:#64748B}
+.danger{background:#B82D3B}
+.row{display:flex;gap:9px;align-items:center}
+.row input{flex:1;min-width:0}
+.result,.person{border:1px solid #E1E7F0;border-radius:9px;padding:12px;margin:9px 0}
+.result button{margin-top:8px}
+.tag{display:inline-block;padding:4px 8px;border-radius:15px;background:#E7F5EC;color:#176B48;font-size:11px}
+.warning{background:#FFF8E8;border:1px solid #F0DFB6;color:#66552F;padding:12px;border-radius:9px;font-size:12px;line-height:1.7}
+#loading,#denied{position:fixed;inset:0;background:#F4F7FB;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+#denied{display:none}
+#app{display:none}
+#message{display:none;padding:12px;border-radius:8px;margin:12px 0;font-size:13px}
+.success{display:block!important;background:#E7F5EC;color:#176B48}
+.error{display:block!important;background:#FFF0F0;color:#B42318}
+.person strong{color:#183B70}
+footer{text-align:center;color:#64748B;font-size:11px;padding:25px}
+@media(min-width:600px){.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style>
+</head>
+<body>
+<div id="loading">RR COMMUNITY NEPAL<br><br>Admin अधिकार जाँच हुँदैछ...</div>
+<div id="denied">
+ <div class="panel">
+  <h3>पहुँच अनुमति छैन</h3>
+  <p id="deniedText">Main Admin अनुमति आवश्यक छ।</p>
+  <button onclick="location.href='admin.html'">Dashboard मा फर्कनुहोस्</button>
+ </div>
+</div>
+
+<div id="app">
+<header>
+ <h2>RR COMMUNITY NEPAL</h2>
+ <p>ADMIN & पदाधिकारी व्यवस्थापन</p>
+</header>
+<main>
+ <section class="panel">
+  <span class="tag">Main Admin Control</span>
+  <h3 style="margin-top:12px">प्रशासनिक व्यवस्थापन</h3>
+  <p class="muted">Approved सदस्यलाई सिस्टम अधिकार वा संस्थागत पद दिन यहाँबाट खोज्नुहोस्।</p>
+  <div class="warning">
+   Main Admin को आफ्नै अधिकार यो पेजबाट परिवर्तन गर्न मिल्दैन। नियुक्ति र परिवर्तनको इतिहास सुरक्षित राखिनेछ। Moderator को छुट्टै सीमित Dashboard अर्को चरणमा जडान हुनेछ।
+  </div>
+ </section>
+
+ <div id="message"></div>
+
+ <section class="panel">
+  <h3>१. Approved सदस्य खोज्नुहोस्</h3>
+  <label for="search">Member ID, नाम, इमेल वा फोन नम्बर</label>
+  <div class="row">
+   <input id="search" placeholder="उदाहरण: RRN-XXXX-XXXX" autocomplete="off">
+   <button id="searchBtn">खोज्नुहोस्</button>
+  </div>
+  <div id="searchResults"><p class="muted">सदस्य खोज्न Member ID वा नाम लेख्नुहोस्।</p></div>
+ </section>
+
+ <section class="panel" id="appointmentPanel" style="display:none">
+  <h3>२. नियुक्ति विवरण</h3>
+  <div id="selectedMember" class="result"></div>
+  <label for="systemRole">सिस्टम अधिकार</label>
+  <select id="systemRole">
+   <option value="none">सिस्टम अधिकार नदिने</option>
+   <option value="admin">Admin</option>
+   <option value="moderator">Moderator (सीमित)</option>
+  </select>
+  <label for="position">संस्थागत पद</label>
+  <select id="position">
+   <option value="">पद नदिने</option>
+   <option>अध्यक्ष</option>
+   <option>वरिष्ठ उपाध्यक्ष</option>
+   <option>उपाध्यक्ष</option>
+   <option>महासचिव</option>
+   <option>सचिव</option>
+   <option>सह-सचिव</option>
+   <option>कोषाध्यक्ष</option>
+   <option>सह-कोषाध्यक्ष</option>
+   <option>प्रवक्ता</option>
+   <option>कार्यसमिति सदस्य</option>
+   <option>सल्लाहकार</option>
+   <option>अन्य</option>
+  </select>
+  <label for="customPosition">अन्य पद (वैकल्पिक)</label>
+  <input id="customPosition" placeholder="अन्य पद भए लेख्नुहोस्">
+  <button id="saveBtn">नियुक्ति सुरक्षित गर्नुहोस्</button>
+  <p class="muted" style="font-size:11px">नियुक्ति गर्न Main Admin को Verified Email आवश्यक छ।</p>
+ </section>
+
+ <section class="panel">
+  <h3>३. हालका Admin तथा पदाधिकारी</h3>
+  <div id="peopleList"><p class="muted">विवरण लोड हुँदैछ...</p></div>
+ </section>
+
+ <section class="panel">
+  <h3>४. सुरक्षा तथा Audit</h3>
+  <p class="muted">नियुक्ति, पद परिवर्तन र Admin निष्क्रिय गर्ने कार्यको इतिहास Firebase मा सुरक्षित राखिन्छ। Main Admin को रेकर्ड हटाउन वा परिवर्तन गर्न यो पेजबाट अनुमति छैन।</p>
+ </section>
+ <footer>RR COMMUNITY NEPAL · एकता • सेवा • समाज</footer>
+</main>
+</div>
+
+<script type="module" src="admin-management.js"></script>
+</body>
+</html>
