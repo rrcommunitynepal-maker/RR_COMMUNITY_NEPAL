@@ -1,4 +1,5 @@
-import { auth, db } from "../../firebase.js";
+import { auth, db, storage } from "../../firebase.js";
+import { loadCachedMemberPhoto, showCachedMemberPhoto } from "./photo-cache.js";
 
 import {
   onAuthStateChanged,
@@ -9,6 +10,11 @@ import {
   ref,
   get
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+import {
+  ref as storageRef,
+  getDownloadURL
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -58,6 +64,41 @@ function updateMemberLanguage() {
   }
 }
 
+
+async function loadDashboardMemberPhoto(uid) {
+  const avatar = $("memberAvatarPhoto");
+  if (!avatar) return;
+
+  try {
+    const snapshot = await get(ref(db, `memberProfilePhotos/${uid}`));
+    if (!snapshot.exists()) return;
+
+    const photoData = snapshot.val();
+    if (!photoData.storagePath) return;
+
+    if (photoData.storagePath.startsWith("users/")) {
+      const user = auth.currentUser || currentUser;
+      if (!user) return;
+
+      const token = await user.getIdToken();
+      await loadCachedMemberPhoto({
+        uid,
+        updatedAt: photoData.updatedAt,
+        storagePath: photoData.storagePath,
+        token,
+        imageElement: avatar
+      });
+    } else {
+      const photoUrl = await getDownloadURL(
+        storageRef(storage, photoData.storagePath)
+      );
+      avatar.src = photoUrl;
+    }
+  } catch (error) {
+    console.error("Dashboard member photo error:", error);
+  }
+}
+
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
     window.location.replace("login.html");
@@ -65,6 +106,8 @@ onAuthStateChanged(auth, async (user) => {
   }
 
   currentUser = user;
+  showCachedMemberPhoto(user.uid, $("memberAvatarPhoto")).catch(console.warn);
+
 
   try {
     const adminCheck = await get(ref(db, `admins/${user.uid}`));
@@ -74,6 +117,8 @@ onAuthStateChanged(auth, async (user) => {
       window.location.replace("admin-login.html");
       return;
     }
+
+    await loadDashboardMemberPhoto(user.uid);
 
     const snapshot = await get(
       ref(db, `membershipApplications/${user.uid}`)
@@ -112,4 +157,11 @@ $("language")?.addEventListener("change", () => {
 $("logoutButton")?.addEventListener("click", async () => {
   await signOut(auth);
   window.location.replace("login.html");
+});
+
+
+window.addEventListener("pageshow", async () => {
+  if (currentUser?.uid) {
+    await loadDashboardMemberPhoto(currentUser.uid);
+  }
 });
