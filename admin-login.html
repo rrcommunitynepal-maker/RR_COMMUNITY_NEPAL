@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183B70">
+  <meta name="description" content="RR COMMUNITY NEPAL Admin Login">
+  <title>Admin Login | RR COMMUNITY NEPAL</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<header class="header">
+  <a class="brand" href="index.html">
+    <img src="assets/images/logo.png" alt="RR COMMUNITY NEPAL Logo">
+    <span>
+      <strong>RR COMMUNITY NEPAL</strong>
+      <small>एकता • सेवा • समाज</small>
+    </span>
+  </a>
+
+  <div class="header-actions">
+    <select id="language" aria-label="Select language">
+      <option value="ne">नेपाली</option>
+      <option value="en">English</option>
+    </select>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+
+  <nav id="navigation">
+    <a href="index.html" data-ne="गृहपृष्ठ" data-en="Home">गृहपृष्ठ</a>
+    <a href="about.html" data-ne="हाम्रो बारेमा" data-en="About Us">हाम्रो बारेमा</a>
+    <a href="services.html" data-ne="सेवाहरू" data-en="Services">सेवाहरू</a>
+    <a href="login.html" data-ne="सदस्य लगइन" data-en="Member Login">सदस्य लगइन</a>
+  </nav>
+</header>
+
+<main class="auth-main">
+  <section class="auth-card">
+    <h1 data-ne="Admin लगइन" data-en="Admin Login">Admin लगइन</h1>
+
+    <p class="auth-intro"
+       data-ne="RR COMMUNITY NEPAL को अधिकृत Admin खाताबाट लगइन गर्नुहोस्।"
+       data-en="Sign in with your authorized RR COMMUNITY NEPAL Admin account.">
+      RR COMMUNITY NEPAL को अधिकृत Admin खाताबाट लगइन गर्नुहोस्।
+    </p>
+
+    <form id="adminLoginForm">
+      <div class="auth-field">
+        <label for="adminEmail"
+               data-ne="Admin इमेल"
+               data-en="Admin Email">Admin इमेल</label>
+        <input id="adminEmail" name="email" type="email"
+               autocomplete="username" required maxlength="254">
+      </div>
+
+      <div class="auth-field">
+        <label for="adminPassword"
+               data-ne="पासवर्ड"
+               data-en="Password">पासवर्ड</label>
+        <input id="adminPassword" name="password" type="password"
+               autocomplete="current-password" required>
+      </div>
+
+      <div class="auth-field">
+        <label>
+          <input id="showAdminPassword" type="checkbox">
+          <span data-ne="पासवर्ड देखाउनुहोस्"
+                data-en="Show Password">पासवर्ड देखाउनुहोस्</span>
+        </label>
+      </div>
+
+      <button class="auth-submit" id="adminLoginButton" type="submit"
+              data-ne="Admin लगइन गर्नुहोस्"
+              data-en="Sign in as Admin">
+        Admin लगइन गर्नुहोस्
+      </button>
+
+      <p class="auth-message" id="adminLoginMessage"
+         role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="auth-note"
+       data-ne="यो पेज अधिकृत Admin का लागि मात्र हो। सदस्य खाताबाट Admin प्रवेश गर्न मिल्दैन।"
+       data-en="This page is for authorized administrators only. Member accounts cannot access the Admin area.">
+      यो पेज अधिकृत Admin का लागि मात्र हो। सदस्य खाताबाट Admin प्रवेश गर्न मिल्दैन।
+    </p>
+
+    <div class="auth-links">
+      <a href="index.html"
+         data-ne="मुख्य वेबसाइटमा फर्कनुहोस्"
+         data-en="Return to Main Website">मुख्य वेबसाइटमा फर्कनुहोस्</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <img src="assets/images/logo.png" alt="RR COMMUNITY NEPAL">
+    <div>
+      <strong>RR COMMUNITY NEPAL</strong>
+      <p>एकता • सेवा • समाज</p>
+    </div>
+  </div>
+
+  <p data-ne="एकताबद्ध समुदाय, समृद्ध समाज।"
+     data-en="United Community, Prosperous Society.">
+    एकताबद्ध समुदाय, समृद्ध समाज।
+  </p>
+
+  <div class="footer-social">
+    <a class="social-link youtube-link"
+       href="https://www.youtube.com/@RRCommunityNepal"
+       target="_blank" rel="noopener noreferrer">
+      <span><strong>YouTube</strong><small>@RRCommunityNepal</small></span>
+    </a>
+
+    <a class="social-link whatsapp-link"
+       href="https://chat.whatsapp.com/K9qs3kjTI0N1ohA87x74KY?s=cl&p=a&iam=2"
+       target="_blank" rel="noopener noreferrer">
+      <span><strong>WhatsApp</strong><small data-ne="हाम्रो समूहमा जोडिनुहोस्"
+        data-en="Join Our Group">हाम्रो समूहमा जोडिनुहोस्</small></span>
+    </a>
+  </div>
+
+  <small>© <span id="year"></span> RR COMMUNITY NEPAL. All rights reserved.</small>
+</footer>
+
+<script>
+  document.getElementById("showAdminPassword")?.addEventListener("change", function () {
+    document.getElementById("adminPassword").type =
+      this.checked ? "text" : "password";
+  });
+</script>
+<script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/admin-login.js"></script>
+</body>
+</html>

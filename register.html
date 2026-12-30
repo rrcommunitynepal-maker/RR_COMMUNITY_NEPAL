@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183B70">
+  <meta name="description" content="RR COMMUNITY NEPAL Member Registration">
+  <title>Member Registration | RR COMMUNITY NEPAL</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<header class="header">
+  <a class="brand" href="index.html">
+    <img src="assets/images/logo.png" alt="RR COMMUNITY NEPAL Logo">
+    <span>
+      <strong>RR COMMUNITY NEPAL</strong>
+      <small>एकता • सेवा • समाज</small>
+    </span>
+  </a>
+
+  <div class="header-actions">
+    <select id="language" aria-label="Select language">
+      <option value="ne">नेपाली</option>
+      <option value="en">English</option>
+    </select>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+
+  <nav id="navigation">
+    <a href="index.html" data-ne="गृहपृष्ठ" data-en="Home">गृहपृष्ठ</a>
+    <a href="about.html" data-ne="हाम्रो बारेमा" data-en="About Us">हाम्रो बारेमा</a>
+    <a href="services.html" data-ne="सेवाहरू" data-en="Services">सेवाहरू</a>
+    <a href="login.html" data-ne="सदस्य लगइन" data-en="Member Login">सदस्य लगइन</a>
+  </nav>
+</header>
+
+<main class="auth-main">
+  <section class="auth-card">
+    <h1 data-ne="सदस्य दर्ता" data-en="Member Registration">सदस्य दर्ता</h1>
+
+    <p class="auth-intro"
+       data-ne="RR COMMUNITY NEPAL मा सदस्य बन्न आफ्नो विवरण भर्नुहोस्।"
+       data-en="Fill in your details to apply for membership in RR COMMUNITY NEPAL.">
+      RR COMMUNITY NEPAL मा सदस्य बन्न आफ्नो विवरण भर्नुहोस्।
+    </p>
+
+    <form id="registerForm">
+      <div class="auth-field">
+        <label for="fullName" data-ne="पूरा नाम" data-en="Full Name">पूरा नाम</label>
+        <input id="fullName" name="fullName" type="text"
+               autocomplete="name" required maxlength="100">
+      </div>
+
+      <div class="auth-field dob-section">
+        <label for="dobCalendar" data-ne="क्यालेन्डर प्रकार" data-en="Calendar Type">क्यालेन्डर प्रकार</label>
+        <select id="dobCalendar" required>
+          <option value="BS">वि.सं. (BS)</option>
+          <option value="AD">ई.सं. (AD)</option>
+        </select>
+
+        <label for="dobYear" data-ne="जन्म वर्ष" data-en="Birth Year">जन्म वर्ष</label>
+        <input id="dobYear" type="text" inputmode="numeric"
+               list="dobYearOptions" placeholder="वर्ष छान्नुहोस् वा लेख्नुहोस् / Select or type year"
+               autocomplete="off" required>
+        <datalist id="dobYearOptions"></datalist>
+
+        <label for="dobMonth" data-ne="महिना" data-en="Month">महिना</label>
+        <select id="dobMonth"></select>
+
+        <label for="dobDay" data-ne="गते" data-en="Day">गते</label>
+        <select id="dobDay"></select>
+
+        <input type="hidden" id="dob" name="dob">
+        <input type="hidden" id="dobCalendarValue" name="dobCalendar">
+        <input type="hidden" id="dobYearValue" name="dobYear">
+        <input type="hidden" id="dobMonthValue" name="dobMonth">
+        <input type="hidden" id="dobDayValue" name="dobDay">
+
+        <p class="auth-message" id="dobMessage" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="auth-field">
+        <label for="phone" data-ne="मोबाइल नम्बर (देशको कोडसहित)"
+               data-en="Mobile Number (with country code)">
+          मोबाइल नम्बर (देशको कोडसहित)
+        </label>
+        <input id="phone" name="phone" type="tel"
+               placeholder="+977 98XXXXXXXX" autocomplete="tel"
+               required maxlength="20">
+      </div>
+
+      <div class="auth-field">
+        <label for="email" data-ne="इमेल ठेगाना" data-en="Email Address">इमेल ठेगाना</label>
+        <input id="email" name="email" type="email"
+               autocomplete="email" required maxlength="254">
+      </div>
+
+      <div class="auth-field">
+        <label for="province" data-ne="प्रदेश" data-en="Province">प्रदेश</label>
+        <input id="province" name="province" type="text" maxlength="80">
+      </div>
+
+      <div class="auth-field">
+        <label for="district" data-ne="जिल्ला" data-en="District">जिल्ला</label>
+        <input id="district" name="district" type="text" maxlength="80">
+      </div>
+
+      <div class="auth-field">
+        <label for="municipality" data-ne="नगरपालिका/गाउँपालिका" data-en="Municipality">नगरपालिका/गाउँपालिका</label>
+        <input id="municipality" name="municipality" type="text" maxlength="100">
+      </div>
+
+      <div class="auth-field">
+        <label for="ward" data-ne="वडा नम्बर" data-en="Ward Number">वडा नम्बर</label>
+        <input id="ward" name="ward" type="text" inputmode="numeric" maxlength="10">
+      </div>
+
+      <div class="auth-field">
+        <label for="tole" data-ne="टोल" data-en="Tole">टोल</label>
+        <input id="tole" name="tole" type="text" maxlength="120">
+      </div>
+
+      <div class="auth-field">
+        <label for="fullAddress" data-ne="पूरा ठेगाना" data-en="Full Address">पूरा ठेगाना</label>
+        <textarea id="fullAddress" name="fullAddress" maxlength="300" rows="3"></textarea>
+      </div>
+
+      <div class="auth-field">
+        <label for="photo" data-ne="पासपोर्ट साइजको फोटो"
+               data-en="Passport-size Photo">
+          पासपोर्ट साइजको फोटो
+        </label>
+        <input id="photo" name="photo" type="file"
+               accept="image/*">
+      </div>
+
+      <div class="auth-field">
+        <label for="password" data-ne="पासवर्ड" data-en="Password">पासवर्ड</label>
+        <input id="password" name="password" type="password"
+               autocomplete="new-password" minlength="8" required>
+      </div>
+
+      <div class="auth-field">
+        <label for="confirmPassword"
+               data-ne="पासवर्ड पुष्टि गर्नुहोस्"
+               data-en="Confirm Password">
+          पासवर्ड पुष्टि गर्नुहोस्
+        </label>
+        <input id="confirmPassword" name="confirmPassword" type="password"
+               autocomplete="new-password" minlength="8" required>
+      </div>
+
+      <button class="auth-submit" id="registerButton" type="submit"
+              data-ne="दर्ता गर्नुहोस्" data-en="Register">
+        दर्ता गर्नुहोस्
+      </button>
+
+      <p class="auth-message" id="registerMessage" role="status"
+         aria-live="polite"></p>
+    </form>
+
+    <div class="auth-links">
+      <span data-ne="पहिले नै सदस्य हुनुहुन्छ?"
+            data-en="Already a member?">पहिले नै सदस्य हुनुहुन्छ?</span>
+      <a href="login.html" data-ne="लगइन गर्नुहोस्" data-en="Login">लगइन गर्नुहोस्</a>
+    </div>
+
+    <p class="auth-note"
+       data-ne="दर्तापछि तपाईंको आवेदन Admin को स्वीकृतिका लागि पठाइनेछ। स्वीकृत भएपछि सदस्य परिचय नम्बर दिइनेछ।"
+       data-en="Your application will be submitted for Admin approval. Your Member ID will be issued after approval.">
+      दर्तापछि तपाईंको आवेदन Admin को स्वीकृतिका लागि पठाइनेछ। स्वीकृत भएपछि सदस्य परिचय नम्बर दिइनेछ।
+    </p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <img src="assets/images/logo.png" alt="RR COMMUNITY NEPAL">
+    <div>
+      <strong>RR COMMUNITY NEPAL</strong>
+      <p>एकता • सेवा • समाज</p>
+    </div>
+  </div>
+
+  <p data-ne="एकताबद्ध समुदाय, समृद्ध समाज।"
+     data-en="United Community, Prosperous Society.">
+    एकताबद्ध समुदाय, समृद्ध समाज।
+  </p>
+
+  <div class="footer-social">
+    <a class="social-link youtube-link"
+       href="https://www.youtube.com/@RRCommunityNepal"
+       target="_blank" rel="noopener noreferrer">
+      <span><strong>YouTube</strong><small>@RRCommunityNepal</small></span>
+    </a>
+
+    <a class="social-link whatsapp-link"
+       href="https://chat.whatsapp.com/K9qs3kjTI0N1ohA87x74KY?s=cl&p=a&iam=2"
+       target="_blank" rel="noopener noreferrer">
+      <span><strong>WhatsApp</strong><small data-ne="हाम्रो समूहमा जोडिनुहोस्"
+        data-en="Join Our Group">हाम्रो समूहमा जोडिनुहोस्</small></span>
+    </a>
+  </div>
+
+  <small>© <span id="year"></span> RR COMMUNITY NEPAL. All rights reserved.</small>
+</footer>
+
+<script src="assets/vendor/nepali-datepicker-studio/nepali-datepicker.js"></script>
+<script src="assets/js/dob.js"></script>
+<script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/register.js"></script>
+</body>
+</html>

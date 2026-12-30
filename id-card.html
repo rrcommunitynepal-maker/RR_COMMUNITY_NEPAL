@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183B70">
+  <title>Digital ID Card | RR COMMUNITY NEPAL</title>
+  <link rel="stylesheet" href="assets/css/id-card.css">
+</head>
+<body>
+
+<header class="id-header">
+  <a href="member-dashboard.html" class="back-link"
+     data-ne="← ड्यासबोर्ड" data-en="← Dashboard">← ड्यासबोर्ड</a>
+
+  <div class="language-control">
+    <label for="language" data-ne="भाषा" data-en="Language">भाषा</label>
+    <select id="language" aria-label="Language">
+      <option value="ne">नेपाली</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+</header>
+
+<main class="id-page">
+  <section class="page-heading">
+    <p class="eyebrow">RR COMMUNITY NEPAL</p>
+    <h1 data-ne="डिजिटल सदस्य परिचयपत्र"
+        data-en="Digital Membership ID Card">डिजिटल सदस्य परिचयपत्र</h1>
+    <p data-ne="तपाईंको आधिकारिक डिजिटल सदस्य परिचयपत्र"
+       data-en="Your official digital membership identity card">
+       तपाईंको आधिकारिक डिजिटल सदस्य परिचयपत्र
+    </p>
+  </section>
+
+  <div id="idMessage" class="id-message" role="status"
+       aria-live="polite">सदस्य विवरण लोड हुँदैछ...</div>
+
+  <section id="cardArea" class="card-area" hidden>
+
+    <article class="id-card id-front">
+      <div class="card-top">
+        <img src="assets/images/RR_COMMUNITY_NEPAL_original_logo.png"
+             alt="RR COMMUNITY NEPAL Logo" class="card-logo">
+        <div class="organization-name">
+          <h2>RR COMMUNITY NEPAL</h2>
+          <p>एकता • सेवा • समाज</p>
+          <span data-ne="आधिकारिक सदस्य परिचयपत्र"
+                data-en="OFFICIAL MEMBERSHIP CARD">
+                आधिकारिक सदस्य परिचयपत्र
+          </span>
+        </div>
+      </div>
+
+      <div class="card-ribbon"></div>
+
+      <div class="front-content">
+        <div class="photo-frame">
+          <img id="memberPhoto"
+               alt="Member photograph">
+        </div>
+
+        <div class="member-details">
+          <p class="field-label" data-ne="सदस्यको नाम"
+             data-en="MEMBER NAME">सदस्यको नाम</p>
+          <h3 id="memberName">—</h3>
+
+          <p class="field-label" data-ne="सदस्य परिचय नम्बर"
+             data-en="MEMBER ID">सदस्य परिचय नम्बर</p>
+          <strong id="memberId">—</strong>
+
+          <p class="field-label" data-ne="जिल्ला"
+             data-en="DISTRICT">जिल्ला</p>
+          <span id="memberDistrict">—</span>
+        </div>
+      </div>
+
+      <div class="card-bottom">
+        <span id="cardValidity" class="validity-badge pending">
+          NOT VALID • PENDING
+        </span>
+        <span class="card-country">NEPAL</span>
+      </div>
+    </article>
+
+    <article class="id-card id-back">
+      <div class="back-heading">
+        <img src="assets/images/RR_COMMUNITY_NEPAL_original_logo.png"
+             alt="RR COMMUNITY NEPAL Logo">
+        <div>
+          <h2>RR COMMUNITY NEPAL</h2>
+          <p>एकता • सेवा • समाज</p>
+        </div>
+      </div>
+
+      <div class="back-content">
+        <h3 data-ne="सदस्य परिचयपत्र सम्बन्धी जानकारी"
+            data-en="MEMBERSHIP CARD INFORMATION">
+            सदस्य परिचयपत्र सम्बन्धी जानकारी
+        </h3>
+
+        <ul>
+          <li data-ne="यो परिचयपत्र संस्थाको आधिकारिक सदस्यका लागि हो।"
+              data-en="This card is for officially approved members.">
+              यो परिचयपत्र संस्थाको आधिकारिक सदस्यका लागि हो।
+          </li>
+          <li data-ne="कार्डको वैधता सदस्यको स्वीकृति स्थितिमा निर्भर हुन्छ।"
+              data-en="Card validity depends on membership approval status.">
+              कार्डको वैधता सदस्यको स्वीकृति स्थितिमा निर्भर हुन्छ।
+          </li>
+          <li data-ne="कार्ड हराएमा संस्थालाई जानकारी गराउनुहोस्।"
+              data-en="Please notify the organization if this card is lost.">
+              कार्ड हराएमा संस्थालाई जानकारी गराउनुहोस्।
+          </li>
+        </ul>
+
+        <div class="verification-area">
+          <div id="qrCode" class="qr-placeholder"
+               data-ne="प्रमाणीकरण QR"
+               data-en="VERIFICATION QR">
+               प्रमाणीकरण QR
+          </div>
+          <p data-ne="QR स्क्यान गरी सदस्यता प्रमाणीकरण गर्नुहोस्।"
+             data-en="Scan QR to verify membership.">
+             QR स्क्यान गरी सदस्यता प्रमाणीकरण गर्नुहोस्।
+          </p>
+        </div>
+      </div>
+
+      <div class="back-footer">
+        <span>www.rrcommunitynepal.org.np</span>
+        <span>RR COMMUNITY NEPAL</span>
+      </div>
+    </article>
+
+  </section>
+
+  <section id="cardActions" class="card-actions" hidden>
+    <button id="printCard" type="button"
+            data-ne="कार्ड प्रिन्ट / PDF डाउनलोड"
+            data-en="Print Card / Save as PDF">
+      कार्ड प्रिन्ट / PDF डाउनलोड
+    </button>
+    <p data-ne="प्रिन्ट गर्दा Save as PDF छानेर PDF सुरक्षित गर्न सक्नुहुन्छ।"
+       data-en="Choose Save as PDF in the print window to save a PDF.">
+       प्रिन्ट गर्दा Save as PDF छानेर PDF सुरक्षित गर्न सक्नुहुन्छ।
+    </p>
+  </section>
+
+  <a href="member-dashboard.html" class="dashboard-link"
+     data-ne="ड्यासबोर्डमा फर्कनुहोस्"
+     data-en="Return to Dashboard">ड्यासबोर्डमा फर्कनुहोस्</a>
+</main>
+
+<script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/id-card.js"></script>
+</body>
+</html>

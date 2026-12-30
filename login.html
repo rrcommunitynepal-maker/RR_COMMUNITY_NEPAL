@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183B70">
+  <meta name="description" content="RR COMMUNITY NEPAL Member Login">
+  <title>Member Login | RR COMMUNITY NEPAL</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<header class="header">
+  <a class="brand" href="index.html">
+    <img src="assets/images/logo.png" alt="RR COMMUNITY NEPAL Logo">
+    <span>
+      <strong>RR COMMUNITY NEPAL</strong>
+      <small>एकता • सेवा • समाज</small>
+    </span>
+  </a>
+
+  <div class="header-actions">
+    <select id="language" aria-label="Select language">
+      <option value="ne">नेपाली</option>
+      <option value="en">English</option>
+    </select>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+
+  <nav id="navigation">
+    <a href="index.html" data-ne="गृहपृष्ठ" data-en="Home">गृहपृष्ठ</a>
+    <a href="about.html" data-ne="हाम्रो बारेमा" data-en="About Us">हाम्रो बारेमा</a>
+    <a href="services.html" data-ne="सेवाहरू" data-en="Services">सेवाहरू</a>
+    <a href="login.html" data-ne="सदस्य लगइन" data-en="Member Login">सदस्य लगइन</a>
+  </nav>
+</header>
+
+<main class="auth-main">
+  <section class="auth-card">
+    <h1 data-ne="सदस्य लगइन" data-en="Member Login">सदस्य लगइन</h1>
+
+    <p class="auth-intro"
+       data-ne="RR COMMUNITY NEPAL सदस्य खातामा लगइन गर्नुहोस्।"
+       data-en="Login to your RR COMMUNITY NEPAL member account.">
+      RR COMMUNITY NEPAL सदस्य खातामा लगइन गर्नुहोस्।
+    </p>
+
+    <form id="loginForm">
+      <div class="auth-field">
+        <label for="loginIdentifier"
+               data-ne="इमेल वा मोबाइल नम्बर (देशको कोडसहित)"
+               data-en="Email or Mobile Number (with country code)">
+          इमेल वा मोबाइल नम्बर (देशको कोडसहित)
+        </label>
+        <input id="loginIdentifier" name="loginIdentifier" type="text"
+               placeholder="Email or +97798XXXXXXXX"
+               autocomplete="username" required maxlength="254">
+      </div>
+
+      <div class="auth-field">
+        <label for="password" data-ne="पासवर्ड" data-en="Password">पासवर्ड</label>
+        <input id="password" name="password" type="password"
+               autocomplete="current-password" required>
+      </div>
+
+      <div class="auth-field">
+        <label>
+          <input id="showPassword" type="checkbox">
+          <span data-ne="पासवर्ड देखाउनुहोस्"
+                data-en="Show Password">पासवर्ड देखाउनुहोस्</span>
+        </label>
+      </div>
+
+      <button class="auth-submit" id="loginButton" type="submit"
+              data-ne="लगइन गर्नुहोस्" data-en="Login">
+        लगइन गर्नुहोस्
+      </button>
+
+      <p class="auth-message" id="loginMessage" role="status"
+         aria-live="polite"></p>
+    </form>
+
+    <div class="auth-links">
+      <span data-ne="नयाँ सदस्य हुनुहुन्छ?" data-en="Are you a new member?">नयाँ सदस्य हुनुहुन्छ?</span>
+      <a href="register.html" data-ne="अहिले दर्ता गर्नुहोस्" data-en="Register Now">अहिले दर्ता गर्नुहोस्</a>
+    </div>
+
+    <div class="auth-links">
+      <span data-ne="पहिले नै सदस्य हुनुहुन्छ?"
+            data-en="Already a member?">पहिले नै सदस्य हुनुहुन्छ?</span>
+      <a href="login.html" data-ne="लगइन गर्नुहोस्" data-en="Login">लगइन गर्नुहोस्</a>
+    </div>
+
+    <p class="auth-note"
+       data-ne="दर्तापछि तपाईंको आवेदन Admin को स्वीकृतिका लागि पठाइनेछ। स्वीकृत भएपछि सदस्य परिचय नम्बर दिइनेछ।"
+       data-en="Your application will be submitted for Admin approval. Your Member ID will be issued after approval.">
+      दर्तापछि तपाईंको आवेदन Admin को स्वीकृतिका लागि पठाइनेछ। स्वीकृत भएपछि सदस्य परिचय नम्बर दिइनेछ।
+    </p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <img src="assets/images/logo.png" alt="RR COMMUNITY NEPAL">
+    <div>
+      <strong>RR COMMUNITY NEPAL</strong>
+      <p>एकता • सेवा • समाज</p>
+    </div>
+  </div>
+
+  <p data-ne="एकताबद्ध समुदाय, समृद्ध समाज।"
+     data-en="United Community, Prosperous Society.">
+    एकताबद्ध समुदाय, समृद्ध समाज।
+  </p>
+
+  <div class="footer-social">
+    <a class="social-link youtube-link"
+       href="https://www.youtube.com/@RRCommunityNepal"
+       target="_blank" rel="noopener noreferrer">
+      <span><strong>YouTube</strong><small>@RRCommunityNepal</small></span>
+    </a>
+
+    <a class="social-link whatsapp-link"
+       href="https://chat.whatsapp.com/K9qs3kjTI0N1ohA87x74KY?s=cl&p=a&iam=2"
+       target="_blank" rel="noopener noreferrer">
+      <span><strong>WhatsApp</strong><small data-ne="हाम्रो समूहमा जोडिनुहोस्"
+        data-en="Join Our Group">हाम्रो समूहमा जोडिनुहोस्</small></span>
+    </a>
+  </div>
+
+  <small>© <span id="year"></span> RR COMMUNITY NEPAL. All rights reserved.</small>
+</footer>
+
+
+<script>
+  document.getElementById("showPassword")?.addEventListener("change", function () {
+    const password = document.getElementById("password");
+    password.type = this.checked ? "text" : "password";
+  });
+</script>
+\n<script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183B70">
+  <title>My Profile | RR COMMUNITY NEPAL</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="assets/css/member-dashboard.css">
+  <link rel="stylesheet" href="assets/css/member-profile.css">
+</head>
+
+<body class="member-body">
+
+<header class="member-header">
+  <a href="index.html" class="member-brand">
+    <img  alt="RR COMMUNITY NEPAL Logo">
+    <span>
+      <strong>RR COMMUNITY NEPAL</strong>
+      <small>एकता • सेवा • समाज</small>
+    </span>
+  </a>
+
+  <div class="member-header-actions">
+    <select id="language" aria-label="Select language">
+      <option value="ne">नेपाली</option>
+      <option value="en">English</option>
+    </select>
+
+    <button id="logoutButton" type="button" class="member-logout"
+      data-ne="बाहिरिनुहोस्" data-en="Logout">बाहिरिनुहोस्</button>
+  </div>
+</header>
+
+<div class="member-layout">
+
+  <aside class="member-sidebar">
+    <a href="member-dashboard.html">⌂
+      <span data-ne="ड्यासबोर्ड" data-en="Dashboard">ड्यासबोर्ड</span>
+    </a>
+
+    <a class="active" href="profile.html">♙
+      <span data-ne="मेरो प्रोफाइल" data-en="My Profile">मेरो प्रोफाइल</span>
+    </a>
+
+    <a href="member-dashboard.html#membership">▣
+      <span data-ne="मेरो सदस्यता" data-en="My Membership">मेरो सदस्यता</span>
+    </a>
+
+    <a href="services.html">⚙
+      <span data-ne="सेवाहरू" data-en="Services">सेवाहरू</span>
+    </a>
+
+    <a href="announcements.html">▤
+      <span data-ne="सूचना" data-en="Notices">सूचना</span>
+    </a>
+
+    <a href="index.html">ⓘ
+      <span data-ne="गृहपृष्ठ" data-en="Home">गृहपृष्ठ</span>
+    </a>
+  </aside>
+
+  <main class="member-main">
+
+    <section class="member-welcome">
+      <div class="member-avatar">♙</div>
+
+      <div class="member-welcome-text">
+        <p data-ne="सदस्य व्यक्तिगत विवरण"
+           data-en="Member Personal Details">सदस्य व्यक्तिगत विवरण</p>
+
+        <h1 data-ne="मेरो प्रोफाइल"
+            data-en="My Profile">मेरो प्रोफाइल</h1>
+
+        <span data-ne="आफ्नो विवरण हेर्नुहोस् र आवश्यक परे सच्याउनुहोस्।"
+              data-en="View and update your personal information.">
+          आफ्नो विवरण हेर्नुहोस् र आवश्यक परे सच्याउनुहोस्।
+        </span>
+      </div>
+    </section>
+
+    <div id="profileMessage" class="member-message" role="status"></div>
+
+    <section class="member-panel">
+
+      <div class="member-panel-heading">
+        <span class="panel-icon">♙</span>
+        <h2 data-ne="प्रोफाइल फोटो"
+            data-en="Profile Photo">प्रोफाइल फोटो</h2>
+      </div>
+
+      <div class="profile-photo-section">
+        <img
+          id="profilePhoto"
+          class="profile-photo-preview"
+
+          alt="Member Profile Photo">
+
+        <div>
+          <div class="profile-field">
+            <label for="profilePhotoInput"
+              data-ne="नयाँ फोटो छान्नुहोस्"
+              data-en="Choose a new photo">नयाँ फोटो छान्नुहोस्</label>
+
+            <input
+              id="profilePhotoInput"
+              type="file"
+              accept="image/*">
+          </div>
+
+          <p class="profile-photo-note"
+            data-ne="तपाईंले स्वीकृतिपछि पनि आफ्नो फोटो परिवर्तन गर्न सक्नुहुन्छ। पुरानो फोटो स्वतः मेटिने छैन।"
+            data-en="You can change your photo even after approval. Your previous photo will not be automatically deleted.">
+            तपाईंले स्वीकृतिपछि पनि आफ्नो फोटो परिवर्तन गर्न सक्नुहुन्छ। पुरानो फोटो स्वतः मेटिने छैन।
+          </p>
+
+          <button id="uploadPhotoButton" type="button"
+            class="profile-photo-button">
+            <span data-ne="फोटो परिवर्तन गर्नुहोस्"
+                  data-en="Update Photo">फोटो परिवर्तन गर्नुहोस्</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="member-panel" style="margin-top:19px;">
+
+      <div class="member-panel-heading">
+        <span class="panel-icon">▤</span>
+        <h2 data-ne="व्यक्तिगत विवरण"
+            data-en="Personal Information">व्यक्तिगत विवरण</h2>
+      </div>
+
+      <div id="profileLockNotice" class="profile-lock-notice" hidden>
+        <span data-ne="तपाईंको विवरण Admin द्वारा स्वीकृत भइसकेको छ। व्यक्तिगत विवरण परिवर्तन गर्न Admin सँग सम्पर्क गर्नुहोस्। फोटो भने परिवर्तन गर्न सक्नुहुन्छ।"
+              data-en="Your details have been approved by Admin. Contact Admin to correct personal information. You can still change your photo.">
+          तपाईंको विवरण Admin द्वारा स्वीकृत भइसकेको छ। व्यक्तिगत विवरण परिवर्तन गर्न Admin सँग सम्पर्क गर्नुहोस्। फोटो भने परिवर्तन गर्न सक्नुहुन्छ।
+        </span>
+      </div>
+
+      <form id="profileForm" class="profile-form">
+
+        <div class="profile-field full-width">
+          <label for="fullName"
+            data-ne="पूरा नाम"
+            data-en="Full Name">पूरा नाम</label>
+          <input id="fullName" name="fullName" type="text"
+            maxlength="100" required>
+        </div>
+
+        <div class="profile-field full-width dob-section">
+          <label for="dobCalendar"
+            data-ne="क्यालेन्डर प्रकार"
+            data-en="Calendar Type">क्यालेन्डर प्रकार</label>
+          <select id="dobCalendar">
+            <option value="BS">वि.सं. (BS)</option>
+            <option value="AD">ई.सं. (AD)</option>
+          </select>
+
+          <label for="dobYear"
+            data-ne="जन्म वर्ष"
+            data-en="Birth Year">जन्म वर्ष</label>
+          <input id="dobYear" type="text" inputmode="numeric"
+            list="dobYearOptions" autocomplete="off">
+          <datalist id="dobYearOptions"></datalist>
+
+          <label for="dobMonth"
+            data-ne="महिना"
+            data-en="Month">महिना</label>
+          <select id="dobMonth"></select>
+
+          <label for="dobDay"
+            data-ne="गते"
+            data-en="Day">गते</label>
+          <select id="dobDay"></select>
+
+          <input id="dob" name="dob" type="hidden">
+          <p class="profile-message" id="dobMessage" role="status"></p>
+        </div>
+
+        <div class="profile-field">
+          <label for="phone"
+            data-ne="मोबाइल नम्बर"
+            data-en="Mobile Number">मोबाइल नम्बर</label>
+          <input id="phone" name="phone" type="tel"
+            maxlength="30" required>
+        </div>
+
+        <div class="profile-field full-width">
+          <label for="email"
+            data-ne="इमेल ठेगाना"
+            data-en="Email Address">इमेल ठेगाना</label>
+          <input id="email" name="email" type="email"
+            maxlength="254" required>
+        </div>
+
+        <div class="profile-field">
+          <label for="province"
+            data-ne="प्रदेश"
+            data-en="Province">प्रदेश</label>
+          <input id="province" name="province" type="text"
+            maxlength="80">
+        </div>
+
+        <div class="profile-field">
+          <label for="district"
+            data-ne="जिल्ला"
+            data-en="District">जिल्ला</label>
+          <input id="district" name="district" type="text"
+            maxlength="80">
+        </div>
+
+        <div class="profile-field">
+          <label for="municipality"
+            data-ne="नगरपालिका / गाउँपालिका"
+            data-en="Municipality / Rural Municipality">
+            नगरपालिका / गाउँपालिका
+          </label>
+          <input id="municipality" name="municipality" type="text"
+            maxlength="100">
+        </div>
+
+        <div class="profile-field">
+          <label for="ward"
+            data-ne="वडा नम्बर"
+            data-en="Ward Number">वडा नम्बर</label>
+          <input id="ward" name="ward" type="text"
+            inputmode="numeric" maxlength="10">
+        </div>
+
+        <div class="profile-field full-width">
+          <label for="tole"
+            data-ne="टोल / गाउँ"
+            data-en="Tole / Village">टोल / गाउँ</label>
+          <input id="tole" name="tole" type="text"
+            maxlength="120">
+        </div>
+
+        <div class="profile-field full-width">
+          <label for="fullAddress"
+            data-ne="पूरा ठेगाना"
+            data-en="Full Address">पूरा ठेगाना</label>
+          <textarea id="fullAddress" name="fullAddress"
+            maxlength="300" rows="3"></textarea>
+        </div>
+
+        <div class="profile-field">
+          <label data-ne="सदस्यता अवस्था"
+                 data-en="Membership Status">सदस्यता अवस्था</label>
+          <input id="profileStatus" type="text" readonly>
+        </div>
+
+        <div class="profile-field">
+          <label data-ne="सदस्य ID"
+                 data-en="Member ID">सदस्य ID</label>
+          <input id="profileMemberId" type="text" readonly>
+        </div>
+
+        <div class="profile-field full-width">
+          <div class="profile-button-row">
+            <button id="saveProfileButton"
+              type="submit" class="profile-save-button">
+              <span data-ne="विवरण सुरक्षित गर्नुहोस्"
+                    data-en="Save Changes">विवरण सुरक्षित गर्नुहोस्</span>
+            </button>
+          </div>
+        </div>
+
+      </form>
+
+      <p id="profileFormMessage" class="profile-message"
+         role="status" aria-live="polite"></p>
+
+    </section>
+
+  </main>
+</div>
+
+<footer class="member-footer">
+  <div class="footer-brand">
+    <strong>RR COMMUNITY NEPAL</strong>
+    <span>एकता • सेवा • समाज</span>
+  </div>
+
+  <a href="https://www.youtube.com/@RRCommunityNepal"
+     target="_blank" rel="noopener">▶ YouTube @RRCommunityNepal</a>
+
+  <a href="https://chat.whatsapp.com/K9qs3kjTI0N1ohA87x74KY?s=cl&p=a&iam=2"
+     target="_blank" rel="noopener">WhatsApp Group</a>
+
+  <small>© <span id="year"></span> RR COMMUNITY NEPAL. All rights reserved.</small>
+</footer>
+
+<script src="assets/vendor/nepali-datepicker-studio/nepali-datepicker.js"></script>
+<script src="assets/js/profile-dob.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(() => {
+  try {
+    const uid = localStorage.getItem("rrn-photo-cache-uid");
+    const img = document.getElementById("profilePhoto");
+    if (!uid || !img || !("caches" in window)) return;
+    const key = "https://rrcn-photo-cache.invalid/latest/" + encodeURIComponent(uid);
+    caches.open("rrn-member-photo-v3")
+      .then(cache => cache.match(key))
+      .then(saved => saved && saved.blob())
+      .then(blob => {
+        if (blob && blob.size) img.src = URL.createObjectURL(blob);
+      })
+      .catch(() => {});
+  } catch (_) {}
+})();
+</script>
+<script type="module" src="assets/js/member-profile.js"></script>
+
+</body>
+</html>

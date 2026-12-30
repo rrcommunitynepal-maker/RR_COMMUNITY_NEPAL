@@ -1,0 +1,105 @@
+:root {
+  --navy: #183B70;
+  --green: #176B48;
+  --red: #B82D3B;
+  --paper: #f2f5f9;
+  --ink: #17243a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, "Noto Sans Devanagari", sans-serif;
+}
+
+.verification-page {
+  width: min(100%, 440px);
+}
+
+.verification-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.verification-header img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.verification-header h1 {
+  margin: 10px 0 4px;
+  color: var(--navy);
+  font-size: 23px;
+}
+
+.verification-header p {
+  margin: 0;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.verification-card {
+  padding: 28px 22px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 12px 35px #183b7020;
+  text-align: center;
+}
+
+.verification-icon {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 15px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf1f7;
+  color: var(--navy);
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.verification-card h2 {
+  color: var(--navy);
+  font-size: 21px;
+}
+
+#verificationMessage {
+  color: #65748b;
+  line-height: 1.7;
+}
+
+#memberDetails {
+  margin-top: 22px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #f2f7f4;
+  text-align: left;
+  line-height: 1.8;
+}
+
+#memberDetails p {
+  overflow-wrap: anywhere;
+}
+
+#memberDetails strong {
+  color: var(--navy);
+}
+
+footer {
+  margin-top: 22px;
+  text-align: center;
+  color: #65748b;
+  font-size: 12px;
+  font-weight: 800;
+}

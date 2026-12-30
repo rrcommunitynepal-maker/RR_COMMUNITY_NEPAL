@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183B70">
+  <title>Member Management | RR COMMUNITY NEPAL</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+<header class="header">
+  <a class="brand" href="index.html">
+    <img src="assets/images/logo.png" alt="RR COMMUNITY NEPAL Logo">
+    <span>
+      <strong>RR COMMUNITY NEPAL</strong>
+      <small>एकता • सेवा • समाज</small>
+    </span>
+  </a>
+
+  <div class="header-actions">
+    <select id="language" aria-label="Select language">
+      <option value="ne">नेपाली</option>
+      <option value="en">English</option>
+    </select>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+
+  <nav id="navigation">
+    <a href="admin.html">Dashboard</a>
+    <a href="member-admin.html" data-ne="सदस्य व्यवस्थापन" data-en="Member Management">सदस्य व्यवस्थापन</a>
+    <a href="index.html" data-ne="वेबसाइट" data-en="Website">वेबसाइट</a>
+  </nav>
+</header>
+
+<main class="admin-main">
+  <div class="admin-wrap">
+
+    <div class="admin-topbar">
+      <div>
+        <h1 class="admin-heading" data-ne="सदस्य व्यवस्थापन" data-en="Member Management">सदस्य व्यवस्थापन</h1>
+        <p class="admin-subtitle" data-ne="प्राप्त सदस्य आवेदन जाँच तथा निर्णय" data-en="Review and process membership applications">प्राप्त सदस्य आवेदन जाँच तथा निर्णय</p>
+      </div>
+
+      <div class="admin-actions">
+        <a class="admin-btn light" href="admin.html" data-ne="Dashboard फर्कनुहोस्" data-en="Back to Dashboard">Dashboard फर्कनुहोस्</a>
+        <button class="admin-btn red" id="logoutButton" data-ne="लगआउट" data-en="Logout">लगआउट</button>
+      </div>
+    </div>
+
+    <p class="admin-message" id="memberMessage" role="status">Admin अनुमति जाँच हुँदैछ...</p>
+
+    <section class="admin-panel">
+      <div class="admin-tools">
+        <input
+          id="memberSearch"
+          type="search"
+          placeholder="नाम, फोन वा इमेल खोज्नुहोस्"
+          aria-label="Search members"
+        >
+
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="all">सबै आवेदन</option>
+          <option value="pending">नयाँ / विचाराधीन</option>
+          <option value="under_review">जाँच हुँदै</option>
+          <option value="approved">स्वीकृत</option>
+          <option value="rejected">अस्वीकृत</option>
+        </select>
+      </div>
+
+      <div id="memberList" class="member-list">
+        <p class="admin-empty">आवेदन लोड हुँदैछ...</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <img src="assets/images/logo.png" alt="RR COMMUNITY NEPAL">
+    <div>
+      <strong>RR COMMUNITY NEPAL</strong>
+      <p>एकता • सेवा • समाज</p>
+    </div>
+  </div>
+
+  <div class="footer-social">
+    <a class="social-link" href="https://www.youtube.com/@RRCommunityNepal" target="_blank" rel="noopener noreferrer">YouTube @RRCommunityNepal</a>
+    <a class="social-link" href="https://chat.whatsapp.com/K9qs3kjTI0N1ohA87x74KY?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">WhatsApp Group</a>
+  </div>
+
+  <small>© <span id="year"></span> RR COMMUNITY NEPAL. All rights reserved.</small>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/member-admin.js"></script>
+
+</body>
+</html>

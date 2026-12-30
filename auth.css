@@ -1,0 +1,141 @@
+:root {
+  --auth-blue: #183B70;
+  --auth-red: #B82D3B;
+  --auth-green: #176B48;
+  --auth-light: #f3f7fc;
+}
+
+.auth-main {
+  min-height: 65vh;
+  padding: 45px 16px;
+  background: var(--auth-light);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #e3eaf3;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(24,59,112,.09);
+}
+
+.auth-card h1 {
+  color: var(--auth-blue);
+  text-align: center;
+  margin-bottom: 8px;
+  font-size: 27px;
+}
+
+.auth-intro {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 24px;
+}
+
+.auth-field {
+  margin-bottom: 16px;
+}
+
+.auth-field label {
+  display: block;
+  color: var(--auth-blue);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.auth-field input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd7e5;
+  border-radius: 7px;
+  font-size: 16px;
+  background: #fff;
+}
+
+.auth-field input:focus {
+  outline: 2px solid rgba(24,59,112,.18);
+  border-color: var(--auth-blue);
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--auth-blue);
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.auth-submit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.auth-message {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.auth-links {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.auth-links a {
+  color: var(--auth-green);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-links a:hover {
+  text-decoration: underline;
+}
+
+.auth-note {
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 7px;
+  background: #f0f6f2;
+  color: #315b43;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .auth-main {
+    padding: 28px 12px;
+  }
+
+  .auth-card {
+    padding: 22px 17px;
+  }
+}
+
+.dob-section select,
+.dob-section input:not([type="hidden"]) {
+  width: 100%;
+  min-height: 44px;
+  margin: 6px 0 14px;
+  padding: 10px 12px;
+  border: 1px solid #ccd7e5;
+  border-radius: 7px;
+  background: #fff;
+  color: #183B70;
+  font-size: 16px;
+}
+
+.dob-section select:focus,
+.dob-section input:focus {
+  outline: 2px solid rgba(24,59,112,.18);
+  border-color: #183B70;
+}
+
+#dobMessage:empty {
+  display: none;
+}

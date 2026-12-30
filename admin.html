@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183B70">
+  <title>Main Admin Dashboard | RR COMMUNITY NEPAL</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="index.html">
+    <img src="assets/images/logo.png" alt="RR COMMUNITY NEPAL Logo">
+    <span><strong>RR COMMUNITY NEPAL</strong><small>एकता • सेवा • समाज</small></span>
+  </a>
+  <div class="header-actions">
+    <select id="language" aria-label="Select language">
+      <option value="ne">नेपाली</option>
+      <option value="en">English</option>
+    </select>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+  <nav id="navigation">
+    <a href="admin.html">Dashboard</a>
+    <a href="member-admin.html" data-ne="सदस्य व्यवस्थापन" data-en="Member Management">सदस्य व्यवस्थापन</a>
+    <a href="index.html" data-ne="वेबसाइट" data-en="Website">वेबसाइट</a>
+  </nav>
+</header>
+
+<main class="admin-main">
+  <div class="admin-wrap">
+    <div class="admin-topbar">
+      <div>
+        <h1 class="admin-heading" data-ne="मुख्य Admin Dashboard" data-en="Main Admin Dashboard">मुख्य Admin Dashboard</h1>
+        <p class="admin-subtitle" data-ne="RR COMMUNITY NEPAL व्यवस्थापन केन्द्र" data-en="RR COMMUNITY NEPAL Management Centre">RR COMMUNITY NEPAL व्यवस्थापन केन्द्र</p>
+      </div>
+      <div class="admin-actions">
+        <a class="admin-btn green" href="member-admin.html" data-ne="सदस्य व्यवस्थापन" data-en="Member Management">सदस्य व्यवस्थापन</a>
+        <button class="admin-btn red" id="logoutButton" data-ne="लगआउट" data-en="Logout">लगआउट</button>
+      </div>
+    </div>
+
+    <p class="admin-message" id="dashboardMessage" role="status">Admin अनुमति जाँच हुँदैछ...</p>
+
+    <section class="admin-grid">
+      <div class="admin-stat">
+        <span data-ne="कुल आवेदन" data-en="Total Applications">कुल आवेदन</span>
+        <strong id="totalCount">—</strong>
+      </div>
+      <div class="admin-stat">
+        <span data-ne="नयाँ / विचाराधीन" data-en="Pending Applications">नयाँ / विचाराधीन</span>
+        <strong id="pendingCount">—</strong>
+      </div>
+      <div class="admin-stat">
+        <span data-ne="स्वीकृत सदस्य" data-en="Approved Members">स्वीकृत सदस्य</span>
+        <strong id="approvedCount">—</strong>
+      </div>
+      <div class="admin-stat">
+        <span data-ne="अस्वीकृत आवेदन" data-en="Rejected Applications">अस्वीकृत आवेदन</span>
+        <strong id="rejectedCount">—</strong>
+      </div>
+    </section>
+
+    <section class="admin-panel">
+      <h2 data-ne="व्यवस्थापन क्षेत्रहरू" data-en="Management Sections">व्यवस्थापन क्षेत्रहरू</h2>
+      <div class="admin-actions">
+        <a class="admin-btn green" href="member-admin.html" data-ne="सदस्य आवेदन हेर्नुहोस्" data-en="View Member Applications">सदस्य आवेदन हेर्नुहोस्</a>
+        <span class="admin-btn light" data-ne="अन्य विभागहरू क्रमशः थपिनेछन्" data-en="Other departments will be added step by step">अन्य विभागहरू क्रमशः थपिनेछन्</span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <img src="assets/images/logo.png" alt="RR COMMUNITY NEPAL">
+    <div><strong>RR COMMUNITY NEPAL</strong><p>एकता • सेवा • समाज</p></div>
+  </div>
+  <div class="footer-social">
+    <a class="social-link" href="https://www.youtube.com/@RRCommunityNepal" target="_blank" rel="noopener noreferrer">YouTube @RRCommunityNepal</a>
+    <a class="social-link" href="https://chat.whatsapp.com/K9qs3kjTI0N1ohA87x74KY?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">WhatsApp Group</a>
+  </div>
+  <small>© <span id="year"></span> RR COMMUNITY NEPAL. All rights reserved.</small>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

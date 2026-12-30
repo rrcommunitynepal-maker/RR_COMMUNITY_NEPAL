@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183B70">
+  <title>Member Dashboard | RR COMMUNITY NEPAL</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="assets/css/member-dashboard.css">
+</head>
+<body class="member-body">
+
+<header class="member-header">
+  <a href="index.html" class="member-brand">
+    <img src="assets/images/logo.png" alt="RR COMMUNITY NEPAL Logo">
+    <span>
+      <strong>RR COMMUNITY NEPAL</strong>
+      <small>एकता • सेवा • समाज</small>
+    </span>
+  </a>
+  <div class="member-header-actions">
+    <select id="language" aria-label="Select language">
+      <option value="ne">नेपाली</option>
+      <option value="en">English</option>
+    </select>
+    <button id="logoutButton" type="button" class="member-logout"
+      data-ne="बाहिरिनुहोस्" data-en="Logout">बाहिरिनुहोस्</button>
+  </div>
+</header>
+
+<div class="member-layout">
+  <aside class="member-sidebar">
+    <a class="active" href="#dashboard">⌂ <span data-ne="ड्यासबोर्ड" data-en="Dashboard">ड्यासबोर्ड</span></a>
+    <a href="#profile">♙ <span data-ne="मेरो प्रोफाइल" data-en="My Profile">मेरो प्रोफाइल</span></a>
+    <a href="#membership">▣ <span data-ne="मेरो सदस्यता" data-en="My Membership">मेरो सदस्यता</span></a>
+    <a href="#services">⚙ <span data-ne="सेवाहरू" data-en="My Services">सेवाहरू</span></a>
+    <a href="#notices">▤ <span data-ne="सूचना" data-en="Notices">सूचना</span></a>
+    <a href="index.html">ⓘ <span data-ne="गृहपृष्ठ" data-en="Home">गृहपृष्ठ</span></a>
+  </aside>
+
+  <main class="member-main" id="dashboard">
+    <section class="member-welcome">
+      <div class="member-avatar">♙</div>
+      <div class="member-welcome-text">
+        <p data-ne="सदस्य पोर्टलमा स्वागत छ" data-en="Welcome to your Member Portal">सदस्य पोर्टलमा स्वागत छ</p>
+        <h1 id="welcomeMessage">स्वागत छ।</h1>
+        <span data-ne="RR COMMUNITY NEPAL को आधिकारिक सदस्य क्षेत्र"
+          data-en="Official member area of RR COMMUNITY NEPAL">RR COMMUNITY NEPAL को आधिकारिक सदस्य क्षेत्र</span>
+      </div>
+      <div class="member-welcome-mark">एकता • सेवा • समाज</div>
+    </section>
+
+    <div id="dashboardMessage" class="member-message" role="status"></div>
+
+    <section class="member-top-grid">
+      <article class="member-panel status-panel" id="membership">
+        <div class="member-panel-heading">
+          <span class="panel-icon">◷</span>
+          <h2 data-ne="सदस्यता अवस्था" data-en="Membership Status">सदस्यता अवस्था</h2>
+        </div>
+        <div class="status-content">
+          <span class="status-label" id="applicationStatus">-</span>
+          <p data-ne="तपाईंको आवेदन संस्थाको प्रशासनिक टोलीद्वारा समीक्षा हुँदैछ।"
+             data-en="Your application is being reviewed by our administration team.">
+             तपाईंको आवेदन संस्थाको प्रशासनिक टोलीद्वारा समीक्षा हुँदैछ।
+          </p>
+        </div>
+      </article>
+
+      <article class="member-panel" id="profile">
+        <div class="member-panel-heading">
+          <span class="panel-icon">♙</span>
+          <h2 data-ne="मेरो प्रोफाइल" data-en="My Profile">मेरो प्रोफाइल</h2>
+        </div>
+        <div class="profile-details">
+          <div><span data-ne="नाम" data-en="Name">नाम</span><strong id="memberName">लोड हुँदैछ...</strong></div>
+          <div><span data-ne="इमेल" data-en="Email">इमेल</span><strong id="memberEmail">-</strong></div>
+          <div><span data-ne="मोबाइल" data-en="Mobile">मोबाइल</span><strong id="memberPhone">-</strong></div>
+          <div><span data-ne="जन्ममिति" data-en="Date of Birth">जन्ममिति</span><strong id="memberDob">-</strong></div>
+        </div>
+        <a href="profile.html" class="member-action"
+           data-ne="प्रोफाइल हेर्नुहोस्" data-en="View Profile">प्रोफाइल हेर्नुहोस्</a>
+      </article>
+
+      <article class="member-panel">
+        <div class="member-panel-heading">
+          <span class="panel-icon">▣</span>
+          <h2 data-ne="मेरो सदस्यता" data-en="My Membership">मेरो सदस्यता</h2>
+        </div>
+        <div class="id-content">
+          <span data-ne="सदस्य ID" data-en="Member ID">सदस्य ID</span>
+          <strong id="memberId">-</strong>
+          <p data-ne="स्वीकृति भएपछि सदस्य ID उपलब्ध हुनेछ।"
+             data-en="Your Member ID will be available after approval.">
+             स्वीकृति भएपछि सदस्य ID उपलब्ध हुनेछ।
+          </p>
+        </div>
+        <a href="id-card.html" class="member-action green"
+           data-ne="डिजिटल ID कार्ड" data-en="Digital ID Card">डिजिटल ID कार्ड</a>
+      </article>
+    </section>
+
+    <section class="member-bottom-grid">
+      <article class="member-panel" id="services">
+        <div class="member-panel-heading">
+          <span class="panel-icon">⚙</span>
+          <h2 data-ne="हाम्रा सेवा विभागहरू" data-en="Our Service Departments">हाम्रा सेवा विभागहरू</h2>
+        </div>
+        <div class="service-grid">
+          <a href="services.html"><span>🎓</span><strong data-ne="शिक्षा सेवा" data-en="Education">शिक्षा सेवा</strong></a>
+          <a href="services.html"><span>♡</span><strong data-ne="स्वास्थ्य सेवा" data-en="Health">स्वास्थ्य सेवा</strong></a>
+          <a href="services.html"><span>🤝</span><strong data-ne="सामाजिक सेवा" data-en="Social Welfare">सामाजिक सेवा</strong></a>
+          <a href="services.html"><span>💼</span><strong data-ne="रोजगार सेवा" data-en="Employment">रोजगार सेवा</strong></a>
+          <a href="services.html"><span>⚖</span><strong data-ne="कानुनी सहायता" data-en="Legal Aid">कानुनी सहायता</strong></a>
+          <a href="services.html"><span>🌱</span><strong data-ne="समुदाय विकास" data-en="Community Development">समुदाय विकास</strong></a>
+        </div>
+        <a href="services.html" class="member-text-link"
+           data-ne="सबै सेवाहरू हेर्नुहोस् →" data-en="Explore all services →">सबै सेवाहरू हेर्नुहोस् →</a>
+      </article>
+
+      <article class="member-panel" id="notices">
+        <div class="member-panel-heading">
+          <span class="panel-icon">▤</span>
+          <h2 data-ne="सूचना तथा घोषणाहरू" data-en="Notices & Announcements">सूचना तथा घोषणाहरू</h2>
+        </div>
+        <div class="notice-empty">
+          <span>▤</span>
+          <p data-ne="नयाँ सूचना प्रकाशित भएपछि यहाँ देखिनेछ।"
+             data-en="New notices will appear here when published.">
+             नयाँ सूचना प्रकाशित भएपछि यहाँ देखिनेछ।
+          </p>
+        </div>
+        <a href="announcements.html" class="member-text-link"
+           data-ne="सबै सूचना हेर्नुहोस् →" data-en="View all notices →">सबै सूचना हेर्नुहोस् →</a>
+      </article>
+    </section>
+  </main>
+</div>
+
+<footer class="member-footer">
+  <div class="footer-brand">
+    <strong>RR COMMUNITY NEPAL</strong>
+    <span>एकता • सेवा • समाज</span>
+  </div>
+  <a href="https://www.youtube.com/@RRCommunityNepal" target="_blank" rel="noopener">▶ YouTube @RRCommunityNepal</a>
+  <a href="https://chat.whatsapp.com/K9qs3kjTI0N1ohA87x74KY?s=cl&p=a&iam=2" target="_blank" rel="noopener">WhatsApp Group</a>
+  <small>© <span id="year"></span> RR COMMUNITY NEPAL. All rights reserved.</small>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/member-dashboard.js"></script>
+</body>
+</html>
