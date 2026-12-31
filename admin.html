@@ -1,100 +1,159 @@
 <!DOCTYPE html>
 <html lang="ne">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#183B70">
-  <title>Main Admin Dashboard | RR COMMUNITY NEPAL</title>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="auth.css">
-  <link rel="stylesheet" href="assets/css/admin.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183B70">
+<title>Admin Dashboard | RR COMMUNITY NEPAL</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="auth.css">
+<link rel="stylesheet" href="assets/css/admin-enterprise.css?v=20270101">
 </head>
-<body>
-<header class="header">
-  <a class="brand" href="index.html">
-    <img src="assets/images/logo.png" alt="RR COMMUNITY NEPAL Logo">
-    <span><strong>RR COMMUNITY NEPAL</strong><small>एकता • सेवा • समाज</small></span>
-  </a>
-  <div class="header-actions">
-    <select id="language" aria-label="Select language">
-      <option value="ne">नेपाली</option>
-      <option value="en">English</option>
-    </select>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-  </div>
-  <nav id="navigation">
-    <a href="admin.html">Dashboard</a>
-    <a href="member-admin.html" data-ne="सदस्य व्यवस्थापन" data-en="Member Management">सदस्य व्यवस्थापन</a>
-    <a href="index.html" data-ne="वेबसाइट" data-en="Website">वेबसाइट</a>
-  </nav>
-</header>
+<body class="professional-admin">
 
-<main class="admin-main">
-  <div class="admin-wrap">
-    <div class="admin-topbar">
+<aside class="admin-sidebar" id="navigation">
+  <a class="sidebar-brand" href="admin.html">
+    <img src="assets/images/logo.png" alt="RR COMMUNITY NEPAL">
+    <span><strong>RR COMMUNITY</strong><small>NEPAL ADMIN</small></span>
+  </a>
+
+  <div class="sidebar-label">MAIN MENU</div>
+  <a class="side-link active" href="admin.html"><span>▦</span> Dashboard</a>
+  <a class="side-link" href="member-admin.html"><span>♙</span> Member Management</a>
+  <a class="side-link" href="admin.html#newYearAdminPanel"><span>▣</span> Announcements</a>
+  <a class="side-link" href="verification.html"><span>✓</span> Verification</a>
+  <a class="side-link" href="services.html"><span>⚙</span> Services</a>
+
+  <div class="sidebar-label">SYSTEM</div>
+  <a class="side-link" href="index.html"><span>⌂</span> Visit Website</a>
+
+  <div class="sidebar-bottom">
+    <div class="sidebar-tagline">एकता • सेवा • समाज</div>
+    <button class="admin-btn red sidebar-logout" id="logoutButton">↪ Logout</button>
+  </div>
+</aside>
+
+<div class="admin-content">
+  <header class="dashboard-header">
+    <div class="header-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
       <div>
-        <h1 class="admin-heading" data-ne="मुख्य Admin Dashboard" data-en="Main Admin Dashboard">मुख्य Admin Dashboard</h1>
-        <p class="admin-subtitle" data-ne="RR COMMUNITY NEPAL व्यवस्थापन केन्द्र" data-en="RR COMMUNITY NEPAL Management Centre">RR COMMUNITY NEPAL व्यवस्थापन केन्द्र</p>
-      </div>
-      <div class="admin-actions">
-        <a class="admin-btn green" href="member-admin.html" data-ne="सदस्य व्यवस्थापन" data-en="Member Management">सदस्य व्यवस्थापन</a>
-        <button class="admin-btn red" id="logoutButton" data-ne="लगआउट" data-en="Logout">लगआउट</button>
+        <div class="header-kicker">RR COMMUNITY NEPAL</div>
+        <h1>Admin Dashboard</h1>
       </div>
     </div>
+    <div class="header-right">
+      <select id="language" aria-label="Select language">
+        <option value="ne">नेपाली</option>
+        <option value="en">English</option>
+      </select>
+      <div class="admin-avatar">A</div>
+      <div class="admin-user"><strong>Administrator</strong><small>System Admin</small></div>
+    </div>
+  </header>
 
-    <section class="admin-panel" id="newYearAdminPanel">
-      <h2>🎉 Happy New Year 2027 Popup</h2>
-      <p>वेबसाइटका सबै आगन्तुकका लागि नयाँ वर्षको Popup नियन्त्रण गर्नुहोस्।</p>
-      <div class="admin-actions">
-        <button class="admin-btn green" id="newYearToggleButton" type="button">
-          Popup अवस्था जाँच हुँदैछ...
-        </button>
-        <span id="newYearAdminStatus" role="status">लोड हुँदैछ...</span>
-      </div>
-    </section>
+  <main class="admin-main">
+    <div class="admin-wrap">
 
-    <p class="admin-message" id="dashboardMessage" role="status">Admin अनुमति जाँच हुँदैछ...</p>
+      <section class="welcome-banner">
+        <div>
+          <span class="welcome-label">ADMINISTRATION PANEL</span>
+          <h2>Welcome to RR COMMUNITY NEPAL</h2>
+          <p>संस्थाको डिजिटल व्यवस्थापन केन्द्रमा स्वागत छ।</p>
+        </div>
+        <div class="welcome-symbol">✦</div>
+      </section>
 
-    <section class="admin-grid">
-      <div class="admin-stat">
-        <span data-ne="कुल आवेदन" data-en="Total Applications">कुल आवेदन</span>
-        <strong id="totalCount">—</strong>
+      <div class="dashboard-section-heading">
+        <div><h2>Dashboard Overview</h2><p>संस्थाको सदस्यता विवरण एकै ठाउँमा</p></div>
+        <a href="member-admin.html" class="admin-btn primary">+ Manage Members</a>
       </div>
-      <div class="admin-stat">
-        <span data-ne="नयाँ / विचाराधीन" data-en="Pending Applications">नयाँ / विचाराधीन</span>
-        <strong id="pendingCount">—</strong>
-      </div>
-      <div class="admin-stat">
-        <span data-ne="स्वीकृत सदस्य" data-en="Approved Members">स्वीकृत सदस्य</span>
-        <strong id="approvedCount">—</strong>
-      </div>
-      <div class="admin-stat">
-        <span data-ne="अस्वीकृत आवेदन" data-en="Rejected Applications">अस्वीकृत आवेदन</span>
-        <strong id="rejectedCount">—</strong>
-      </div>
-    </section>
 
-    <section class="admin-panel">
-      <h2 data-ne="व्यवस्थापन क्षेत्रहरू" data-en="Management Sections">व्यवस्थापन क्षेत्रहरू</h2>
-      <div class="admin-actions">
-        <a class="admin-btn green" href="member-admin.html" data-ne="सदस्य आवेदन हेर्नुहोस्" data-en="View Member Applications">सदस्य आवेदन हेर्नुहोस्</a>
-        <span class="admin-btn light" data-ne="अन्य विभागहरू क्रमशः थपिनेछन्" data-en="Other departments will be added step by step">अन्य विभागहरू क्रमशः थपिनेछन्</span>
-      </div>
-    </section>
-  </div>
-</main>
+      <p class="admin-message" id="dashboardMessage" role="status">Admin अनुमति जाँच हुँदैछ...</p>
 
-<footer class="footer">
-  <div class="footer-brand">
-    <img src="assets/images/logo.png" alt="RR COMMUNITY NEPAL">
-    <div><strong>RR COMMUNITY NEPAL</strong><p>एकता • सेवा • समाज</p></div>
-  </div>
-  <div class="footer-social">
-    <a class="social-link" href="https://www.youtube.com/@RRCommunityNepal" target="_blank" rel="noopener noreferrer">YouTube @RRCommunityNepal</a>
-    <a class="social-link" href="https://chat.whatsapp.com/K9qs3kjTI0N1ohA87x74KY?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">WhatsApp Group</a>
-  </div>
-  <small>© <span id="year"></span> RR COMMUNITY NEPAL. All rights reserved.</small>
-</footer>
+      <section class="admin-grid">
+        <article class="admin-stat stat-blue">
+          <div class="stat-top"><span>Total Applications</span><span class="stat-icon">▤</span></div>
+          <strong id="totalCount">—</strong>
+          <small>कुल सदस्य आवेदन</small>
+        </article>
+        <article class="admin-stat stat-orange">
+          <div class="stat-top"><span>Pending Members</span><span class="stat-icon">◷</span></div>
+          <strong id="pendingCount">—</strong>
+          <small>विचाराधीन आवेदन</small>
+        </article>
+        <article class="admin-stat stat-green">
+          <div class="stat-top"><span>Approved Members</span><span class="stat-icon">✓</span></div>
+          <strong id="approvedCount">—</strong>
+          <small>स्वीकृत सदस्य</small>
+        </article>
+        <article class="admin-stat stat-red">
+          <div class="stat-top"><span>Rejected Applications</span><span class="stat-icon">×</span></div>
+          <strong id="rejectedCount">—</strong>
+          <small>अस्वीकृत आवेदन</small>
+        </article>
+      </section>
+
+      <section class="dashboard-columns">
+        <article class="admin-panel overview-panel">
+          <div class="panel-heading">
+            <div><h2>Membership Overview</h2><p>सदस्य आवेदनको अवस्था</p></div>
+            <span class="panel-mark">LIVE DATA</span>
+          </div>
+          <div class="overview-placeholder">
+            <div class="overview-ring"><img src="assets/images/logo.png" alt="RR COMMUNITY NEPAL"></div>
+            <div class="overview-legend">
+              <div><i class="legend-dot green-dot"></i> Approved <strong id="overviewApproved">—</strong></div>
+              <div><i class="legend-dot orange-dot"></i> Pending <strong id="overviewPending">—</strong></div>
+              <div><i class="legend-dot red-dot"></i> Rejected <strong id="overviewRejected">—</strong></div>
+            </div>
+          </div>
+          <p class="chart-note">वास्तविक सदस्य तथ्याङ्क Firebase बाट देखाइनेछ।</p>
+        </article>
+
+        <article class="admin-panel quick-panel">
+          <div class="panel-heading"><div><h2>Quick Actions</h2><p>छिटो प्रयोग हुने नियन्त्रणहरू</p></div></div>
+          <a class="quick-action" href="member-admin.html"><span>♙</span><div><strong>Member Management</strong><small>सदस्य आवेदन हेर्नुहोस्</small></div><b>›</b></a>
+          <a class="quick-action" href="admin.html#newYearAdminPanel"><span>▣</span><div><strong>Popup Control</strong><small>नयाँ वर्ष Popup नियन्त्रण</small></div><b>›</b></a>
+          <a class="quick-action" href="index.html"><span>⌂</span><div><strong>Visit Website</strong><small>मुख्य वेबसाइट खोल्नुहोस्</small></div><b>›</b></a>
+        </article>
+      </section>
+
+      <section class="dashboard-columns lower-columns">
+        <article class="admin-panel">
+          <div class="panel-heading">
+            <div><h2>Recent Members</h2><p>नयाँ सदस्य आवेदनहरू</p></div>
+            <a href="member-admin.html" class="panel-link">View All →</a>
+          </div>
+          <div id="recentMembers" class="recent-members">
+            <p class="admin-empty">सदस्य विवरण लोड हुँदैछ...</p>
+          </div>
+        </article>
+
+        <article class="admin-panel">
+          <div class="panel-heading"><div><h2>System Status</h2><p>Admin नियन्त्रण</p></div></div>
+          <div class="system-status"><span class="system-indicator"></span><div><strong>Admin Security</strong><small>Firebase Admin Verification</small></div><b>Protected</b></div>
+          <div class="system-status"><span class="system-indicator"></span><div><strong>Membership Database</strong><small>Realtime Database</small></div><b>Connected</b></div>
+        </article>
+      </section>
+
+      <section class="admin-panel newyear-panel" id="newYearAdminPanel">
+        <div class="panel-heading"><div><h2>🎉 Happy New Year 2027 Popup</h2><p>वेबसाइटका आगन्तुकका लागि Popup नियन्त्रण</p></div></div>
+        <div class="admin-actions">
+          <button class="admin-btn green" id="newYearToggleButton" type="button">Popup अवस्था जाँच हुँदैछ...</button>
+          <span id="newYearAdminStatus" role="status">लोड हुँदैछ...</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="admin-footer">
+    <strong>RR COMMUNITY NEPAL</strong>
+    <span>एकता • सेवा • समाज</span>
+    <small>© <span id="year"></span> RR COMMUNITY NEPAL. All rights reserved.</small>
+  </footer>
+</div>
 
 <script src="assets/js/main.js"></script>
 <script type="module" src="assets/js/admin.js"></script>
