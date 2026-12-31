@@ -96,3 +96,378 @@
 
 
 .member-avatar img { display:block; width:100%; height:100%; object-fit:cover; border-radius:50%; }
+
+/* Member welcome photo: enforce a perfect circle */
+.member-avatar {
+  width:76px;
+  height:76px;
+  min-width:76px;
+  flex:0 0 76px;
+  aspect-ratio:1 / 1;
+  overflow:hidden;
+  border-radius:50%;
+  padding:0;
+}
+.member-avatar img,
+#memberAvatarPhoto {
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  aspect-ratio:1 / 1;
+  object-fit:cover;
+  border-radius:50%;
+}
+@media(max-width:600px) {
+  .member-avatar {
+    width:52px;
+    height:52px;
+    min-width:52px;
+    flex:0 0 52px;
+  }
+}
+
+/* ===== RR COMMUNITY NEPAL PROFESSIONAL MEMBER DASHBOARD 2027 ===== */
+
+.member-body {
+  background: #f3f6fb;
+  color: #172b45;
+}
+
+.member-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: 76px;
+  padding: 10px clamp(14px, 4%, 55px);
+  background: #fff;
+  border-bottom: 3px solid var(--member-green);
+  box-shadow: 0 5px 20px rgba(24,59,112,.08);
+}
+
+.member-brand img {
+  width: 58px;
+  height: 58px;
+}
+
+.member-layout {
+  grid-template-columns: 245px minmax(0,1fr);
+  min-height: calc(100vh - 150px);
+}
+
+.member-sidebar {
+  position: sticky;
+  top: 79px;
+  align-self: start;
+  min-height: calc(100vh - 79px);
+  padding: 30px 14px;
+  background: linear-gradient(160deg,#183B70,#102747);
+}
+
+.member-sidebar a {
+  min-height: 48px;
+  border: 1px solid transparent;
+  transition: .2s ease;
+}
+
+.member-sidebar a:hover,
+.member-sidebar a.active {
+  background: linear-gradient(100deg,#2874c5,#1c5798);
+  border-color: #ffffff25;
+  box-shadow: 0 5px 14px #0002;
+}
+
+.member-main {
+  max-width: 1500px;
+  width: 100%;
+  margin: auto;
+  padding: 32px clamp(16px,3vw,42px) 50px;
+}
+
+.member-welcome {
+  position: relative;
+  overflow: hidden;
+  min-height: 155px;
+  padding: 27px 30px;
+  margin-bottom: 25px;
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(115deg,#fff 0%,#e9f3ff 65%,#dcecff 100%);
+  box-shadow: 0 8px 25px rgba(24,59,112,.09);
+}
+
+.member-welcome::after {
+  content: "2027";
+  position: absolute;
+  right: 25px;
+  bottom: -35px;
+  font-size: 105px;
+  font-weight: 900;
+  color: #183b7009;
+  pointer-events: none;
+}
+
+.member-avatar {
+  position: relative;
+  z-index: 1;
+  width: 88px;
+  height: 88px;
+  min-width: 88px;
+  flex: 0 0 88px;
+  border: 4px solid #fff;
+  box-shadow: 0 5px 18px #183b7025;
+}
+
+.member-welcome-text,
+.member-welcome-mark {
+  position: relative;
+  z-index: 1;
+}
+
+.member-welcome-text h1 {
+  font-size: clamp(21px,2.5vw,31px);
+  line-height: 1.35;
+}
+
+.member-welcome-mark {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #176b4810;
+  font-size: 13px;
+}
+
+.member-top-grid {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+}
+
+.member-panel {
+  padding: 22px;
+  border: 1px solid #e5ebf3;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(24,59,112,.055);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.member-panel:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(24,59,112,.10);
+}
+
+.member-panel-heading {
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+}
+
+.panel-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #eaf2fc;
+  font-size: 23px;
+}
+
+.member-panel-heading h2 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.status-label {
+  padding: 12px 25px;
+  border-radius: 30px;
+  background: #e3f5e9;
+  color: #176b48;
+  font-size: 20px;
+}
+
+.profile-details {
+  gap: 16px;
+}
+
+.profile-details div {
+  grid-template-columns: 90px minmax(0,1fr);
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.id-content strong {
+  font-size: clamp(20px,2vw,25px);
+  letter-spacing: .5px;
+}
+
+.member-action {
+  min-height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  transition: .2s ease;
+}
+
+.member-action:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+.member-bottom-grid {
+  grid-template-columns: 1.25fr 1fr;
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.service-grid {
+  gap: 12px;
+}
+
+.service-grid a {
+  min-height: 82px;
+  padding: 13px;
+  border-radius: 12px;
+  background: #f8fbff;
+  transition: .2s ease;
+}
+
+.service-grid a:hover {
+  transform: translateY(-2px);
+  border-color: #8eafd8;
+  background: #edf5ff;
+}
+
+.service-grid a span {
+  font-size: 25px;
+}
+
+.service-grid a strong {
+  font-size: 13px;
+}
+
+.notice-empty {
+  min-height: 145px;
+  border-radius: 12px;
+  background: #f8fbff;
+}
+
+.member-footer {
+  gap: 22px;
+  padding: 25px 4%;
+  background: linear-gradient(110deg,#102747,#183b70);
+}
+
+@media(max-width:1050px) {
+  .member-layout {
+    grid-template-columns: 190px minmax(0,1fr);
+  }
+
+  .member-top-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .member-top-grid .member-panel:last-child {
+    grid-column: auto;
+  }
+
+  .member-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:700px) {
+  .member-header {
+    position: relative;
+    min-height: 68px;
+  }
+
+  .member-brand img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .member-layout {
+    display: block;
+  }
+
+  .member-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    min-height: auto;
+    padding: 8px;
+    background: #183b70;
+    box-shadow: 0 4px 12px #183b7025;
+  }
+
+  .member-sidebar a {
+    min-height: 42px;
+    padding: 9px 12px;
+    white-space: nowrap;
+  }
+
+  .member-main {
+    padding: 17px 12px 30px;
+  }
+
+  .member-welcome {
+    min-height: 120px;
+    padding: 17px 13px;
+    gap: 12px;
+    border-radius: 14px;
+  }
+
+  .member-avatar {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    flex: 0 0 58px;
+  }
+
+  .member-welcome-text h1 {
+    font-size: 19px;
+  }
+
+  .member-welcome-text span {
+    font-size: 11px;
+  }
+
+  .member-top-grid,
+  .member-bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .member-panel {
+    padding: 17px;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .member-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media(max-width:380px) {
+  .member-welcome {
+    gap: 9px;
+  }
+
+  .member-avatar {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    flex-basis: 50px;
+  }
+
+  .member-welcome-text h1 {
+    font-size: 16px;
+  }
+
+  .profile-details div {
+    grid-template-columns: 75px minmax(0,1fr);
+  }
+}
+
+/* ===== END PROFESSIONAL MEMBER DASHBOARD ===== */

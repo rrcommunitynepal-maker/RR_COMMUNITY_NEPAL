@@ -7,7 +7,9 @@ import {
 
 import {
   ref,
-  get
+  get,
+  set,
+  onValue
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
 const message = document.getElementById("dashboardMessage");
@@ -44,6 +46,72 @@ async function loadDashboard() {
   document.getElementById("rejectedCount").textContent = rejected;
 }
 
+
+async function setupNewYearControl() {
+  const button = document.getElementById("newYearToggleButton");
+  const status = document.getElementById("newYearAdminStatus");
+  if (!button || !status) return;
+
+  const announcementRef = ref(db, "siteAnnouncements/newYear2027");
+
+  // Nepal time: Jan 1 00:00 through Jan 3 00:00, 2027.
+  const defaultData = {
+    enabled: true,
+    startAt: Date.UTC(2026, 11, 31, 18, 15),
+    endAt: Date.UTC(2027, 0, 2, 18, 15),
+    updatedAt: Date.now()
+  };
+
+  try {
+    const snapshot = await get(announcementRef);
+    if (!snapshot.exists()) {
+      await set(announcementRef, defaultData);
+    }
+  } catch (error) {
+    console.error("New Year initialization error:", error);
+    status.textContent = "Firebase Rules Deploy आवश्यक छ।";
+    button.disabled = true;
+    return;
+  }
+
+  onValue(announcementRef, (snapshot) => {
+    const data = snapshot.val();
+    if (!data) return;
+
+    const active = data.enabled === true &&
+      Date.now() >= data.startAt &&
+      Date.now() < data.endAt;
+
+    button.textContent = data.enabled ? "Hide Popup" : "Show Popup";
+    button.className = data.enabled ? "admin-btn red" : "admin-btn green";
+    status.textContent = active
+      ? "Popup सक्रिय छ — आगन्तुकले देख्न सक्छन्।"
+      : data.enabled
+        ? "समयसीमा बाहिर — Popup अहिले देखिँदैन।"
+        : "Popup Admin द्वारा बन्द गरिएको छ।";
+  });
+
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    try {
+      const snapshot = await get(announcementRef);
+      const current = snapshot.val() || defaultData;
+
+      await set(announcementRef, {
+        enabled: current.enabled !== true,
+        startAt: current.startAt || defaultData.startAt,
+        endAt: current.endAt || defaultData.endAt,
+        updatedAt: Date.now()
+      });
+    } catch (error) {
+      console.error("New Year toggle error:", error);
+      status.textContent = "परिवर्तन भएन। Firebase Rules जाँच गर्नुहोस्।";
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
     window.location.replace("admin-login.html");
@@ -59,6 +127,7 @@ onAuthStateChanged(auth, async (user) => {
       return;
     }
 
+    await setupNewYearControl();
     await loadDashboard();
 
     showMessage(

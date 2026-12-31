@@ -1,0 +1,62 @@
+.newyear-overlay {
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:rgba(5,17,42,.82);
+  backdrop-filter:blur(5px);
+}
+.newyear-box {
+  position:relative;
+  width:min(480px,100%);
+  padding:35px 22px;
+  text-align:center;
+  color:white;
+  overflow:hidden;
+  border:2px solid #e9c66b;
+  border-radius:22px;
+  background:linear-gradient(145deg,#102d55,#183b70,#07182e);
+  box-shadow:0 20px 70px #0008;
+}
+.newyear-box::before {
+  content:"✨ 🎆 ✨ 🎇 ✨";
+  display:block;
+  margin-bottom:15px;
+  font-size:25px;
+  letter-spacing:5px;
+}
+.newyear-box h2 {
+  margin:8px 0;
+  color:#ffdc83;
+  font-size:clamp(27px,7vw,43px);
+  font-weight:900;
+}
+.newyear-box h3 {
+  margin:12px 0;
+  font-size:22px;
+  color:white;
+}
+.newyear-box p {
+  line-height:1.8;
+  font-size:15px;
+}
+.newyear-year {
+  color:#ffdc83;
+  font-size:58px;
+  font-weight:900;
+  text-shadow:0 3px 15px #e9ad35;
+}
+.newyear-close {
+  margin-top:18px;
+  padding:13px 25px;
+  border:0;
+  border-radius:30px;
+  color:#183b70;
+  background:#ffdc83;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+}
